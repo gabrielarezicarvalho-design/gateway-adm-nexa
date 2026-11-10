@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Download, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { usesComboCatalog } from "@/lib/connection-models";
 import { connectionsQuery, useModelPuller } from "./ConnectionsSection";
 import { Empty } from "./KeysSection";
 
@@ -24,7 +25,7 @@ export function ModelsSection() {
           <div key={c.id} className="terminal-card p-4">
             <div className="mb-3 flex items-center justify-between gap-2">
               <span className="font-medium">{c.name} <span className="font-mono text-xs text-muted-foreground">({c.models.length})</span></span>
-              <Button size="sm" disabled={busy === c.id} onClick={() => run(c.id)}><Download /> {busy === c.id ? "Puxando…" : "Puxar modelos"}</Button>
+              <Button size="sm" disabled={busy === c.id} onClick={() => run(c.id)}><Download /> {busy === c.id ? "Puxando…" : usesComboCatalog(c) ? "Puxar combos" : "Puxar modelos"}</Button>
             </div>
             {list.length === 0 ? <p className="font-mono text-xs text-muted-foreground">Nenhum modelo.</p> : (
               <ul className="grid max-h-72 gap-1 overflow-auto font-mono text-xs sm:grid-cols-2">
