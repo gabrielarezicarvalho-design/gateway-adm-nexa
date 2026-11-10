@@ -1,0 +1,170 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useState } from "react";
+import { toast } from "sonner";
+import { Copy, KeyRound, RotateCcw, Ban, Trash2, Plus } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { createApiKey, resetApiKey } from "@/lib/gateway.functions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+
+export const SCOPES = [
+  { id: "chat", label: "Chat / completions" },
+  { id: "embeddings", label: "Embeddings" },
+  { id: "images", label: "Imagens" },
+  { id: "models", label: "Listar modelos" },
+  { id: "admin", label: "Administração" },
+];
+
+export const keysQuery = {
+  queryKey: ["api_keys"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("api_keys").select("*").order("created_at", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+};
+
+export function KeysSection() {
+  const qc = useQueryClient();
+  const { data: keys = [] } = useQuery(keysQuery);
+  const create = useServerFn(createApiKey);
+  const reset = useServerFn(resetApiKey);
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [scopes, setScopes] = useState<string[]>(["chat", "models"]);
+  const [rate, setRate] = useState(60);
+  const [expires, setExpires] = useState("");
+  const [shown, setShown] = useState<string | null>(null);
+  const [confirm, setConfirm] = useState<{ type: "reset" | "revoke" | "delete"; id: string; name: string } | null>(null);
+
+  const refresh = () => qc.invalidateQueries({ queryKey: ["api_keys"] });
+
+  async function onCreate() {
+    try {
+      const r = await create({ data: { name, scopes, rateLimit: rate, expiresAt: expires ? new Date(expires).toISOString() : null } });
+      setOpen(false); setName(""); setShown(r.key); refresh();
+    } catch (e) { toast.error((e as Error).message); }
+  }
+
+  async function onConfirm() {
+    if (!confirm) return;
+    try {
+      if (confirm.type === "reset") {
+        const r = await reset({ data: { id: confirm.id } });
+        setShown(r.key);
+      } else if (confirm.type === "revoke") {
+        const { error } = await supabase.from("api_keys").update({ status: "revoked", revoked_at: new Date().toISOString() }).eq("id", confirm.id);
+        if (error) throw error;
+        toast.success("Chave revogada");
+      } else {
+        const { error } = await supabase.from("api_keys").delete().eq("id", confirm.id);
+        if (error) throw error;
+        toast.success("Chave excluída");
+      }
+      refresh();
+    } catch (e) { toast.error((e as Error).message); }
+    setConfirm(null);
+  }
+
+  return (
+    <section className="space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <h2 className="font-display text-xl font-semibold">Chaves de API</h2>
+          <p className="text-sm text-muted-foreground">Crie, resete e revogue as chaves do seu gateway.</p>
+        </div>
+        <Button onClick={() => setOpen(true)}><Plus /> Nova chave</Button>
+      </div>
+
+      {keys.length === 0 && <Empty text="Nenhuma chave ainda. Crie a primeira." />}
+      <div className="grid gap-3">
+        {keys.map((k) => (
+          <div key={k.id} className="terminal-card flex flex-col gap-3 p-4 md:flex-row md:items-center">
+            <KeyRound className="hidden size-5 text-primary md:block" />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-medium">{k.name}</span>
+                <Badge variant={k.status === "active" ? "default" : "destructive"}>{k.status === "active" ? "ativa" : "revogada"}</Badge>
+              </div>
+              <p className="truncate font-mono text-xs text-muted-foreground">{k.key_prefix}••••••••••••</p>
+              <p className="text-xs text-muted-foreground">
+                Criada {new Date(k.created_at).toLocaleDateString("pt-BR")} · {k.rate_limit} req/min
+                {k.expires_at && ` · expira ${new Date(k.expires_at).toLocaleDateString("pt-BR")}`}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "reset", id: k.id, name: k.name })}><RotateCcw /> Resetar</Button>
+              {k.status === "active" && (
+                <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "revoke", id: k.id, name: k.name })}><Ban /> Revogar</Button>
+              )}
+              <Button size="icon" variant="ghost" aria-label="Excluir" onClick={() => setConfirm({ type: "delete", id: k.id, name: k.name })}><Trash2 /></Button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>Criar chave de API</DialogTitle></DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2"><Label>Nome</Label><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Cliente Acme" /></div>
+            <div className="space-y-2">
+              <Label>Permissões</Label>
+              {SCOPES.map((s) => (
+                <label key={s.id} className="flex items-center justify-between text-sm">
+                  {s.label}
+                  <Switch checked={scopes.includes(s.id)} onCheckedChange={(v) => setScopes(v ? [...scopes, s.id] : scopes.filter((x) => x !== s.id))} />
+                </label>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2"><Label>Limite (req/min)</Label><Input type="number" min={1} value={rate} onChange={(e) => setRate(Number(e.target.value))} /></div>
+              <div className="space-y-2"><Label>Expira em</Label><Input type="date" value={expires} onChange={(e) => setExpires(e.target.value)} /></div>
+            </div>
+          </div>
+          <DialogFooter><Button onClick={onCreate} disabled={!name.trim()}>Gerar chave</Button></DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!shown} onOpenChange={(o) => !o && setShown(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Copie sua chave agora</DialogTitle>
+            <DialogDescription>Por segurança ela não será mostrada de novo.</DialogDescription>
+          </DialogHeader>
+          <div className="flex gap-2">
+            <Input readOnly value={shown ?? ""} className="font-mono text-xs" />
+            <Button size="icon" aria-label="Copiar" onClick={() => { navigator.clipboard.writeText(shown ?? ""); toast.success("Copiada"); }}><Copy /></Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {confirm?.type === "reset" ? "Resetar" : confirm?.type === "revoke" ? "Revogar" : "Excluir"} "{confirm?.name}"?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirm?.type === "reset" ? "A chave atual para de funcionar e uma nova é gerada." : confirm?.type === "revoke" ? "A chave para de funcionar imediatamente. Você pode resetá-la depois." : "A chave será apagada permanentemente."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={onConfirm}>Confirmar</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </section>
+  );
+}
+
+export function Empty({ text }: { text: string }) {
+  return <div className="rounded-lg border border-dashed p-8 text-center font-mono text-sm text-muted-foreground">{text}</div>;
+}

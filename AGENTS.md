@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Gateway API keys are generated server-side and only a SHA-256 hash + prefix is stored; the full key is shown once. Why: leaked DB rows must not expose usable keys.
+- Simple CRUD uses the browser client with per-user RLS; key generation and upstream model fetching run in server functions (`src/lib/gateway.functions.ts`). Why: secrets and outbound calls stay on the server.
