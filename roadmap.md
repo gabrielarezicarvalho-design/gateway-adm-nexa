@@ -11,6 +11,7 @@
 - [x] Corrigir envio após trocar de modelo na mesma conversa e verificar histórico preservado.
 
 # Acesso dos clientes
+- [ ] Corrigir e verificar o formato JSON da validação de modelos no Claude; confirmação no domínio depende de publicação.
 - [x] Preparar API no domínio próprio com autenticação por chave e controles existentes; aguarda publicação para o domínio servir esta versão.
 - [x] Exibir configuração para Claude Code e terminal, esclarecendo a limitação do Claude Desktop.
 - [x] Testar chamadas reais OpenAI, recusas sem chave, revogação e apresentação no painel.
