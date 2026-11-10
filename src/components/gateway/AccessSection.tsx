@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +14,7 @@ export function AccessSection() {
   const { data: conns = [] } = useQuery(connectionsQuery);
   const allModels = Array.from(new Set(conns.flatMap((c) => c.models))).sort();
 
-  async function update(id: string, patch: Record<string, unknown>) {
+  async function update(id: string, patch: Database["public"]["Tables"]["api_keys"]["Update"]) {
     const { error } = await supabase.from("api_keys").update(patch).eq("id", id);
     if (error) toast.error(error.message);
     qc.invalidateQueries({ queryKey: ["api_keys"] });

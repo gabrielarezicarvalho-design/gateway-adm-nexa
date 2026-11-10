@@ -48,9 +48,9 @@ export function ConnectionsSection() {
   const refresh = () => qc.invalidateQueries({ queryKey: ["connections"] });
 
   async function add() {
-    try { new URL(form.base_url); } catch { return toast.error("URL inválida"); }
+    try { new URL(form.base_url); } catch { { toast.error("URL inválida"); return; } }
     const { data, error } = await supabase.from("connections").insert(form).select("id").single();
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setOpen(false); setForm({ name: "", base_url: "https://api.openai.com/v1", api_key: "" });
     refresh(); run(data.id);
   }

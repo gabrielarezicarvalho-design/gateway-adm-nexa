@@ -30,9 +30,9 @@ export function IpSection() {
   const refresh = () => qc.invalidateQueries({ queryKey: ["ip_rules"] });
 
   async function add() {
-    if (!IP_RE.test(ip.trim())) return toast.error("IP ou faixa inválida (ex.: 192.168.0.1 ou 10.0.0.0/24)");
+    if (!IP_RE.test(ip.trim())) { toast.error("IP ou faixa inválida (ex.: 192.168.0.1 ou 10.0.0.0/24)"); return; }
     const { error } = await supabase.from("ip_rules").insert({ ip: ip.trim(), rule_type: type, api_key_id: keyId === "all" ? null : keyId, note: note || null });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setIp(""); setNote(""); refresh();
   }
 
