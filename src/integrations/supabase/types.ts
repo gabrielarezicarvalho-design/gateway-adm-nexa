@@ -14,7 +14,137 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      api_keys: {
+        Row: {
+          allowed_models: string[]
+          created_at: string
+          expires_at: string | null
+          id: string
+          ip_restricted: boolean
+          key_hash: string
+          key_prefix: string
+          last_used_at: string | null
+          name: string
+          rate_limit: number
+          revoked_at: string | null
+          scopes: string[]
+          status: string
+          user_id: string
+        }
+        Insert: {
+          allowed_models?: string[]
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          ip_restricted?: boolean
+          key_hash: string
+          key_prefix: string
+          last_used_at?: string | null
+          name: string
+          rate_limit?: number
+          revoked_at?: string | null
+          scopes?: string[]
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          allowed_models?: string[]
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          ip_restricted?: boolean
+          key_hash?: string
+          key_prefix?: string
+          last_used_at?: string | null
+          name?: string
+          rate_limit?: number
+          revoked_at?: string | null
+          scopes?: string[]
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      connections: {
+        Row: {
+          api_key: string
+          base_url: string
+          created_at: string
+          enabled: boolean
+          id: string
+          last_checked_at: string | null
+          models: string[]
+          name: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          api_key: string
+          base_url: string
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          last_checked_at?: string | null
+          models?: string[]
+          name: string
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          api_key?: string
+          base_url?: string
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          last_checked_at?: string | null
+          models?: string[]
+          name?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ip_rules: {
+        Row: {
+          api_key_id: string | null
+          created_at: string
+          enabled: boolean
+          id: string
+          ip: string
+          note: string | null
+          rule_type: string
+          user_id: string
+        }
+        Insert: {
+          api_key_id?: string | null
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          ip: string
+          note?: string | null
+          rule_type?: string
+          user_id?: string
+        }
+        Update: {
+          api_key_id?: string | null
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          ip?: string
+          note?: string | null
+          rule_type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ip_rules_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
