@@ -43,7 +43,7 @@ export function ClientConfig() {
         <Button variant="outline" disabled={!model} onClick={() => copy(command)}><Copy /> Copiar configuração</Button>
       </div>
       {model && <pre className="max-w-full overflow-x-auto bg-muted p-3 font-mono text-xs">{command}</pre>}
-      <p className="text-xs text-muted-foreground">Claude Desktop: a conversa nativa não aceita base URL e chave personalizadas. Claude Code exige que o provedor suporte a API Anthropic.</p>
+      <p className="text-xs text-muted-foreground">Claude Code: compatibilidade pendente no provedor; a resposta atual não segue os eventos Anthropic. Claude Desktop: a conversa nativa não aceita base URL e chave personalizadas.</p>
     </div>
   );
 }
