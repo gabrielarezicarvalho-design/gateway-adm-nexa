@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 - Gateway API keys are generated server-side and only a SHA-256 hash + prefix is stored; the full key is shown once. Why: leaked DB rows must not expose usable keys.
+- Credential generation and format validation share `src/lib/gateway-key.ts`, retaining legacy format acceptance before hash authorization. Why: issuance and public endpoints must stay compatible without invalidating existing clients.
 - Simple CRUD uses the browser client with per-user RLS; key generation and upstream model fetching run in server functions (`src/lib/gateway.functions.ts`). Why: secrets and outbound calls stay on the server.
 - Provider catalog selection is centralized in `src/lib/connection-models.ts`; identify 9router/Novrouter combos by upstream `owned_by: "combo"`, never by model names. Why: individual models and combos can have similar names.
 - Gateway test chat uses AI Elements, route-derived thread IDs and user-owned history; `/api/chat` authenticates the bearer and calls the selected existing connection through OpenAI-compatible streaming, not Lovable AI. Why: tests must exercise the user's actual provider and keep its credentials server-side.

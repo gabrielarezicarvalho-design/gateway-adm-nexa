@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { availableModels, gatewayBodySchema, gatewayOperation } from "./gateway-validation";
+import { isGatewayKey } from "./gateway-key";
 
 export const gatewayHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -18,7 +19,7 @@ export async function handleGateway(request: Request, path: string) {
   const op = gatewayOperation(path, request.method);
   if (!op) return fail("Operação não disponível.", 404);
   const rawKey = request.headers.get("x-api-key") || request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
-  if (!rawKey || !/^gw_live_[a-f0-9]{48}$/.test(rawKey)) return fail("Informe uma chave do Tokens Gateway.", 401);
+  if (!rawKey || !isGatewayKey(rawKey)) return fail("Informe uma chave do Tokens Gateway.", 401);
   let body: ReturnType<typeof gatewayBodySchema.parse> | undefined;
   if (request.method === "POST") {
     try {
