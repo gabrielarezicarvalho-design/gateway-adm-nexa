@@ -23,7 +23,6 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const nav = useNavigate();
-  const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -31,22 +30,10 @@ function AuthPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    if (mode === "in") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      setLoading(false);
-      if (error) { toast.error(error.message); return; }
-      nav({ to: "/painel" });
-    } else {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { emailRedirectTo: window.location.origin + "/painel" },
-      });
-      setLoading(false);
-      if (error) { toast.error(error.message); return; }
-      toast.success("Conta criada! Confira seu e-mail para confirmar.");
-      setMode("in");
-    }
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    setLoading(false);
+    if (error) { toast.error("E-mail ou senha inválidos."); return; }
+    nav({ to: "/painel" });
   }
 
   async function google() {
@@ -60,7 +47,7 @@ function AuthPage() {
     <main className="grid-bg flex min-h-screen items-center justify-center px-4">
       <div className="terminal-card w-full max-w-sm p-6">
         <p className="font-mono text-xs text-primary">$ tokens login</p>
-        <h1 className="mt-2 font-display text-2xl font-bold">{mode === "in" ? "Entrar no painel" : "Criar conta"}</h1>
+        <h1 className="mt-2 font-display text-2xl font-bold">Entrar no painel</h1>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">E-mail</Label>
@@ -71,13 +58,10 @@ function AuthPage() {
             <Input id="pw" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           <Button type="submit" className="w-full font-mono" disabled={loading}>
-            {mode === "in" ? "Entrar" : "Criar conta"}
+            Entrar
           </Button>
         </form>
         <Button variant="outline" className="mt-3 w-full" onClick={google}>Continuar com Google</Button>
-        <button className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground" onClick={() => setMode(mode === "in" ? "up" : "in")}>
-          {mode === "in" ? "Não tem conta? Criar agora" : "Já tem conta? Entrar"}
-        </button>
       </div>
     </main>
   );

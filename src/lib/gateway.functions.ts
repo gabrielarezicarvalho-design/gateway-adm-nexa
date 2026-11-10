@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requirePanelAccess } from "./panel-access.functions";
 import { extractConnectionModels, usesComboCatalog } from "./connection-models";
 import { generateGatewayKey } from "./gateway-key";
 
@@ -9,7 +9,7 @@ async function sha256(text: string) {
 }
 
 export const createApiKey = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requirePanelAccess])
   .inputValidator(
     (i: { name: string; scopes: string[]; rateLimit: number; expiresAt: string | null }) => {
       if (!i.name?.trim() || i.name.length > 80) throw new Error("Nome inválido");
@@ -32,7 +32,7 @@ export const createApiKey = createServerFn({ method: "POST" })
   });
 
 export const resetApiKey = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requirePanelAccess])
   .inputValidator((i: { id: string }) => i)
   .handler(async ({ data, context }) => {
     const key = generateGatewayKey();
@@ -45,7 +45,7 @@ export const resetApiKey = createServerFn({ method: "POST" })
   });
 
 export const fetchConnectionModels = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requirePanelAccess])
   .inputValidator((i: { id: string }) => i)
   .handler(async ({ data, context }) => {
     const { data: conn, error } = await context.supabase

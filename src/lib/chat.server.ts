@@ -3,6 +3,7 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { convertToModelMessages, streamText } from "ai";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { canTestModel, chatRequestSchema, validateChatMessages } from "./chat-validation";
+import { isApprovedPanelRole } from "./panel-access";
 
 export async function handleChat(request: Request) {
   const fail = (message: string, status: number) =>
@@ -25,6 +26,8 @@ export async function handleChat(request: Request) {
   });
   const { data: identity, error: authError } = await db.auth.getUser(token);
   if (authError || !identity.user) return fail("Sua sessão expirou. Entre novamente.", 401);
+  const { data: roles, error: roleError } = await db.from("user_roles").select("role").eq("user_id", identity.user.id);
+  if (roleError || !roles?.some((row) => isApprovedPanelRole(row.role))) return fail("Acesso ao painel não autorizado.", 403);
   let body;
   let messages;
   try {
