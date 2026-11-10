@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Gateway API keys are generated server-side and only a SHA-256 hash + prefix is stored; the full key is shown once. Why: leaked DB rows must not expose usable keys.
 - Simple CRUD uses the browser client with per-user RLS; key generation and upstream model fetching run in server functions (`src/lib/gateway.functions.ts`). Why: secrets and outbound calls stay on the server.
+- Provider catalog selection is centralized in `src/lib/connection-models.ts`; identify 9router/Novrouter combos by upstream `owned_by: "combo"`, never by model names. Why: individual models and combos can have similar names.

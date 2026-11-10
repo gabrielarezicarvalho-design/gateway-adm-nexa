@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Trash2, Plus, RefreshCw, Plug } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchConnectionModels } from "@/lib/gateway.functions";
+import { usesComboCatalog } from "@/lib/connection-models";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -74,7 +75,7 @@ export function ConnectionsSection() {
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2"><span className="font-medium">{c.name}</span><Badge variant={color(c.status)}>{c.status}</Badge></div>
               <p className="truncate font-mono text-xs text-muted-foreground">{c.base_url}</p>
-              <p className="text-xs text-muted-foreground">{c.models.length} modelos{c.last_checked_at && ` · verificado ${new Date(c.last_checked_at).toLocaleString("pt-BR")}`}</p>
+              <p className="text-xs text-muted-foreground">{c.models.length} {usesComboCatalog(c) ? "combos" : "modelos"}{c.last_checked_at && ` · verificado ${new Date(c.last_checked_at).toLocaleString("pt-BR")}`}</p>
             </div>
             <div className="flex items-center gap-2">
               <Switch checked={c.enabled} aria-label="Ativa" onCheckedChange={async (v) => { await supabase.from("connections").update({ enabled: v }).eq("id", c.id); refresh(); }} />
