@@ -4,3 +4,9 @@
 - [x] Enviar mensagens ao provedor conectado com respostas em tempo real.
 - [x] Verificar envio, troca de conversas e histórico após recarregar.
 - [x] Corrigir envio após trocar de modelo na mesma conversa e verificar histórico preservado.
+
+# Acesso dos clientes
+- [x] Preparar API no domínio próprio com autenticação por chave e controles existentes; aguarda publicação para o domínio servir esta versão.
+- [x] Exibir configuração para Claude Code e terminal, esclarecendo a limitação do Claude Desktop.
+- [x] Testar chamadas reais OpenAI, recusas sem chave, revogação e apresentação no painel.
+- [ ] Validar Claude Code: bloqueado pelo provedor, que responde a /messages com eventos incompatíveis com Anthropic; Claude Desktop não permite substituir a API nativa.
