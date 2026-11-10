@@ -1,4 +1,10 @@
 # Chat de teste
+# Acesso restrito
+- [ ] Bloquear cadastro público e permitir apenas Gabriel e Paulo no painel.
+- [ ] Preparar conta de Paulo e troca da própria senha no painel.
+- [ ] Verificar contas permitidas, recusas de acesso e troca de senha.
+
+# Chat de teste
 - [x] Criar conversas separadas com histórico por conta.
 - [x] Adicionar aba Chat e seleção dos combos das conexões.
 - [x] Enviar mensagens ao provedor conectado com respostas em tempo real.
