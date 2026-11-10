@@ -54,18 +54,16 @@ export async function handleChat(request: Request) {
     return fail("Selecione um modelo de uma conexão ativa.", 400);
   const last = messages.at(-1);
   if (!last || last.role !== "user") return fail("Envie uma mensagem para testar.", 400);
-  const { error: saveError } = await db
-    .from("chat_messages")
-    .upsert(
-      {
-        thread_id: body.threadId,
-        message_id: last.id,
-        role: "user",
-        parts: last.parts as Json,
-        model: body.model,
-      },
-      { onConflict: "thread_id,message_id" },
-    );
+  const { error: saveError } = await db.from("chat_messages").upsert(
+    {
+      thread_id: body.threadId,
+      message_id: last.id,
+      role: "user",
+      parts: last.parts as Json,
+      model: body.model,
+    },
+    { onConflict: "thread_id,message_id" },
+  );
   if (saveError) return fail("Não foi possível salvar sua mensagem.", 500);
   const title =
     messages
@@ -125,18 +123,16 @@ export async function handleChat(request: Request) {
     headers: { "Cache-Control": "no-store" },
     onError: () => "O provedor não concluiu a resposta. Confira a conexão.",
     onFinish: async ({ responseMessage }) => {
-      const { error } = await db
-        .from("chat_messages")
-        .upsert(
-          {
-            thread_id: body.threadId,
-            message_id: responseMessage.id,
-            role: "assistant",
-            parts: responseMessage.parts as Json,
-            model: body.model,
-          },
-          { onConflict: "thread_id,message_id" },
-        );
+      const { error } = await db.from("chat_messages").upsert(
+        {
+          thread_id: body.threadId,
+          message_id: responseMessage.id,
+          role: "assistant",
+          parts: responseMessage.parts as Json,
+          model: body.model,
+        },
+        { onConflict: "thread_id,message_id" },
+      );
       if (error) throw new Error("Não foi possível salvar a resposta.");
     },
   });
