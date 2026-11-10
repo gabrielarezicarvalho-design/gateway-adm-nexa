@@ -70,7 +70,8 @@ export async function handleGateway(request: Request, path: string) {
   }
   if (path.includes("messages") && !headers.has("anthropic-version")) headers.set("anthropic-version", "2023-06-01");
   try {
-    const upstream = await fetch(upstreamUrl, { method: "POST", headers, body: JSON.stringify(body), signal: request.signal, redirect: "error" });
+    const upstream = await fetch(upstreamUrl, { method: "POST", headers, body: JSON.stringify(body), signal: request.signal, redirect: "manual" });
+    if (upstream.status >= 300 && upstream.status < 400) { await upstream.body?.cancel(); return fail("O provedor redirecionou a chamada.", 502); }
     if (!upstream.ok) {
       // Never forward arbitrary provider errors: they may contain credentials.
       await upstream.body?.cancel();
@@ -82,5 +83,5 @@ export async function handleGateway(request: Request, path: string) {
       if (value) responseHeaders.set(name, value);
     }
     return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
-  } catch { return fail("Não foi possível conectar ao provedor.", 502); }
+  } catch (e) { console.error("gateway upstream fetch failed", e instanceof Error ? e.message : e); return fail("Não foi possível conectar ao provedor.", 502); }
 }
