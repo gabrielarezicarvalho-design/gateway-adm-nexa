@@ -1,8 +1,7 @@
-# Chat de teste
 # Acesso restrito
-- [ ] Bloquear cadastro público e permitir apenas Gabriel e Paulo no painel.
-- [ ] Preparar conta de Paulo e troca da própria senha no painel.
-- [ ] Verificar contas permitidas, recusas de acesso e troca de senha.
+- [x] Bloquear cadastro público e permitir apenas Gabriel e Paulo no painel.
+- [x] Preparar conta de Paulo com senha segura e troca da própria senha no painel.
+- [x] Verificar contas permitidas, recusas de acesso e troca de senha com novo login.
 
 # Chat de teste
 - [x] Criar conversas separadas com histórico por conta.
