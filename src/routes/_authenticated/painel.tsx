@@ -1,7 +1,7 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut } from "lucide-react";
+import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut, MessageSquare } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { KeysSection, keysQuery } from "@/components/gateway/KeysSection";
@@ -39,7 +39,7 @@ function Painel() {
   const nav = useNavigate();
   const { data: keys = [] } = useQuery(keysQuery);
   const { data: conns = [] } = useQuery(connectionsQuery);
-  const Active = TABS.find((t) => t.id === tab)!.el;
+  const Active = TABS.find((t) => t.id === tab)?.el ?? KeysSection;
 
   async function logout() {
     await qc.cancelQueries(); qc.clear();
@@ -76,10 +76,11 @@ function Painel() {
         </div>
         <nav className="-mx-4 flex gap-1 overflow-x-auto px-4">
           {TABS.map((t) => (
-            <button key={t.id} onClick={() => setTab(t.id)} className={`tab-pill ${tab === t.id ? "tab-pill-active" : ""}`}>
+            <Button variant="ghost" key={t.id} onClick={() => setTab(t.id)} className={`tab-pill ${tab === t.id ? "tab-pill-active" : ""}`}>
               <t.icon className="size-4" /> {t.label}
-            </button>
+            </Button>
           ))}
+          <Button asChild variant="ghost" className="tab-pill"><Link to="/chat"><MessageSquare className="size-4" /> Chat</Link></Button>
         </nav>
         <Active />
       </main>
