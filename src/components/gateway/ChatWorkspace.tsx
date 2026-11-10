@@ -87,7 +87,7 @@ function ChatSession({ threadId, initialMessages, connections }: { threadId: str
   useEffect(() => {
     if (!busy && (!document.activeElement || document.activeElement === document.body || document.activeElement === textarea.current)) textarea.current?.focus();
   }, [busy, threadId]);
-  return <section className="flex h-[min(720px,80dvh)] min-h-96 min-w-0 flex-col gap-3">
+  return <section className="flex h-[calc(100dvh-280px)] min-h-80 min-w-0 flex-col gap-3 md:h-[min(720px,80dvh)]">
     <Select value={selected?.value ?? ""} onValueChange={setSelection} disabled={busy || !options.length}>
       <SelectTrigger aria-label="Modelo" className="w-full font-mono text-xs"><SelectValue placeholder="Nenhum modelo em uma conexão ativa" /></SelectTrigger>
       <SelectContent>{options.map((o) => <SelectItem key={o.value} value={o.value} className="font-mono text-xs">{o.label}</SelectItem>)}</SelectContent>
