@@ -13,9 +13,9 @@ import { ModelsSection } from "@/components/gateway/ModelsSection";
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
     meta: [
-      { title: "Painel — Kronos Gateway" },
+      { title: "Painel — Tokens Gateway" },
       { name: "description", content: "Controle de chaves, acessos, IPs, conexões e modelos." },
-      { property: "og:title", content: "Painel — Kronos Gateway" },
+      { property: "og:title", content: "Painel — Tokens Gateway" },
       { property: "og:description", content: "Controle de chaves, acessos, IPs, conexões e modelos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -58,7 +58,7 @@ function Painel() {
     <div className="grid-bg min-h-screen">
       <header className="sticky top-0 z-10 border-b bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <span className="font-display text-lg font-bold">Kronos<span className="text-primary">/</span>Gateway</span>
+          <span className="font-display text-lg font-bold">Tokens<span className="text-primary">/</span>Gateway</span>
           <div className="flex items-center gap-3">
             <span className="hidden font-mono text-xs text-muted-foreground sm:inline">{user.email}</span>
             <Button size="sm" variant="ghost" onClick={logout}><LogOut /> Sair</Button>

@@ -10,9 +10,9 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Entrar — Kronos Gateway" },
+      { title: "Entrar — Tokens Gateway" },
       { name: "description", content: "Acesse o painel do seu gateway." },
-      { property: "og:title", content: "Entrar — Kronos Gateway" },
+      { property: "og:title", content: "Entrar — Tokens Gateway" },
       { property: "og:description", content: "Acesse o painel do seu gateway." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -59,7 +59,7 @@ function AuthPage() {
   return (
     <main className="grid-bg flex min-h-screen items-center justify-center px-4">
       <div className="terminal-card w-full max-w-sm p-6">
-        <p className="font-mono text-xs text-primary">$ kronos login</p>
+        <p className="font-mono text-xs text-primary">$ tokens login</p>
         <h1 className="mt-2 font-display text-2xl font-bold">{mode === "in" ? "Entrar no painel" : "Criar conta"}</h1>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <div className="space-y-2">

@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kronos Gateway" },
+      { title: "Tokens Gateway" },
       { name: "description", content: "Painel de controle do gateway" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Kronos Gateway" },
+      { property: "og:title", content: "Tokens Gateway" },
       { property: "og:description", content: "Painel de controle do gateway" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
