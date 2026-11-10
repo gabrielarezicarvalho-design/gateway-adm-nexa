@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Panel admission is stored in protected `public.user_roles`; restrictive RLS, server middleware and a root UI boundary enforce it without changing the managed auth gate. Why: signup restrictions alone do not exclude previously issued sessions or direct API calls.
 - Gateway API keys are generated server-side and only a SHA-256 hash + prefix is stored; the full key is shown once. Why: leaked DB rows must not expose usable keys.
 - Credential generation and format validation share `src/lib/gateway-key.ts`, retaining legacy format acceptance before hash authorization. Why: issuance and public endpoints must stay compatible without invalidating existing clients.
 - Simple CRUD uses the browser client with per-user RLS; key generation and upstream model fetching run in server functions (`src/lib/gateway.functions.ts`). Why: secrets and outbound calls stay on the server.

@@ -9,6 +9,7 @@ import { AccessSection } from "@/components/gateway/AccessSection";
 import { IpSection } from "@/components/gateway/IpSection";
 import { ConnectionsSection, connectionsQuery } from "@/components/gateway/ConnectionsSection";
 import { ModelsSection } from "@/components/gateway/ModelsSection";
+import { PasswordChange } from "@/components/gateway/PasswordChange";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -61,6 +62,7 @@ function Painel() {
           <span className="font-display text-lg font-bold">Tokens<span className="text-primary">/</span>Gateway</span>
           <div className="flex items-center gap-3">
             <span className="hidden font-mono text-xs text-muted-foreground sm:inline">{user.email}</span>
+            <PasswordChange />
             <Button size="sm" variant="ghost" onClick={logout}><LogOut /> Sair</Button>
           </div>
         </div>
