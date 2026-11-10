@@ -1,8 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { GATEWAY_BASE_URL, GATEWAY_ORIGIN, OPENAI_BASE_URL } from "@/lib/gateway-config";
 import { availableModels, gatewayBodySchema, gatewayOperation } from "@/lib/gateway-validation";
+import { generateGatewayKey, isGatewayKey } from "@/lib/gateway-key";
 
 describe("gateway dos clientes", () => {
+  it("emite novas chaves com o prefixo sk-nx- e 24 bytes aleatórios", () => {
+    const key = generateGatewayKey();
+    expect(key).toMatch(/^sk-nx-[a-f0-9]{48}$/);
+    expect(isGatewayKey(key)).toBe(true);
+    expect(generateGatewayKey()).not.toBe(key);
+  });
+  it("mantém compatibilidade com chaves antigas sem aceitar formatos incompletos", () => {
+    expect(isGatewayKey(`gw_live_${"a".repeat(48)}`)).toBe(true);
+    expect(isGatewayKey("sk-nx-")).toBe(false);
+    expect(isGatewayKey(`sk-nx-${"a".repeat(47)}`)).toBe(false);
+    expect(isGatewayKey(`other-${"a".repeat(48)}`)).toBe(false);
+  });
   it("usa o domínio próprio solicitado", () => {
     expect(GATEWAY_ORIGIN).toBe("https://painel.tokens-token.com");
     expect(GATEWAY_BASE_URL).toBe("https://painel.tokens-token.com/api/public");

@@ -1,13 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { extractConnectionModels, usesComboCatalog } from "./connection-models";
-
-function randomKey() {
-  const bytes = new Uint8Array(24);
-  crypto.getRandomValues(bytes);
-  const body = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-  return `gw_live_${body}`;
-}
+import { generateGatewayKey } from "./gateway-key";
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -23,7 +17,7 @@ export const createApiKey = createServerFn({ method: "POST" })
     },
   )
   .handler(async ({ data, context }) => {
-    const key = randomKey();
+    const key = generateGatewayKey();
     const { error } = await context.supabase.from("api_keys").insert({
       user_id: context.userId,
       name: data.name.trim(),
@@ -41,7 +35,7 @@ export const resetApiKey = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((i: { id: string }) => i)
   .handler(async ({ data, context }) => {
-    const key = randomKey();
+    const key = generateGatewayKey();
     const { error } = await context.supabase
       .from("api_keys")
       .update({ key_prefix: key.slice(0, 16), key_hash: await sha256(key), status: "active", revoked_at: null })
