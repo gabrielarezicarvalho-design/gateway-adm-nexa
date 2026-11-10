@@ -8,6 +8,13 @@
       "when": 1794324778313,
       "tag": "0000_gateway_panel",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794326599364,
+      "tag": "0001_gateway_chat_history",
+      "breakpoints": true
     }
   ]
 }
