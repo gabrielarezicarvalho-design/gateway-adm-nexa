@@ -1,5 +1,5 @@
 /** Keep native Anthropic JSON separate from the streaming transport. */
-export function anthropicRequestBody<T extends { stream?: boolean }>(body: T): T & { stream: boolean } {
+export function anthropicRequestBody<T extends Record<string, unknown> & { stream?: boolean | undefined }>(body: T): T & { stream: boolean } {
   return { ...body, stream: body.stream ?? false };
 }
 
@@ -8,8 +8,8 @@ export function parseAnthropicMessage(text: string): Record<string, unknown> {
   const message: unknown = JSON.parse(text.replace(/\s*data:\s*\[DONE\]\s*$/, ""));
   if (!message || typeof message !== "object" || Array.isArray(message)) throw new Error("Invalid Anthropic message");
   const result = message as Record<string, unknown>;
-  const usage = result.usage;
-  if (result.type !== "message" || !Array.isArray(result.content) || !usage || typeof usage !== "object" || Array.isArray(usage)) {
+  const usage = result["usage"];
+  if (result["type"] !== "message" || !Array.isArray(result["content"]) || !usage || typeof usage !== "object" || Array.isArray(usage)) {
     throw new Error("Invalid Anthropic message");
   }
   const tokens = usage as Record<string, unknown>;
