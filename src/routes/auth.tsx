@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -36,13 +35,6 @@ function AuthPage() {
     nav({ to: "/painel" });
   }
 
-  async function google() {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" });
-    if (r.error) { toast.error("Não foi possível entrar com Google"); return; }
-    if (r.redirected) return;
-    nav({ to: "/painel" });
-  }
-
   return (
     <main className="grid-bg flex min-h-screen items-center justify-center px-4">
       <div className="terminal-card w-full max-w-sm p-6">
@@ -61,7 +53,6 @@ function AuthPage() {
             Entrar
           </Button>
         </form>
-        <Button variant="outline" className="mt-3 w-full" onClick={google}>Continuar com Google</Button>
       </div>
     </main>
   );
