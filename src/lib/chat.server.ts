@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import { convertToModelMessages, streamText, validateUIMessages } from "ai";
+import { convertToModelMessages, streamText } from "ai";
 import type { Database, Json } from "@/integrations/supabase/types";
-import { canTestModel, chatRequestSchema } from "./chat-validation";
+import { canTestModel, chatRequestSchema, validateChatMessages } from "./chat-validation";
 
 export async function handleChat(request: Request) {
   const fail = (message: string, status: number) =>
@@ -29,13 +29,7 @@ export async function handleChat(request: Request) {
   let messages;
   try {
     body = chatRequestSchema.parse(await request.json());
-    messages = await validateUIMessages({ messages: body.messages });
-    if (
-      messages.some(
-        (m) => !["user", "assistant"].includes(m.role) || m.parts.some((p) => p.type !== "text"),
-      )
-    )
-      throw new Error("Formato inválido");
+    messages = await validateChatMessages(body.messages);
   } catch {
     return fail("Mensagem ou conversa inválida.", 400);
   }
@@ -120,6 +114,7 @@ export async function handleChat(request: Request) {
   });
   return result.toUIMessageStreamResponse({
     originalMessages: messages,
+    generateMessageId: () => crypto.randomUUID(),
     headers: { "Cache-Control": "no-store" },
     onError: () => "O provedor não concluiu a resposta. Confira a conexão.",
     onFinish: async ({ responseMessage }) => {
@@ -128,7 +123,7 @@ export async function handleChat(request: Request) {
           thread_id: body.threadId,
           message_id: responseMessage.id,
           role: "assistant",
-          parts: responseMessage.parts as Json,
+          parts: responseMessage.parts.filter((part) => part.type === "text") as Json,
           model: body.model,
         },
         { onConflict: "thread_id,message_id" },
