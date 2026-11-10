@@ -18,7 +18,7 @@ export function ClientConfig() {
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   const command = mode === "claude"
     ? `export ANTHROPIC_BASE_URL=${quote(GATEWAY_BASE_URL)}\nread -rs -p 'Chave Tokens: ' ANTHROPIC_AUTH_TOKEN; echo\nexport ANTHROPIC_AUTH_TOKEN\nunset ANTHROPIC_API_KEY\nexport ANTHROPIC_DEFAULT_OPUS_MODEL=${quote(model)}\nexport ANTHROPIC_DEFAULT_SONNET_MODEL=${quote(model)}\nexport ANTHROPIC_DEFAULT_HAIKU_MODEL=${quote(model)}\nclaude --model ${quote(model)}`
-    : `read -rs -p 'Chave Tokens: ' TOKENS_API_KEY; echo\ncurl ${quote(`${OPENAI_BASE_URL}/chat/completions`)} \\\n+  -H "Authorization: Bearer $TOKENS_API_KEY" \\\n+  -H 'Content-Type: application/json' \\\n+  -d ${quote(JSON.stringify({ model, messages: [{ role: "user", content: "Olá!" }], stream: false }))}\nunset TOKENS_API_KEY`;
+    : `read -rs -p 'Chave Tokens: ' TOKENS_API_KEY; echo\ncurl ${quote(`${OPENAI_BASE_URL}/chat/completions`)} \\\n  -H "Authorization: Bearer $TOKENS_API_KEY" \\\n  -H 'Content-Type: application/json' \\\n  -d ${quote(JSON.stringify({ model, messages: [{ role: "user", content: "Olá!" }], stream: false }))}\nunset TOKENS_API_KEY`;
   async function copy(text: string) {
     try { await navigator.clipboard.writeText(text); toast.success("Copiado"); }
     catch { toast.error("Não foi possível copiar."); }
