@@ -169,6 +169,32 @@ export type Database = {
         }
         Relationships: []
       }
+      gateway_rate_windows: {
+        Row: {
+          api_key_id: string
+          requests: number
+          window_start: string
+        }
+        Insert: {
+          api_key_id: string
+          requests: number
+          window_start: string
+        }
+        Update: {
+          api_key_id?: string
+          requests?: number
+          window_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gateway_rate_windows_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: true
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ip_rules: {
         Row: {
           api_key_id: string | null
@@ -215,7 +241,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      authorize_gateway_request: {
+        Args: {
+          p_hash: string
+          p_ip?: string
+          p_model?: string
+          p_scope: string
+        }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

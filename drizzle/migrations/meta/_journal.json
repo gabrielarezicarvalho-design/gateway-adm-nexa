@@ -15,6 +15,13 @@
       "when": 1794326599364,
       "tag": "0001_gateway_chat_history",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794333919835,
+      "tag": "0002_gateway_client_auth",
+      "breakpoints": true
     }
   ]
 }
