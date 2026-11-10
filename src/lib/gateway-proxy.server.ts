@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { availableModels, gatewayBodySchema, gatewayOperation } from "./gateway-validation";
 import { isGatewayKey } from "./gateway-key";
+import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 
 export const gatewayHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -70,7 +71,9 @@ export async function handleGateway(request: Request, path: string) {
   }
   if (path.includes("messages") && !headers.has("anthropic-version")) headers.set("anthropic-version", "2023-06-01");
   try {
-    const upstream = await fetch(upstreamUrl, { method: "POST", headers, body: JSON.stringify(body), signal: request.signal, redirect: "manual" });
+    const isAnthropicMessage = path === "v1/messages";
+    const upstreamBody = isAnthropicMessage ? anthropicRequestBody(body) : body;
+    const upstream = await fetch(upstreamUrl, { method: "POST", headers, body: JSON.stringify(upstreamBody), signal: request.signal, redirect: "manual" });
     if (upstream.status >= 300 && upstream.status < 400) { await upstream.body?.cancel(); return fail("O provedor redirecionou a chamada.", 502); }
     if (!upstream.ok) {
       // Never forward arbitrary provider errors: they may contain credentials.
@@ -81,6 +84,15 @@ export async function handleGateway(request: Request, path: string) {
     for (const name of ["content-type", "request-id", "retry-after"]) {
       const value = upstream.headers.get(name);
       if (value) responseHeaders.set(name, value);
+    }
+    if (isAnthropicMessage && !upstreamBody.stream) {
+      try {
+        const message = parseAnthropicMessage(await upstream.text());
+        return Response.json(message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
+      } catch {
+        console.error("gateway invalid Anthropic validation response", { model: body.model, status: upstream.status });
+        return fail("O provedor retornou uma resposta incompatível com o Claude (mensagem ou uso de tokens inválido).", 502);
+      }
     }
     return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
   } catch (e) { console.error("gateway upstream fetch failed", e instanceof Error ? e.message : e); return fail("Não foi possível conectar ao provedor.", 502); }
