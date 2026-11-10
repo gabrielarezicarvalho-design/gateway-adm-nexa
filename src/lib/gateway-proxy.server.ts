@@ -42,10 +42,10 @@ export async function handleGateway(request: Request, path: string) {
   });
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawKey));
   const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  // Only the hosting edge's canonical header is trusted; never x-forwarded-for.
+  const ip = request.headers.get("cf-connecting-ip");
   const { data, error } = await publicDb.rpc("authorize_gateway_request", {
-    p_hash: hash, p_scope: op.scope, p_model: body?.model ?? undefined,
-    // Only the hosting edge's canonical header is trusted; never x-forwarded-for.
-    p_ip: request.headers.get("cf-connecting-ip") ?? undefined,
+    p_hash: hash, p_scope: op.scope, ...(body?.model ? { p_model: body.model } : {}), ...(ip ? { p_ip: ip } : {}),
   });
   if (error || !data || typeof data !== "object" || Array.isArray(data)) return fail("Gateway indisponível.", 503);
   const auth = data as { status?: number; message?: string; user_id?: string; allowed_models?: string[] };
