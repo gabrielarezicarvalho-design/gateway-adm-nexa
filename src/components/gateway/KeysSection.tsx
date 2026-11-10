@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Copy, KeyRound, RotateCcw, Ban, Trash2, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { createApiKey, resetApiKey } from "@/lib/gateway.functions";
+import { ClientConfig } from "./ClientConfig";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -82,6 +83,7 @@ export function KeysSection() {
         <Button onClick={() => setOpen(true)}><Plus /> Nova chave</Button>
       </div>
 
+      <ClientConfig />
       {keys.length === 0 && <Empty text="Nenhuma chave ainda. Crie a primeira." />}
       <div className="grid gap-3">
         {keys.map((k) => (
