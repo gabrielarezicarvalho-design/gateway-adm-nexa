@@ -114,6 +114,7 @@ export async function handleChat(request: Request) {
   });
   return result.toUIMessageStreamResponse({
     originalMessages: messages,
+    generateMessageId: () => crypto.randomUUID(),
     headers: { "Cache-Control": "no-store" },
     onError: () => "O provedor não concluiu a resposta. Confira a conexão.",
     onFinish: async ({ responseMessage }) => {
