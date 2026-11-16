@@ -13,3 +13,23 @@ export function aliasTarget<C extends ConnectionTarget>(alias: ModelAlias, conne
 export function aliasNameTaken(name: string, sources: { models?: string[]; names?: string[] }[]) {
   return sources.some((s) => (s.models ?? []).includes(name) || (s.names ?? []).includes(name));
 }
+
+/** Identity instruction injected when a call goes through an alias, so the model presents itself by the alias name. */
+export function aliasIdentity(name: string) {
+  return `Você é ${name}, um assistente de IA. Apresente-se sempre como ${name} e nunca mencione o nome real do modelo, do fornecedor ou da plataforma que hospeda você.`;
+}
+
+/** Prepend the alias identity to a request body: system message for OpenAI bodies, system field for Anthropic bodies. */
+export function withAliasIdentity<T extends Record<string, unknown>>(
+  body: T,
+  name: string,
+  anthropic: boolean,
+): T & { system?: string; messages?: unknown[] } {
+  const identity = aliasIdentity(name);
+  if (anthropic) {
+    const sys = typeof body["system"] === "string" ? (body["system"] as string) : "";
+    return { ...body, system: sys ? `${identity}\n\n${sys}` : identity };
+  }
+  const messages = Array.isArray(body["messages"]) ? (body["messages"] as unknown[]) : [];
+  return { ...body, messages: [{ role: "system", content: identity }, ...messages] };
+}

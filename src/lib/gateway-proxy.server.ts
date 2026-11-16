@@ -4,7 +4,7 @@ import { availableModels, gatewayBodySchema, gatewayOperation } from "./gateway-
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
 import { comboTargets, shouldFallback } from "./combos";
-import { aliasTarget } from "./aliases";
+import { aliasTarget, withAliasIdentity } from "./aliases";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 
 export const gatewayHeaders = {
@@ -84,7 +84,7 @@ export async function handleGateway(request: Request, path: string) {
       if (value) headers.set(name, value);
     }
     if (path.includes("messages") && !headers.has("anthropic-version")) headers.set("anthropic-version", "2023-06-01");
-    const memberBody = { ...body, model };
+    const memberBody = alias ? withAliasIdentity({ ...body, model }, alias.name, isAnthropicMessage) : { ...body, model };
     const upstreamBody = isAnthropicMessage ? anthropicRequestBody(memberBody) : memberBody;
     const init: RequestInit = { method: "POST", headers, body: JSON.stringify(upstreamBody), signal: request.signal, redirect: "manual" };
     let upstream: Response;

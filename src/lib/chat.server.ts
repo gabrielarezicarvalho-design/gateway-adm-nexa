@@ -5,7 +5,7 @@ import type { Database, Json } from "@/integrations/supabase/types";
 import { canTestModel, chatRequestSchema, validateChatMessages } from "./chat-validation";
 import { isApprovedPanelRole } from "./panel-access";
 import { comboTargets } from "./combos";
-import { aliasTarget } from "./aliases";
+import { aliasIdentity, aliasTarget } from "./aliases";
 import { keepOpenAIChunks, postChat } from "./chat-route";
 
 export async function handleChat(request: Request) {
@@ -88,6 +88,9 @@ export async function handleChat(request: Request) {
     .eq("id", body.threadId);
   if (titleError) return fail("Não foi possível atualizar a conversa.", 500);
   const modelMessages = await convertToModelMessages(messages);
+  const upstreamMessages = body.aliasId
+    ? [{ role: "system", content: aliasIdentity(body.model) }, ...modelMessages]
+    : modelMessages;
   let upstream: Response | undefined;
   let reason = "Não foi possível conectar ao provedor.";
   let status = 502;
@@ -98,7 +101,7 @@ export async function handleChat(request: Request) {
       const res = await postChat(conn.base_url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${conn.api_key}`, "x-api-key": conn.api_key },
-        body: JSON.stringify({ model, messages: modelMessages, stream: true }),
+        body: JSON.stringify({ model, messages: upstreamMessages, stream: true }),
         signal: request.signal,
       });
       if (res.ok) { upstream = res; used = target; break; }
