@@ -6,7 +6,7 @@ export function chatCompletionPaths(baseUrl: string): string[] {
 
 /** POST to the standard chat path, retrying the alternate path only when the provider answers 400. */
 export async function postChat(baseUrl: string, init: RequestInit, doFetch: typeof fetch = fetch): Promise<Response> {
-  const [primary, alternate] = chatCompletionPaths(baseUrl);
+  const [primary = "", alternate = ""] = chatCompletionPaths(baseUrl);
   const first = await doFetch(primary, init);
   if (first.status !== 400) return first;
   const second = await doFetch(alternate, init);
