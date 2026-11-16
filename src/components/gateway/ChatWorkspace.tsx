@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { threadsQuery } from "@/lib/chat-queries";
 import { connectionsQuery } from "./ConnectionsSection";
+import { combosQuery } from "./CombosSection";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -148,7 +149,10 @@ function ChatSession({
   initialMessages: UIMessage[];
   connections: { id: string; name: string; enabled: boolean; models: string[] }[];
 }) {
-  const options = connections
+  const { data: combos = [] } = useQuery(combosQuery);
+  const options: { value: string; connectionId?: string; comboId?: string; model: string; label: string }[] = [
+    ...combos.filter((c) => c.enabled).map((c) => ({ value: `combo:${c.id}`, comboId: c.id, model: c.name, label: `${c.name} · combo` })),
+    ...connections
     .filter((c) => c.enabled)
     .flatMap((c) =>
       c.models.map((model) => ({
@@ -157,7 +161,8 @@ function ChatSession({
         model,
         label: `${model} · ${c.name}`,
       })),
-    );
+    ),
+  ];
   const [selection, setSelection] = useState(options[0]?.value ?? "");
   const selected = options.find((o) => o.value === selection);
   const [input, setInput] = useState("");
@@ -281,7 +286,7 @@ function ChatSession({
           textarea.current?.focus();
           await sendMessage(
             { text },
-            { body: { threadId, connectionId: selected.connectionId, model: selected.model } },
+            { body: { threadId, connectionId: selected.connectionId, comboId: selected.comboId, model: selected.model } },
           );
           textarea.current?.focus();
           qc.invalidateQueries({ queryKey: ["chat-threads"] });

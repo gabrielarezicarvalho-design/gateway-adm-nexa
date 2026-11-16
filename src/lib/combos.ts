@@ -1,0 +1,22 @@
+export type ComboMember = { connection_id: string; model: string };
+export type Combo = { id: string; name: string; enabled: boolean; members: unknown };
+export type ConnectionTarget = { id: string; base_url: string; api_key: string; models: string[]; enabled?: boolean };
+
+export function comboMembers(raw: unknown): ComboMember[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((m): m is ComboMember => !!m && typeof m === "object" && typeof (m as ComboMember).connection_id === "string" && typeof (m as ComboMember).model === "string");
+}
+
+/** Ordered, still-valid targets of a combo: members whose connection is active and still offers the model. */
+export function comboTargets<C extends ConnectionTarget>(combo: Combo, connections: C[]) {
+  if (!combo.enabled) return [];
+  return comboMembers(combo.members).flatMap((m) => {
+    const conn = connections.find((c) => c.id === m.connection_id && c.enabled !== false && c.models.includes(m.model));
+    return conn ? [{ conn, model: m.model }] : [];
+  });
+}
+
+/** Any failure before the reply starts (network, redirect or non-2xx) moves to the next member. */
+export function shouldFallback(status: number) {
+  return status < 200 || status >= 300;
+}

@@ -4,6 +4,7 @@ import { convertToModelMessages, streamText } from "ai";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { canTestModel, chatRequestSchema, validateChatMessages } from "./chat-validation";
 import { isApprovedPanelRole } from "./panel-access";
+import { comboTargets } from "./combos";
 import { keepOpenAIChunks, postChat } from "./chat-route";
 
 export async function handleChat(request: Request) {
@@ -43,13 +44,16 @@ export async function handleChat(request: Request) {
     .eq("id", body.threadId)
     .single();
   if (!thread) return fail("Conversa não encontrada.", 404);
-  const { data: conn } = await db
-    .from("connections")
-    .select("base_url, api_key, enabled, models")
-    .eq("id", body.connectionId)
-    .single();
-  if (!conn || !canTestModel(conn, body.model))
-    return fail("Selecione um modelo de uma conexão ativa.", 400);
+  let targets: { conn: { base_url: string; api_key: string }; model: string }[] = [];
+  if (body.comboId) {
+    const { data: combo } = await db.from("model_combos").select("id, name, enabled, members").eq("id", body.comboId).single();
+    const { data: conns } = await db.from("connections").select("id, base_url, api_key, enabled, models");
+    if (combo) targets = comboTargets(combo, conns ?? []);
+  } else if (body.connectionId) {
+    const { data: conn } = await db.from("connections").select("base_url, api_key, enabled, models").eq("id", body.connectionId).single();
+    if (conn && canTestModel(conn, body.model)) targets = [{ conn, model: body.model }];
+  }
+  if (!targets.length) return fail("Selecione um modelo de uma conexão ativa.", 400);
   const last = messages.at(-1);
   if (!last || last.role !== "user") return fail("Envie uma mensagem para testar.", 400);
   const { error: saveError } = await db.from("chat_messages").upsert(
@@ -76,42 +80,43 @@ export async function handleChat(request: Request) {
     .eq("id", body.threadId);
   if (titleError) return fail("Não foi possível atualizar a conversa.", 500);
   const modelMessages = await convertToModelMessages(messages);
-  let upstream: Response;
-  try {
-    upstream = await postChat(conn.base_url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${conn.api_key}`,
-        "x-api-key": conn.api_key,
-      },
-      body: JSON.stringify({ model: body.model, messages: modelMessages, stream: true }),
-      signal: request.signal,
-    });
-  } catch {
-    return fail(
-      request.signal.aborted ? "Teste interrompido." : "Não foi possível conectar ao provedor.",
-      request.signal.aborted ? 499 : 502,
-    );
-  }
-  if (!upstream.ok) {
-    let reason = `O provedor respondeu ${upstream.status}.`;
+  let upstream: Response | undefined;
+  let reason = "Não foi possível conectar ao provedor.";
+  let status = 502;
+  let used = targets[0]!;
+  for (const target of targets) {
+    const { conn, model } = target;
     try {
-      const error = await upstream.json();
-      const text = error?.error?.message ?? error?.message;
-      if (typeof text === "string") reason = text.replaceAll(conn.api_key, "[chave protegida]");
+      const res = await postChat(conn.base_url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${conn.api_key}`, "x-api-key": conn.api_key },
+        body: JSON.stringify({ model, messages: modelMessages, stream: true }),
+        signal: request.signal,
+      });
+      if (res.ok) { upstream = res; used = target; break; }
+      status = res.status;
+      reason = `${model}: o provedor respondeu ${res.status}.`;
+      try {
+        const error = await res.json();
+        const text = error?.error?.message ?? error?.message;
+        if (typeof text === "string") reason = `${model}: ${text.replaceAll(conn.api_key, "[chave protegida]")}`;
+      } catch { /* keep safe status message */ }
     } catch {
-      /* keep safe status message */
+      if (request.signal.aborted) return fail("Teste interrompido.", 499);
+      reason = `${model}: não foi possível conectar ao provedor.`;
+      status = 502;
     }
-    return fail(reason, upstream.status);
   }
+  if (!upstream) return fail(reason, status);
+  const conn = used.conn;
+  const answeredBy = used.model;
   const provider = createOpenAICompatible({
     name: "connected",
     baseURL: conn.base_url.replace(/\/+$/, ""),
     fetch: async () => new Response(upstream.body ? keepOpenAIChunks(upstream.body) : null, { status: upstream.status, headers: upstream.headers }),
   });
   const result = streamText({
-    model: provider(body.model),
+    model: provider(answeredBy),
     messages: modelMessages,
     maxRetries: 0,
     abortSignal: request.signal,
@@ -128,7 +133,7 @@ export async function handleChat(request: Request) {
           message_id: responseMessage.id,
           role: "assistant",
           parts: responseMessage.parts.filter((part) => part.type === "text") as Json,
-          model: body.model,
+          model: body.comboId ? `${body.model} → ${answeredBy}` : answeredBy,
         },
         { onConflict: "thread_id,message_id" },
       );

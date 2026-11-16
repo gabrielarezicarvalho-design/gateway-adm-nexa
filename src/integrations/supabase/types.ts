@@ -236,6 +236,33 @@ export type Database = {
           },
         ]
       }
+      model_combos: {
+        Row: {
+          created_at: string
+          enabled: boolean
+          id: string
+          members: Json
+          name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          members?: Json
+          name: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          members?: Json
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
