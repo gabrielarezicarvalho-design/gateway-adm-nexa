@@ -17,3 +17,10 @@
 - [x] Exibir configuração para Claude Code e terminal, esclarecendo a limitação do Claude Desktop.
 - [x] Testar chamadas reais OpenAI, recusas sem chave, revogação e apresentação no painel.
 - [ ] Validar Claude Code: bloqueado pelo provedor, que responde a /messages com eventos incompatíveis com Anthropic; Claude Desktop não permite substituir a API nativa.
+
+# Repor a cópia remixada
+- [x] Criar as contas de acesso (suporte@nexapro.site admin, suportezirionai@gmail.com admin, paulojuniorbls@gmail.com cliente) e verificar login das três.
+- [x] Reativar o bloqueio de cadastro público depois de criar as contas.
+- [ ] Recadastrar as conexões dos provedores: aguarda as chaves de cada fornecedor.
+- [ ] Reemitir as chaves dos clientes e as regras de IP.
+- [ ] Publicar no domínio painel.tokens-token.com.
