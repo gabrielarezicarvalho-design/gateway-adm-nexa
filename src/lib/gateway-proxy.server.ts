@@ -4,6 +4,7 @@ import { availableModels, gatewayBodySchema, gatewayOperation } from "./gateway-
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
 import { comboTargets, shouldFallback } from "./combos";
+import { aliasTarget } from "./aliases";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 
 export const gatewayHeaders = {
@@ -60,11 +61,15 @@ export async function handleGateway(request: Request, path: string) {
     .select("id, base_url, api_key, models").eq("user_id", auth.user_id).eq("enabled", true).order("created_at");
   const { data: combos, error: comboError } = await supabaseAdmin.from("model_combos")
     .select("id, name, enabled, members").eq("user_id", auth.user_id).eq("enabled", true);
-  if (connError || comboError) return fail("Gateway indisponível.", 503);
-  if (op.scope === "models") return Response.json({ object: "list", data: availableModels([...(connections ?? []), { models: (combos ?? []).map((c) => c.name) }], auth.allowed_models ?? []).map((id) => ({ id, object: "model", created: 0, owned_by: "tokens" })) }, { headers: gatewayHeaders });
+  const { data: aliases, error: aliasError } = await supabaseAdmin.from("model_aliases")
+    .select("id, name, enabled, connection_id, model").eq("user_id", auth.user_id).eq("enabled", true);
+  if (connError || comboError || aliasError) return fail("Gateway indisponível.", 503);
+  if (op.scope === "models") return Response.json({ object: "list", data: availableModels([...(connections ?? []), { models: (combos ?? []).map((c) => c.name) }, { models: (aliases ?? []).map((a) => a.name) }], auth.allowed_models ?? []).map((id) => ({ id, object: "model", created: 0, owned_by: "tokens" })) }, { headers: gatewayHeaders });
   if (!body) return fail("Requisição inválida.", 400);
   const combo = combos?.find((c) => c.name === body.model);
-  const targets = combo ? comboTargets(combo, connections ?? []) : (connections ?? []).filter((c) => c.models.includes(body.model)).slice(0, 1).map((conn) => ({ conn, model: body.model }));
+  const alias = aliases?.find((a) => a.name === body.model);
+  const aliasResolved = alias ? aliasTarget(alias, connections ?? []) : null;
+  const targets = combo ? comboTargets(combo, connections ?? []) : aliasResolved ? [aliasResolved] : (connections ?? []).filter((c) => c.models.includes(body.model)).slice(0, 1).map((conn) => ({ conn, model: body.model }));
   if (!targets.length) return fail("Modelo não disponível em uma conexão ativa.", 404);
   const isAnthropicMessage = path === "v1/messages";
   let lastFail = fail("Não foi possível conectar ao provedor.", 502);

@@ -236,6 +236,44 @@ export type Database = {
           },
         ]
       }
+      model_aliases: {
+        Row: {
+          connection_id: string
+          created_at: string
+          enabled: boolean
+          id: string
+          model: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          connection_id: string
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          model: string
+          name: string
+          user_id?: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          model?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "model_aliases_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       model_combos: {
         Row: {
           created_at: string

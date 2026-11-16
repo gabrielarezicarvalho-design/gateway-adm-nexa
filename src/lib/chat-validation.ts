@@ -5,6 +5,7 @@ export const chatRequestSchema = z.object({
   threadId: z.string().uuid(),
   connectionId: z.string().uuid().optional(),
   comboId: z.string().uuid().optional(),
+  aliasId: z.string().uuid().optional(),
   model: z.string().min(1),
   messages: z.array(z.unknown()).min(1),
 });

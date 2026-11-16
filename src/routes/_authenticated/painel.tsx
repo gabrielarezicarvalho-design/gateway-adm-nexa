@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut, MessageSquare, Layers } from "lucide-react";
+import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut, MessageSquare, Layers, Tag } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { KeysSection, keysQuery } from "@/components/gateway/KeysSection";
@@ -9,6 +9,7 @@ import { AccessSection } from "@/components/gateway/AccessSection";
 import { IpSection } from "@/components/gateway/IpSection";
 import { ConnectionsSection, connectionsQuery } from "@/components/gateway/ConnectionsSection";
 import { CombosSection } from "@/components/gateway/CombosSection";
+import { AliasesSection } from "@/components/gateway/AliasesSection";
 import { ModelsSection } from "@/components/gateway/ModelsSection";
 import { PasswordChange } from "@/components/gateway/PasswordChange";
 
@@ -33,6 +34,7 @@ const TABS = [
   { id: "conn", label: "Conexões", icon: Plug, el: ConnectionsSection },
   { id: "models", label: "Modelos", icon: Boxes, el: ModelsSection },
   { id: "combos", label: "Combos", icon: Layers, el: CombosSection },
+  { id: "aliases", label: "Apelidos", icon: Tag, el: AliasesSection },
 ] as const;
 
 function Painel() {

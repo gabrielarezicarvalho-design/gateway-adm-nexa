@@ -5,6 +5,7 @@ import type { Database, Json } from "@/integrations/supabase/types";
 import { canTestModel, chatRequestSchema, validateChatMessages } from "./chat-validation";
 import { isApprovedPanelRole } from "./panel-access";
 import { comboTargets } from "./combos";
+import { aliasTarget } from "./aliases";
 import { keepOpenAIChunks, postChat } from "./chat-route";
 
 export async function handleChat(request: Request) {
@@ -49,6 +50,13 @@ export async function handleChat(request: Request) {
     const { data: combo } = await db.from("model_combos").select("id, name, enabled, members").eq("id", body.comboId).single();
     const { data: conns } = await db.from("connections").select("id, base_url, api_key, enabled, models");
     if (combo) targets = comboTargets(combo, conns ?? []);
+  } else if (body.aliasId) {
+    const { data: alias } = await db.from("model_aliases").select("id, name, enabled, connection_id, model").eq("id", body.aliasId).single();
+    if (alias) {
+      const { data: conns } = await db.from("connections").select("id, base_url, api_key, enabled, models");
+      const resolved = aliasTarget(alias, conns ?? []);
+      if (resolved) targets = [resolved];
+    }
   } else if (body.connectionId) {
     const { data: conn } = await db.from("connections").select("base_url, api_key, enabled, models").eq("id", body.connectionId).single();
     if (conn && canTestModel(conn, body.model)) targets = [{ conn, model: body.model }];
@@ -133,7 +141,7 @@ export async function handleChat(request: Request) {
           message_id: responseMessage.id,
           role: "assistant",
           parts: responseMessage.parts.filter((part) => part.type === "text") as Json,
-          model: body.comboId ? `${body.model} → ${answeredBy}` : answeredBy,
+          model: body.comboId || body.aliasId ? `${body.model} → ${answeredBy}` : answeredBy,
         },
         { onConflict: "thread_id,message_id" },
       );
