@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { availableModels, gatewayBodySchema, gatewayOperation } from "./gateway-validation";
 import { isGatewayKey } from "./gateway-key";
+import { keepOpenAIChunks, postChat } from "./chat-route";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 
 export const gatewayHeaders = {
@@ -73,7 +74,8 @@ export async function handleGateway(request: Request, path: string) {
   try {
     const isAnthropicMessage = path === "v1/messages";
     const upstreamBody = isAnthropicMessage ? anthropicRequestBody(body) : body;
-    const upstream = await fetch(upstreamUrl, { method: "POST", headers, body: JSON.stringify(upstreamBody), signal: request.signal, redirect: "manual" });
+    const init: RequestInit = { method: "POST", headers, body: JSON.stringify(upstreamBody), signal: request.signal, redirect: "manual" };
+    const upstream = op.upstream === "/chat/completions" ? await postChat(conn.base_url, init) : await fetch(upstreamUrl, init);
     if (upstream.status >= 300 && upstream.status < 400) { await upstream.body?.cancel(); return fail("O provedor redirecionou a chamada.", 502); }
     if (!upstream.ok) {
       // Never forward arbitrary provider errors: they may contain credentials.
@@ -94,6 +96,7 @@ export async function handleGateway(request: Request, path: string) {
         return fail("O provedor retornou uma resposta incompatível com o Claude (mensagem ou uso de tokens inválido).", 502);
       }
     }
-    return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
+    const isOpenAIStream = op.upstream === "/chat/completions" && upstream.body && (upstream.headers.get("content-type") ?? "").includes("event-stream");
+    return new Response(isOpenAIStream && upstream.body ? keepOpenAIChunks(upstream.body) : upstream.body, { status: upstream.status, headers: responseHeaders });
   } catch (e) { console.error("gateway upstream fetch failed", e instanceof Error ? e.message : e); return fail("Não foi possível conectar ao provedor.", 502); }
 }

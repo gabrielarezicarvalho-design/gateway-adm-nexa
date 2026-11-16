@@ -4,6 +4,7 @@ import { convertToModelMessages, streamText } from "ai";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { canTestModel, chatRequestSchema, validateChatMessages } from "./chat-validation";
 import { isApprovedPanelRole } from "./panel-access";
+import { keepOpenAIChunks, postChat } from "./chat-route";
 
 export async function handleChat(request: Request) {
   const fail = (message: string, status: number) =>
@@ -77,7 +78,7 @@ export async function handleChat(request: Request) {
   const modelMessages = await convertToModelMessages(messages);
   let upstream: Response;
   try {
-    upstream = await fetch(`${conn.base_url.replace(/\/+$/, "")}/chat/completions`, {
+    upstream = await postChat(conn.base_url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -107,7 +108,7 @@ export async function handleChat(request: Request) {
   const provider = createOpenAICompatible({
     name: "connected",
     baseURL: conn.base_url.replace(/\/+$/, ""),
-    fetch: async () => upstream,
+    fetch: async () => new Response(upstream.body ? keepOpenAIChunks(upstream.body) : null, { status: upstream.status, headers: upstream.headers }),
   });
   const result = streamText({
     model: provider(body.model),
