@@ -20,3 +20,12 @@ export function comboTargets<C extends ConnectionTarget>(combo: Combo, connectio
 export function shouldFallback(status: number) {
   return status < 200 || status >= 300;
 }
+
+/** A combo member that has not started replying within this window is skipped for the next member. */
+export const COMBO_MEMBER_TIMEOUT_MS = 30_000;
+
+/** Client keys only see combo names in /models; real provider models stay hidden. */
+export function clientModelList(combos: { name: string; enabled: boolean }[], allowedModels: string[]) {
+  const names = [...new Set(combos.filter((c) => c.enabled).map((c) => c.name))];
+  return allowedModels.length ? names.filter((n) => allowedModels.includes(n)) : names;
+}

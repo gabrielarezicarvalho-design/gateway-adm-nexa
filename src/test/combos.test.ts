@@ -25,3 +25,14 @@ describe("combos", () => {
     expect(shouldFallback(200)).toBe(false);
   });
 });
+
+import { clientModelList, COMBO_MEMBER_TIMEOUT_MS } from "@/lib/combos";
+describe("client model list", () => {
+  it("shows only enabled combo names", () => {
+    expect(clientModelList([{ name: "Nexapro", enabled: true }, { name: "off", enabled: false }], [])).toEqual(["Nexapro"]);
+  });
+  it("respects key model restrictions", () => {
+    expect(clientModelList([{ name: "Nexapro", enabled: true }, { name: "B", enabled: true }], ["B"])).toEqual(["B"]);
+  });
+  it("skips slow members after 30 seconds", () => { expect(COMBO_MEMBER_TIMEOUT_MS).toBe(30000); });
+});

@@ -1,9 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { availableModels, gatewayBodySchema, gatewayOperation } from "./gateway-validation";
+import { gatewayBodySchema, gatewayOperation } from "./gateway-validation";
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
-import { comboTargets, shouldFallback } from "./combos";
+import { comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelList } from "./combos";
 import { aliasTarget, withAliasIdentity } from "./aliases";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 
@@ -64,7 +64,7 @@ export async function handleGateway(request: Request, path: string) {
   const { data: aliases, error: aliasError } = await supabaseAdmin.from("model_aliases")
     .select("id, name, enabled, connection_id, model").eq("user_id", auth.user_id).eq("enabled", true);
   if (connError || comboError || aliasError) return fail("Gateway indisponível.", 503);
-  if (op.scope === "models") return Response.json({ object: "list", data: availableModels([...(connections ?? []), { models: (combos ?? []).map((c) => c.name) }, { models: (aliases ?? []).map((a) => a.name) }], auth.allowed_models ?? []).map((id) => ({ id, object: "model", created: 0, owned_by: "tokens" })) }, { headers: gatewayHeaders });
+  if (op.scope === "models") return Response.json({ object: "list", data: clientModelList(combos ?? [], auth.allowed_models ?? []).map((id) => ({ id, object: "model", created: 0, owned_by: "tokens" })) }, { headers: gatewayHeaders });
   if (!body) return fail("Requisição inválida.", 400);
   const combo = combos?.find((c) => c.name === body.model);
   const alias = aliases?.find((a) => a.name === body.model);
@@ -86,14 +86,20 @@ export async function handleGateway(request: Request, path: string) {
     if (path.includes("messages") && !headers.has("anthropic-version")) headers.set("anthropic-version", "2023-06-01");
     const memberBody = alias ? withAliasIdentity({ ...body, model }, alias.name, isAnthropicMessage) : { ...body, model };
     const upstreamBody = isAnthropicMessage ? anthropicRequestBody(memberBody) : memberBody;
-    const init: RequestInit = { method: "POST", headers, body: JSON.stringify(upstreamBody), signal: request.signal, redirect: "manual" };
+    // Combo members get 30s to start replying; a slow member is abandoned for the next one.
+    const slow = new AbortController();
+    const timer = combo ? setTimeout(() => slow.abort(), COMBO_MEMBER_TIMEOUT_MS) : undefined;
+    const init: RequestInit = { method: "POST", headers, body: JSON.stringify(upstreamBody), signal: combo ? AbortSignal.any([request.signal, slow.signal]) : request.signal, redirect: "manual" };
     let upstream: Response;
     try { upstream = op.upstream === "/chat/completions" ? await postChat(conn.base_url, init) : await fetch(upstreamUrl, init); }
     catch (e) {
+      clearTimeout(timer);
       if (request.signal.aborted) return fail("Requisição interrompida.", 499);
+      if (slow.signal.aborted) { console.warn("combo fallback", { combo: combo?.name, model, reason: "timeout" }); lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
       console.error("gateway upstream fetch failed", e instanceof Error ? e.message : e);
       lastFail = fail("Não foi possível conectar ao provedor.", 502); continue;
     }
+    if (upstream.status >= 300) clearTimeout(timer);
     if (upstream.status >= 300 && upstream.status < 400) { await upstream.body?.cancel(); lastFail = fail("O provedor redirecionou a chamada.", 502); continue; }
     if (shouldFallback(upstream.status)) {
       // Never forward arbitrary provider errors: they may contain credentials.
@@ -102,6 +108,7 @@ export async function handleGateway(request: Request, path: string) {
       if (combo) console.warn("combo fallback", { combo: combo.name, model, status: upstream.status });
       continue;
     }
+    if (!(isAnthropicMessage && !upstreamBody.stream)) clearTimeout(timer);
     const responseHeaders = new Headers(gatewayHeaders);
     for (const name of ["content-type", "request-id", "retry-after"]) {
       const value = upstream.headers.get(name);
@@ -109,7 +116,11 @@ export async function handleGateway(request: Request, path: string) {
     }
     if (isAnthropicMessage && !upstreamBody.stream) {
       try {
-        const message = parseAnthropicMessage(await upstream.text());
+        let text: string;
+        try { text = await upstream.text(); }
+        catch { clearTimeout(timer); if (request.signal.aborted) return fail("Requisição interrompida.", 499); lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
+        clearTimeout(timer);
+        const message = parseAnthropicMessage(text);
         return Response.json(message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
       } catch {
         console.error("gateway invalid Anthropic validation response", { model, status: upstream.status });

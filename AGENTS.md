@@ -42,3 +42,5 @@ use the editor.
 - Owner-defined combos (`public.model_combos`, logic in `src/lib/combos.ts`) are the only fallback: a key authorizes the combo name, members are tried in saved order, and any pre-response failure moves to the next member in the client's own protocol. Why: fallback must stay explicit, ordered and controlled by the panel owner.
 - Non-streaming Anthropic messages explicitly request stream=false and return validated native JSON with real usage; only a stray terminal SSE marker is removed. Why: Claude model validation must not receive a streaming envelope or fabricated token counts.
 - OpenAI chat calls go through `src/lib/chat-route.ts`, retrying the provider's `/chat/` path only after a 400 on `/chat/completions`. Why: some providers serve certain models only on their alternate path.
+
+- Client keys list only combo names in /models; combo members not replying within 30s are skipped for the next member. Why: clients pick a combo, and the panel owner controls which real models rotate behind it.
