@@ -1,12 +1,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Layers, Plus, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Layers, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { comboMembers, type ComboMember } from "@/lib/combos";
 import { connectionsQuery } from "./ConnectionsSection";
 import { Empty } from "./KeysSection";
@@ -26,17 +25,17 @@ export function CombosSection() {
   const { data: conns = [] } = useQuery(connectionsQuery);
   const [name, setName] = useState("");
   const [members, setMembers] = useState<ComboMember[]>([]);
-  const [pick, setPick] = useState("");
-  const options = conns.flatMap((c) => c.models.map((m) => ({ value: `${c.id}|${m}`, label: `${m} · ${c.name}` })));
   const connName = (id: string) => conns.find((c) => c.id === id)?.name ?? "conexão removida";
   const refresh = () => qc.invalidateQueries({ queryKey: ["model-combos"] });
 
-  function add() {
-    const [connection_id, ...rest] = pick.split("|");
-    const model = rest.join("|");
-    if (!connection_id || !model || members.some((m) => m.connection_id === connection_id && m.model === model)) return;
-    setMembers([...members, { connection_id, model }]);
-    setPick("");
+  const has = (connection_id: string, model: string) => members.some((m) => m.connection_id === connection_id && m.model === model);
+  function toggle(connection_id: string, model: string) {
+    if (has(connection_id, model)) setMembers(members.filter((m) => !(m.connection_id === connection_id && m.model === model)));
+    else setMembers([...members, { connection_id, model }]);
+  }
+  function addAll(connection_id: string, models: string[]) {
+    const fresh = models.filter((m) => !has(connection_id, m)).map((m) => ({ connection_id, model: m }));
+    if (fresh.length) setMembers([...members, ...fresh]);
   }
   function move(list: ComboMember[], i: number, d: number) {
     const next = [...list];
@@ -83,12 +82,28 @@ export function CombosSection() {
       </div>
       <div className="terminal-card space-y-3 p-4">
         <Input placeholder="Nome do combo (ex.: claude-auto)" value={name} onChange={(e) => setName(e.target.value)} className="font-mono" />
-        <div className="flex gap-2">
-          <Select value={pick} onValueChange={setPick}>
-            <SelectTrigger aria-label="Modelo para o combo" className="min-w-0 flex-1 font-mono text-xs"><SelectValue placeholder="Escolha um modelo" /></SelectTrigger>
-            <SelectContent>{options.map((o) => <SelectItem key={o.value} value={o.value} className="font-mono text-xs">{o.label}</SelectItem>)}</SelectContent>
-          </Select>
-          <Button variant="outline" onClick={add} disabled={!pick}><Plus /> Adicionar</Button>
+        <div className="space-y-3">
+          {conns.filter((c) => c.models.length > 0).map((c) => (
+            <div key={c.id} className="rounded border p-2">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="text-xs font-medium">{c.name} <span className="text-muted-foreground">({c.models.length})</span></span>
+                <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => addAll(c.id, c.models)}>Todos</Button>
+              </div>
+              <ul className="grid gap-1 sm:grid-cols-2">
+                {c.models.map((m) => {
+                  const on = has(c.id, m);
+                  return (
+                    <li key={m}>
+                      <button type="button" onClick={() => toggle(c.id, m)} aria-pressed={on}
+                        className={`w-full truncate rounded px-2 py-1 text-left font-mono text-xs ${on ? "bg-primary/15 text-primary" : "bg-muted/40 text-muted-foreground"}`}>
+                        {m}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </div>
         <MemberList list={members} onChange={setMembers} />
         <Button onClick={save}><Layers /> Criar combo</Button>
