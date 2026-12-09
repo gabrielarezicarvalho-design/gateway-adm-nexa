@@ -309,6 +309,34 @@ export type Database = {
         }
         Relationships: []
       }
+      token_usage_totals: {
+        Row: {
+          input_tokens: number
+          output_tokens: number
+          started_at: string
+          total_tokens: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          input_tokens?: number
+          output_tokens?: number
+          started_at?: string
+          total_tokens?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          input_tokens?: number
+          output_tokens?: number
+          started_at?: string
+          total_tokens?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -343,6 +371,15 @@ export type Database = {
         Returns: Json
       }
       has_panel_access: { Args: Record<PropertyKey, never>; Returns: boolean }
+      record_token_usage: {
+        Args: {
+          p_input: number
+          p_output: number
+          p_total: number
+          p_user_id: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "user"

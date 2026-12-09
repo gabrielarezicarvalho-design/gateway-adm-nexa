@@ -6,6 +6,8 @@ import { keepOpenAIChunks, postChat } from "./chat-route";
 import { comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelList } from "./combos";
 import { aliasTarget, withAliasIdentity } from "./aliases";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
+import { extractTokenUsage, observeTokenUsage } from "./token-usage";
+import { recordTokenUsage } from "./token-usage.server";
 
 export const gatewayHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -55,6 +57,7 @@ export async function handleGateway(request: Request, path: string) {
   if (error || !data || typeof data !== "object" || Array.isArray(data)) return fail("Gateway indisponível.", 503);
   const auth = data as { status?: number; message?: string; user_id?: string; allowed_models?: string[] };
   if (auth.status !== 200 || !auth.user_id) return fail(auth.message ?? "Acesso não autorizado.", auth.status ?? 401);
+  const ownerId = auth.user_id;
   // Privileged access starts only after the credential and all key policies passed.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: connections, error: connError } = await supabaseAdmin.from("connections")
@@ -85,7 +88,9 @@ export async function handleGateway(request: Request, path: string) {
     }
     if (path.includes("messages") && !headers.has("anthropic-version")) headers.set("anthropic-version", "2023-06-01");
     const memberBody = alias ? withAliasIdentity({ ...body, model }, alias.name, isAnthropicMessage) : { ...body, model };
-    const upstreamBody = isAnthropicMessage ? anthropicRequestBody(memberBody) : memberBody;
+    const upstreamBody = isAnthropicMessage ? anthropicRequestBody(memberBody) : op.upstream === "/chat/completions" && memberBody.stream
+      ? { ...memberBody, stream_options: { ...(typeof memberBody["stream_options"] === "object" && memberBody["stream_options"] !== null ? memberBody["stream_options"] : {}), include_usage: true } }
+      : memberBody;
     // Combo members get 30s to start replying; a slow member is abandoned for the next one.
     const slow = new AbortController();
     const timer = combo ? setTimeout(() => slow.abort(), COMBO_MEMBER_TIMEOUT_MS) : undefined;
@@ -121,6 +126,7 @@ export async function handleGateway(request: Request, path: string) {
         catch { clearTimeout(timer); if (request.signal.aborted) return fail("Requisição interrompida.", 499); lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
         clearTimeout(timer);
         const message = parseAnthropicMessage(text);
+        await recordTokenUsage(ownerId, extractTokenUsage(message));
         return Response.json(message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
       } catch {
         console.error("gateway invalid Anthropic validation response", { model, status: upstream.status });
@@ -129,7 +135,8 @@ export async function handleGateway(request: Request, path: string) {
       }
     }
     const isOpenAIStream = op.upstream === "/chat/completions" && upstream.body && (upstream.headers.get("content-type") ?? "").includes("event-stream");
-    return new Response(isOpenAIStream && upstream.body ? keepOpenAIChunks(upstream.body) : upstream.body, { status: upstream.status, headers: responseHeaders });
+    const tracked = upstream.body ? observeTokenUsage(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage)) : null;
+    return new Response(isOpenAIStream && tracked ? keepOpenAIChunks(tracked) : tracked, { status: upstream.status, headers: responseHeaders });
   }
   return lastFail;
 }

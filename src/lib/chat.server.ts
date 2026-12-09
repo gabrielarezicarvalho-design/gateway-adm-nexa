@@ -7,6 +7,8 @@ import { isApprovedPanelRole } from "./panel-access";
 import { comboTargets } from "./combos";
 import { aliasIdentity, aliasTarget } from "./aliases";
 import { keepOpenAIChunks, postChat } from "./chat-route";
+import { observeTokenUsage } from "./token-usage";
+import { recordTokenUsage } from "./token-usage.server";
 
 export async function handleChat(request: Request) {
   const fail = (message: string, status: number) =>
@@ -29,6 +31,7 @@ export async function handleChat(request: Request) {
   });
   const { data: identity, error: authError } = await db.auth.getUser(token);
   if (authError || !identity.user) return fail("Sua sessão expirou. Entre novamente.", 401);
+  const userId = identity.user.id;
   const { data: roles, error: roleError } = await db.from("user_roles").select("role").eq("user_id", identity.user.id);
   if (roleError || !roles?.some((row) => isApprovedPanelRole(row.role))) return fail("Acesso ao painel não autorizado.", 403);
   let body;
@@ -69,7 +72,7 @@ export async function handleChat(request: Request) {
       thread_id: body.threadId,
       message_id: last.id,
       role: "user",
-      parts: last.parts as Json,
+      parts: last.parts as NonNullable<Json>,
       model: body.model,
     },
     { onConflict: "thread_id,message_id" },
@@ -94,14 +97,14 @@ export async function handleChat(request: Request) {
   let upstream: Response | undefined;
   let reason = "Não foi possível conectar ao provedor.";
   let status = 502;
-  let used = targets[0]!;
+  let used = targets[0];
   for (const target of targets) {
     const { conn, model } = target;
     try {
       const res = await postChat(conn.base_url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${conn.api_key}`, "x-api-key": conn.api_key },
-        body: JSON.stringify({ model, messages: upstreamMessages, stream: true }),
+        body: JSON.stringify({ model, messages: upstreamMessages, stream: true, stream_options: { include_usage: true } }),
         signal: request.signal,
       });
       if (res.ok) { upstream = res; used = target; break; }
@@ -118,13 +121,14 @@ export async function handleChat(request: Request) {
       status = 502;
     }
   }
-  if (!upstream) return fail(reason, status);
+  if (!upstream || !used) return fail(reason, status);
   const conn = used.conn;
   const answeredBy = used.model;
+  const tracked = upstream.body ? observeTokenUsage(upstream.body, true, (usage) => recordTokenUsage(userId, usage)) : null;
   const provider = createOpenAICompatible({
     name: "connected",
     baseURL: conn.base_url.replace(/\/+$/, ""),
-    fetch: async () => new Response(upstream.body ? keepOpenAIChunks(upstream.body) : null, { status: upstream.status, headers: upstream.headers }),
+    fetch: async () => new Response(tracked ? keepOpenAIChunks(tracked) : null, { status: upstream.status, headers: upstream.headers }),
   });
   const result = streamText({
     model: provider(answeredBy),
@@ -143,7 +147,7 @@ export async function handleChat(request: Request) {
           thread_id: body.threadId,
           message_id: responseMessage.id,
           role: "assistant",
-          parts: responseMessage.parts.filter((part) => part.type === "text") as Json,
+          parts: responseMessage.parts.filter((part) => part.type === "text") as NonNullable<Json>,
           model: body.comboId || body.aliasId ? `${body.model} → ${answeredBy}` : answeredBy,
         },
         { onConflict: "thread_id,message_id" },

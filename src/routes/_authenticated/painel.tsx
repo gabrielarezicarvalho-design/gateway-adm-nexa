@@ -12,6 +12,7 @@ import { CombosSection } from "@/components/gateway/CombosSection";
 import { AliasesSection } from "@/components/gateway/AliasesSection";
 import { ModelsSection } from "@/components/gateway/ModelsSection";
 import { PasswordChange } from "@/components/gateway/PasswordChange";
+import { TokenUsageCard } from "@/components/gateway/TokenUsageCard";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -72,13 +73,14 @@ function Painel() {
         </div>
       </header>
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {stats.map((s) => (
             <div key={s.label} className="terminal-card p-4">
               <p className="font-mono text-3xl font-bold text-primary">{s.value}</p>
               <p className="text-xs text-muted-foreground">{s.label}</p>
             </div>
           ))}
+          <TokenUsageCard userId={user.id} />
         </div>
         <nav className="-mx-4 flex gap-1 overflow-x-auto px-4">
           {TABS.map((t) => (

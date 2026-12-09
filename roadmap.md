@@ -1,3 +1,7 @@
+# Consumo de tokens
+- [ ] Registrar consumo real do Chat e das chaves dos clientes por conta.
+- [ ] Exibir e verificar o card de tokens acumulados no painel.
+
 # Acesso restrito
 - [x] Bloquear cadastro público e permitir apenas Gabriel e Paulo no painel.
 - [x] Preparar conta de Paulo com senha segura e troca da própria senha no painel.
