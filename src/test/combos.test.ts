@@ -26,7 +26,7 @@ describe("combos", () => {
   });
 });
 
-import { clientModelList, COMBO_MEMBER_TIMEOUT_MS } from "@/lib/combos";
+import { clientCombo, clientModelList, COMBO_MEMBER_TIMEOUT_MS } from "@/lib/combos";
 describe("client model list", () => {
   it("shows only enabled combo names", () => {
     expect(clientModelList([{ name: "Nexapro", enabled: true }, { name: "off", enabled: false }], [])).toEqual(["Nexapro"]);
@@ -35,4 +35,11 @@ describe("client model list", () => {
     expect(clientModelList([{ name: "Nexapro", enabled: true }, { name: "B", enabled: true }], ["B"])).toEqual(["B"]);
   });
   it("skips slow members after 30 seconds", () => { expect(COMBO_MEMBER_TIMEOUT_MS).toBe(30000); });
+  it("refuses provider model names for clients", () => {
+    expect(clientCombo([{ name: "Nexapro", enabled: true }], "claude-opus-5-5")).toBeNull();
+  });
+  it("accepts only enabled combo names for clients", () => {
+    expect(clientCombo([{ name: "Nexapro", enabled: true }], "Nexapro")?.name).toBe("Nexapro");
+    expect(clientCombo([{ name: "off", enabled: false }], "off")).toBeNull();
+  });
 });

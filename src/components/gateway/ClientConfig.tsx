@@ -7,11 +7,11 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { GATEWAY_BASE_URL, OPENAI_BASE_URL } from "@/lib/gateway-config";
-import { connectionsQuery } from "./ConnectionsSection";
+import { combosQuery } from "./CombosSection";
 
 export function ClientConfig() {
-  const { data: connections = [] } = useQuery(connectionsQuery);
-  const models = [...new Set(connections.filter((c) => c.enabled).flatMap((c) => c.models))];
+  const { data: combos = [] } = useQuery(combosQuery);
+  const models = [...new Set(combos.filter((c) => c.enabled).map((c) => c.name))];
   const [selection, setSelection] = useState("");
   const model = models.includes(selection) ? selection : models[0] ?? "";
   const [mode, setMode] = useState("claude");
@@ -39,7 +39,7 @@ export function ClientConfig() {
       </div>
       <div className="flex flex-wrap gap-2">
         <Select value={mode} onValueChange={setMode}><SelectTrigger aria-label="Cliente" className="w-48"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="claude">Claude Code · Bash</SelectItem><SelectItem value="curl">Terminal · Bash / curl</SelectItem></SelectContent></Select>
-        <Select value={model} onValueChange={setSelection} disabled={!models.length}><SelectTrigger aria-label="Modelo do cliente" className="w-full min-w-0 md:w-64"><SelectValue placeholder="Nenhum modelo disponível" /></SelectTrigger><SelectContent>{models.map((id) => <SelectItem key={id} value={id}>{id}</SelectItem>)}</SelectContent></Select>
+        <Select value={model} onValueChange={setSelection} disabled={!models.length}><SelectTrigger aria-label="Modelo do cliente" className="w-full min-w-0 md:w-64"><SelectValue placeholder="Nenhum combo disponível" /></SelectTrigger><SelectContent>{models.map((id) => <SelectItem key={id} value={id}>{id}</SelectItem>)}</SelectContent></Select>
         <Button variant="outline" disabled={!model} onClick={() => copy(command)}><Copy /> Copiar configuração</Button>
       </div>
       {model && <pre className="max-w-full overflow-x-auto bg-muted p-3 font-mono text-xs">{command}</pre>}

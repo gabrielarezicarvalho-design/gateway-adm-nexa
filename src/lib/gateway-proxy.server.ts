@@ -3,8 +3,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { gatewayBodySchema, gatewayOperation } from "./gateway-validation";
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
-import { comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelList } from "./combos";
-import { aliasTarget, withAliasIdentity } from "./aliases";
+import { clientCombo, comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelList } from "./combos";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 import { extractTokenUsage, observeTokenUsage } from "./token-usage";
 import { recordTokenUsage } from "./token-usage.server";
@@ -64,16 +63,13 @@ export async function handleGateway(request: Request, path: string) {
     .select("id, base_url, api_key, models").eq("user_id", auth.user_id).eq("enabled", true).order("created_at");
   const { data: combos, error: comboError } = await supabaseAdmin.from("model_combos")
     .select("id, name, enabled, members").eq("user_id", auth.user_id).eq("enabled", true);
-  const { data: aliases, error: aliasError } = await supabaseAdmin.from("model_aliases")
-    .select("id, name, enabled, connection_id, model").eq("user_id", auth.user_id).eq("enabled", true);
-  if (connError || comboError || aliasError) return fail("Gateway indisponível.", 503);
+  if (connError || comboError) return fail("Gateway indisponível.", 503);
   if (op.scope === "models") return Response.json({ object: "list", data: clientModelList(combos ?? [], auth.allowed_models ?? []).map((id) => ({ id, object: "model", created: 0, owned_by: "tokens" })) }, { headers: gatewayHeaders });
   if (!body) return fail("Requisição inválida.", 400);
-  const combo = combos?.find((c) => c.name === body.model);
-  const alias = aliases?.find((a) => a.name === body.model);
-  const aliasResolved = alias ? aliasTarget(alias, connections ?? []) : null;
-  const targets = combo ? comboTargets(combo, connections ?? []) : aliasResolved ? [aliasResolved] : (connections ?? []).filter((c) => c.models.includes(body.model)).slice(0, 1).map((conn) => ({ conn, model: body.model }));
-  if (!targets.length) return fail("Modelo não disponível em uma conexão ativa.", 404);
+  const combo = clientCombo(combos ?? [], body.model);
+  if (!combo) return fail("Use um combo disponível para esta chave.", 404);
+  const targets = comboTargets(combo, connections ?? []);
+  if (!targets.length) return fail("O combo não tem modelos ativos.", 404);
   const isAnthropicMessage = path === "v1/messages";
   let lastFail = fail("Não foi possível conectar ao provedor.", 502);
   for (const { conn, model } of targets) {
@@ -87,7 +83,7 @@ export async function handleGateway(request: Request, path: string) {
       if (value) headers.set(name, value);
     }
     if (path.includes("messages") && !headers.has("anthropic-version")) headers.set("anthropic-version", "2023-06-01");
-    const memberBody = alias ? withAliasIdentity({ ...body, model }, alias.name, isAnthropicMessage) : { ...body, model };
+    const memberBody = { ...body, model };
     const streamOptions = "stream_options" in memberBody ? memberBody.stream_options : null;
     const upstreamBody = isAnthropicMessage ? anthropicRequestBody(memberBody) : op.upstream === "/chat/completions" && memberBody.stream
       ? { ...memberBody, stream_options: { ...(typeof streamOptions === "object" && streamOptions !== null ? streamOptions : {}), include_usage: true } }

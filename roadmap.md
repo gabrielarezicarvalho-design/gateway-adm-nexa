@@ -16,6 +16,7 @@
 - [x] Corrigir envio após trocar de modelo na mesma conversa e verificar histórico preservado.
 
 # Acesso dos clientes
+- [x] Restringir listagem, configuração e chamadas das chaves dos clientes apenas aos combos.
 - [x] Corrigir formato JSON da validação Anthropic e verificar chamada real e testes na prévia.
 - [ ] Confirmar troca para Fable 5.2 no Claude: aguarda publicação e conexão ativa que ofereça esse combo (catálogo atual não inclui Fable 5.2).
 - [x] Preparar API no domínio próprio com autenticação por chave e controles existentes; aguarda publicação para o domínio servir esta versão.

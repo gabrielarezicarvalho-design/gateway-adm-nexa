@@ -29,3 +29,8 @@ export function clientModelList(combos: { name: string; enabled: boolean }[], al
   const names = [...new Set(combos.filter((c) => c.enabled).map((c) => c.name))];
   return allowedModels.length ? names.filter((n) => allowedModels.includes(n)) : names;
 }
+
+/** Only enabled owner-defined combos are callable by client keys. */
+export function clientCombo<C extends { name: string; enabled: boolean }>(combos: C[], model: string) {
+  return combos.find((c) => c.enabled && c.name === model) ?? null;
+}
