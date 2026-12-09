@@ -31,6 +31,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           allowed_models?: string[]
           created_at?: string
@@ -71,17 +72,18 @@ export type Database = {
           id: string
           message_id: string
           model: string | null
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           thread_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           message_id: string
           model?: string | null
-          parts?: Json
+          parts?: NonNullable<Json>
           role: string
           thread_id: string
           user_id?: string
@@ -91,7 +93,7 @@ export type Database = {
           id?: string
           message_id?: string
           model?: string | null
-          parts?: Json
+          parts?: NonNullable<Json>
           role?: string
           thread_id?: string
           user_id?: string
@@ -114,6 +116,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -143,6 +146,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           api_key: string
           base_url: string
@@ -175,6 +179,7 @@ export type Database = {
           requests: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           api_key_id: string
           requests: number
@@ -206,6 +211,7 @@ export type Database = {
           rule_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           api_key_id?: string | null
           created_at?: string
@@ -246,6 +252,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           connection_id: string
           created_at?: string
@@ -279,15 +286,16 @@ export type Database = {
           created_at: string
           enabled: boolean
           id: string
-          members: Json
+          members: NonNullable<Json>
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enabled?: boolean
           id?: string
-          members?: Json
+          members?: NonNullable<Json>
           name: string
           user_id?: string
         }
@@ -295,7 +303,7 @@ export type Database = {
           created_at?: string
           enabled?: boolean
           id?: string
-          members?: Json
+          members?: NonNullable<Json>
           name?: string
           user_id?: string
         }
@@ -307,6 +315,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -333,7 +342,7 @@ export type Database = {
         }
         Returns: Json
       }
-      has_panel_access: { Args: never; Returns: boolean }
+      has_panel_access: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"
