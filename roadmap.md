@@ -16,6 +16,8 @@
 - [x] Corrigir envio após trocar de modelo na mesma conversa e verificar histórico preservado.
 
 # Acesso dos clientes
+- [x] Verificar descoberta dos combos com os campos esperados pelo Claude e preservar compatibilidade OpenAI (chave temporária, resposta 200 com um combo).
+- [ ] Confirmar descoberta no aplicativo Claude: aguarda publicação; o endereço publicado ainda retorna a lista sem os campos Anthropic.
 - [x] Restringir listagem, configuração e chamadas das chaves dos clientes apenas aos combos.
 - [x] Corrigir formato JSON da validação Anthropic e verificar chamada real e testes na prévia.
 - [ ] Confirmar troca para Fable 5.2 no Claude: aguarda publicação e conexão ativa que ofereça esse combo (catálogo atual não inclui Fable 5.2).

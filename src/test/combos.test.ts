@@ -26,7 +26,7 @@ describe("combos", () => {
   });
 });
 
-import { clientCombo, clientModelList, COMBO_MEMBER_TIMEOUT_MS } from "@/lib/combos";
+import { clientCombo, clientModelCatalog, clientModelList, COMBO_MEMBER_TIMEOUT_MS } from "@/lib/combos";
 describe("client model list", () => {
   it("shows only enabled combo names", () => {
     expect(clientModelList([{ name: "Nexapro", enabled: true }, { name: "off", enabled: false }], [])).toEqual(["Nexapro"]);
@@ -41,5 +41,13 @@ describe("client model list", () => {
   it("accepts only enabled combo names for clients", () => {
     expect(clientCombo([{ name: "Nexapro", enabled: true }], "Nexapro")?.name).toBe("Nexapro");
     expect(clientCombo([{ name: "off", enabled: false }], "off")).toBeNull();
+  });
+  it("publishes combo discovery in both Anthropic and OpenAI formats", () => {
+    const catalog = clientModelCatalog([{ name: "Nexapro", enabled: true }], []);
+    expect(catalog).toEqual({ object: "list", data: [{ id: "Nexapro", object: "model", type: "model", display_name: "Nexapro", created: 0, created_at: "1970-01-01T00:00:00Z", owned_by: "tokens" }], has_more: false, first_id: "Nexapro", last_id: "Nexapro" });
+  });
+  it("keeps discovery empty for disabled and unauthorized combos", () => {
+    expect(clientModelCatalog([{ name: "off", enabled: false }, { name: "restricted", enabled: true }], ["Nexapro"]).data).toEqual([]);
+    expect(clientModelCatalog([], [])).toMatchObject({ has_more: false, first_id: null, last_id: null });
   });
 });

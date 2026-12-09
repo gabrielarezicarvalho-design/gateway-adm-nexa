@@ -34,3 +34,18 @@ export function clientModelList(combos: { name: string; enabled: boolean }[], al
 export function clientCombo<C extends { name: string; enabled: boolean }>(combos: C[], model: string) {
   return combos.find((c) => c.enabled && c.name === model) ?? null;
 }
+
+/** Shared OpenAI/Anthropic discovery envelope; unknown model release dates use the epoch. */
+export function clientModelCatalog(combos: { name: string; enabled: boolean }[], allowedModels: string[]) {
+  const names = clientModelList(combos, allowedModels);
+  return {
+    object: "list",
+    data: names.map((id) => ({
+      id, object: "model", type: "model", display_name: id,
+      created: 0, created_at: "1970-01-01T00:00:00Z", owned_by: "tokens",
+    })),
+    has_more: false,
+    first_id: names[0] ?? null,
+    last_id: names.at(-1) ?? null,
+  };
+}

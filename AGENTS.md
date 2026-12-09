@@ -45,3 +45,4 @@ use the editor.
 - OpenAI chat calls go through `src/lib/chat-route.ts`, retrying the provider's `/chat/` path only after a 400 on `/chat/completions`. Why: some providers serve certain models only on their alternate path.
 
 - Client keys list only combo names in /models; combo members not replying within 30s are skipped for the next member. Why: clients pick a combo, and the panel owner controls which real models rotate behind it.
+- Model discovery uses a shared OpenAI/Anthropic envelope with native type, display_name, RFC3339 created_at and pagination fields while exposing only authorized combos. Why: Claude discovery must recognize the same combo catalog as OpenAI clients without fabricated capabilities.

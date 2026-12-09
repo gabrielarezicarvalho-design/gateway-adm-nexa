@@ -3,7 +3,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { gatewayBodySchema, gatewayOperation } from "./gateway-validation";
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
-import { clientCombo, comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelList } from "./combos";
+import { clientCombo, comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelCatalog } from "./combos";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 import { extractTokenUsage, observeTokenUsage } from "./token-usage";
 import { recordTokenUsage } from "./token-usage.server";
@@ -64,7 +64,7 @@ export async function handleGateway(request: Request, path: string) {
   const { data: combos, error: comboError } = await supabaseAdmin.from("model_combos")
     .select("id, name, enabled, members").eq("user_id", auth.user_id).eq("enabled", true);
   if (connError || comboError) return fail("Gateway indisponível.", 503);
-  if (op.scope === "models") return Response.json({ object: "list", data: clientModelList(combos ?? [], auth.allowed_models ?? []).map((id) => ({ id, object: "model", created: 0, owned_by: "tokens" })) }, { headers: gatewayHeaders });
+  if (op.scope === "models") return Response.json(clientModelCatalog(combos ?? [], auth.allowed_models ?? []), { headers: gatewayHeaders });
   if (!body) return fail("Requisição inválida.", 400);
   const combo = clientCombo(combos ?? [], body.model);
   if (!combo) return fail("Use um combo disponível para esta chave.", 404);
