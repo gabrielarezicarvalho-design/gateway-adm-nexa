@@ -1,6 +1,7 @@
 # Consumo de tokens
-- [ ] Registrar consumo real do Chat e das chaves dos clientes por conta.
-- [ ] Exibir e verificar o card de tokens acumulados no painel.
+- [x] Capturar consumo informado pelo fornecedor no Chat e nas chaves dos clientes por conta.
+- [x] Exibir e verificar o card de tokens acumulados, soma concorrente e divisão de entrada/saída com dados temporários.
+- [ ] Confirmar incremento com resposta real do fornecedor: bloqueado por recusa 400 no Chat e em /messages da conexão ativa.
 
 # Acesso restrito
 - [x] Bloquear cadastro público e permitir apenas Gabriel e Paulo no painel.

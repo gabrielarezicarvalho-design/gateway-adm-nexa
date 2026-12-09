@@ -88,8 +88,9 @@ export async function handleGateway(request: Request, path: string) {
     }
     if (path.includes("messages") && !headers.has("anthropic-version")) headers.set("anthropic-version", "2023-06-01");
     const memberBody = alias ? withAliasIdentity({ ...body, model }, alias.name, isAnthropicMessage) : { ...body, model };
+    const streamOptions = "stream_options" in memberBody ? memberBody.stream_options : null;
     const upstreamBody = isAnthropicMessage ? anthropicRequestBody(memberBody) : op.upstream === "/chat/completions" && memberBody.stream
-      ? { ...memberBody, stream_options: { ...(typeof memberBody["stream_options"] === "object" && memberBody["stream_options"] !== null ? memberBody["stream_options"] : {}), include_usage: true } }
+      ? { ...memberBody, stream_options: { ...(typeof streamOptions === "object" && streamOptions !== null ? streamOptions : {}), include_usage: true } }
       : memberBody;
     // Combo members get 30s to start replying; a slow member is abandoned for the next one.
     const slow = new AbortController();
