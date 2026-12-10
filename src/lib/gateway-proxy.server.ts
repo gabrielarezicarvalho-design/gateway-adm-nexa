@@ -138,7 +138,7 @@ export async function handleGateway(request: Request, path: string) {
       }
     }
     const isOpenAIStream = op.upstream === "/chat/completions" && upstream.body && (upstream.headers.get("content-type") ?? "").includes("event-stream");
-    const tracked = upstream.body ? observeTokenUsage(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, path === "v1/messages/count_tokens" ? undefined : auth.id)) : null;
+    const tracked = upstream.body && path !== "v1/messages/count_tokens" ? observeTokenUsage(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, auth.id)) : upstream.body;
     return new Response(isOpenAIStream && tracked ? keepOpenAIChunks(tracked) : tracked, { status: upstream.status, headers: responseHeaders });
   }
   return lastFail;
