@@ -12,3 +12,11 @@ describe("Limites diários dos planos Mensal e GPT", () => {
     expect(GPT_PLANS.find((plan) => plan.name === `GPT ${name}`)?.dailyTokenLimit).toBe(limit);
   });
 });
+describe("Preço do plano Pro", () => {
+  it.each([
+    ["Mensal", MONTHLY_PLANS, "Pro"],
+    ["GPT", GPT_PLANS, "GPT Pro"],
+  ] as const)("Pro %s custa R$ 49,90 por mês", (_category, plans, name) => {
+    expect(plans.find((plan) => plan.name === name)?.priceCents).toBe(4990);
+  });
+});
