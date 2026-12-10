@@ -157,6 +157,21 @@
   .client-panel { animation: none; }
 }
 
+/* Light reference palette is isolated from the panel and other plan families. */
+.token-package-card {
+  --background: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --foreground: oklch(0.12 0 0);
+  --card-foreground: var(--foreground);
+  --muted-foreground: oklch(0.32 0.01 260);
+  --primary: oklch(0.59 0.19 40);
+  --border: oklch(0.86 0 0);
+  --accent: oklch(0.96 0 0);
+  --accent-foreground: var(--foreground);
+  --ring: var(--primary);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
 /* Reference composition, scoped to the public consultation card. */
 .client-reference-card { border: 1px solid var(--border); border-radius: 22px; background: var(--card); padding: 34px 36px 22px; box-shadow: 0 16px 40px -24px color-mix(in oklab, var(--foreground) 18%, transparent); }
 .client-reference-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; height: 48px; padding: 4px; border: 1px solid var(--border); border-radius: 13px; background: var(--muted); }

@@ -1,7 +1,7 @@
 /** Plans mirrored from cloudnexapro.site (same names, prices and descriptions). Prices in cents. */
 export type PlanTab = "tokens" | "mensal" | "gpt" | "combo";
 
-export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; best?: boolean; dailyTokenLimit?: number };
+export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; items?: readonly string[]; best?: boolean; dailyTokenLimit?: number };
 export type MonthlyPlan = { code: string; name: string; priceCents: number; dailyTokenLimit: number; originalCents?: number; badge?: string; description: string; items: string[]; featured?: boolean };
 
 export const PLAN_TABS: { id: PlanTab; label: string }[] = [
@@ -24,6 +24,15 @@ const TOKEN_PRICES_CENTS: Partial<Record<number, number>> = {
   250_000_000: 5990,
 };
 
+const TOKEN_PLAN_ITEMS = [
+  "Opus 5.5, Sonnet 5, Fable 5.1",
+  "1M contexto em todos os modelos",
+  "Claude Code e OpenCode",
+  "Consumo no seu painel",
+  "Entrega após aprovação",
+  "Suporte em português",
+] as const;
+
 export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
   const millions = size / 1_000_000;
   const priceCents = TOKEN_PRICES_CENTS[size] ?? null;
@@ -33,7 +42,8 @@ export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
     size: `${millions} MILHÕES`,
     priceCents,
     detail: priceCents === null ? "Valor sob consulta" : `≈ R$ ${(priceCents / 100 / millions).toFixed(2).replace(".", ",")} por milhão`,
-    action: `LEVAR ${millions} MILHÕES`,
+    action: "Contratar plano",
+    items: TOKEN_PLAN_ITEMS,
     best: size === TOKEN_PACKAGE_SIZES[TOKEN_PACKAGE_SIZES.length - 1],
   };
 });
