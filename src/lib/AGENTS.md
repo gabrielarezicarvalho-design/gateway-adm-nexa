@@ -1,1 +1,3 @@
 - Key IPs: gateway-proxy records them via service-only record_api_key_ip; never blocks requests. Why: private per-owner tracking.
+- Codex uses native POST /api/public/v1/responses with existing key, plan and ordered combo authorization; preserve tools/SSE and capture response.usage without converting Chat Completions. Why: compatibility must not weaken access or fabricate provider support.
+- client-api-request keeps public Codex examples/tests on Responses and Claude on Messages. Why: the client screen must exercise the actual application protocol.

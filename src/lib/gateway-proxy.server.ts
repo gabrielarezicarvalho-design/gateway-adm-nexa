@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { gatewayBodySchema, gatewayOperation } from "./gateway-validation";
+import { gatewayBodySchema, gatewayOperation, responsesBodySchema } from "./gateway-validation";
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
 import { clientCombo, comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelCatalog } from "./combos";
@@ -32,7 +32,7 @@ export async function handleGateway(request: Request, path: string) {
     try {
       const text = await request.text();
       if (new TextEncoder().encode(text).length > 4_000_000) return fail("Requisição muito grande.", 413);
-      body = gatewayBodySchema.parse(JSON.parse(text));
+      body = (path === "v1/responses" ? responsesBodySchema : gatewayBodySchema).parse(JSON.parse(text));
       if (op.needsMessages && !body.messages?.length) return fail("Envie as mensagens.", 400);
     } catch { return fail("Requisição inválida.", 400); }
   }

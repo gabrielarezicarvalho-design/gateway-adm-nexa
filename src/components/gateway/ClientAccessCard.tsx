@@ -7,14 +7,16 @@ import { GATEWAY_BASE_URL, OPENAI_BASE_URL } from "@/lib/gateway-config";
 
 import { keyBalanceSchema, type KeyBalance } from "@/lib/key-balance";
 import { filterClientModels, selectClientModel } from "@/lib/client-models";
+import { clientApiRequest } from "@/lib/client-api-request";
 
 type Mode = "claude" | "codex";
 type Language = "Python" | "Node.js" | ".env" | "cURL";
 
 function example(mode: Mode, language: Language, model: string) {
   const base = mode === "claude" ? GATEWAY_BASE_URL : OPENAI_BASE_URL;
-  const endpoint = `${OPENAI_BASE_URL}/${mode === "claude" ? "messages" : "chat/completions"}`;
-  const body = JSON.stringify({ model, max_tokens: 256, messages: [{ role: "user", content: "Olá!" }] }, null, 2);
+  const request = clientApiRequest(mode, model, 256, "Olá!");
+  const endpoint = `${OPENAI_BASE_URL}/${request.endpoint}`;
+  const body = JSON.stringify(request.body, null, 2);
   if (language === ".env") return mode === "claude"
     ? `ANTHROPIC_BASE_URL=${base}\nANTHROPIC_API_KEY=SUA_CHAVE_API\nANTHROPIC_MODEL=${model}`
     : `OPENAI_BASE_URL=${base}\nOPENAI_API_KEY=SUA_CHAVE_API\nOPENAI_MODEL=${model}`;
@@ -22,7 +24,7 @@ function example(mode: Mode, language: Language, model: string) {
   if (language === "Node.js") return `const response = await fetch("${endpoint}", {\n  method: "POST",\n  headers: {\n    "Authorization": "Bearer " + process.env.API_KEY,\n    "Content-Type": "application/json"\n  },\n  body: JSON.stringify(${body})\n});\nconsole.log(await response.json());`;
   return mode === "claude"
     ? `import os\nfrom anthropic import Anthropic\n\nclient = Anthropic(\n    api_key=os.environ["API_KEY"],\n    base_url="${base}"\n)\nresponse = client.messages.create(\n    model="${model}",\n    max_tokens=256,\n    messages=[{"role": "user", "content": "Olá!"}]\n)\nprint(response.content)`
-    : `import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    api_key=os.environ["API_KEY"],\n    base_url="${base}"\n)\nresponse = client.chat.completions.create(\n    model="${model}",\n    messages=[{"role": "user", "content": "Olá!"}]\n)\nprint(response.choices[0].message.content)`;
+    : `import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    api_key=os.environ["API_KEY"],\n    base_url="${base}"\n)\nresponse = client.responses.create(\n    model="${model}",\n    input="Olá!",\n    max_output_tokens=256\n)\nprint(response.output_text)`;
 }
 
 export function ClientAccessCard() {
@@ -66,9 +68,10 @@ export function ClientAccessCard() {
     if (!verified || !applicationModel) return;
     setBusy(true); setError(""); setResult("");
     try {
-      const response = await fetch(`/api/public/v1/${mode === "claude" ? "messages" : "chat/completions"}`, {
+      const request = clientApiRequest(mode, applicationModel, 32, "Responda apenas: conexão funcionando.");
+      const response = await fetch(`/api/public/v1/${request.endpoint}`, {
         method: "POST", headers: { Authorization: `Bearer ${key.trim()}`, "Content-Type": "application/json", "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model: applicationModel, max_tokens: 32, stream: false, messages: [{ role: "user", content: "Responda apenas: conexão funcionando." }] }),
+        body: JSON.stringify(request.body),
       });
       if (!response.ok) throw new Error(`O teste não foi concluído (HTTP ${response.status}). Tente novamente ou entre em contato com a administração.`);
       await response.json(); setResult("O combo respondeu. Conexão funcionando.");

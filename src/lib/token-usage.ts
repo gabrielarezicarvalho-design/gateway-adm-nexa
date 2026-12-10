@@ -7,7 +7,7 @@ const count = (value: unknown) => typeof value === "number" && Number.isSafeInte
 /** Only provider-reported counts; never estimate tokens from message text. */
 export function extractTokenUsage(value: unknown): TokenUsage {
   const root = object(value);
-  const usage = object(root["usage"] ?? object(root["message"])["usage"]);
+  const usage = object(root["usage"] ?? object(root["message"])["usage"] ?? object(root["response"])["usage"]);
   const input = count(usage["prompt_tokens"] ?? usage["input_tokens"])
     + count(usage["cache_creation_input_tokens"]) + count(usage["cache_read_input_tokens"]);
   const output = count(usage["completion_tokens"] ?? usage["output_tokens"]);

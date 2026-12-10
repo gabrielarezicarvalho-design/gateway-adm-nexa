@@ -1,3 +1,9 @@
+# Codex
+- [x] Aceitar Responses nativa preservando autenticação, planos, ferramentas e eventos SSE.
+- [x] Verificar encaminhamento, consumo, bloqueios e consulta pública: 144 testes passaram; endereço reconhecido na prévia.
+- [x] Validar fornecedor real com eventos Responses, chamada de ferramenta, retorno da ferramenta e consumo atualizado na página Codex; chave temporária removida.
+- [ ] Publicar e confirmar no aplicativo Codex do cliente: depende de publicação e acesso ao aplicativo dele.
+
 # Chat dentro do painel
 - [x] Refinar o visual inspirado no Claude; conferir computador, celular e campo de mensagem com conversa simulada, sem alterar dados da conta.
 - [x] Abrir Chat token abaixo da navegação, mantendo criação e histórico no painel.

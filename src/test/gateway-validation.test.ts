@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GATEWAY_BASE_URL, GATEWAY_ORIGIN, OPENAI_BASE_URL } from "@/lib/gateway-config";
-import { availableModels, gatewayBodySchema, gatewayOperation } from "@/lib/gateway-validation";
+import { availableModels, gatewayBodySchema, gatewayOperation, responsesBodySchema } from "@/lib/gateway-validation";
 import { generateGatewayKey, isGatewayKey } from "@/lib/gateway-key";
 
 describe("gateway dos clientes", () => {
@@ -30,6 +30,17 @@ describe("gateway dos clientes", () => {
   it("não expõe caminhos arbitrários do provedor", () => {
     expect(gatewayOperation("v1/admin", "POST")).toBeNull();
     expect(gatewayOperation("v1/messages", "GET")).toBeNull();
+  });
+  it("aceita Responses para o Codex sem transformar chamadas de ferramentas", () => {
+    expect(gatewayOperation("v1/responses", "POST")).toEqual({ scope: "chat", upstream: "/responses", needsMessages: false });
+    const body = { model: "gpt-6-astra", input: [{ type: "function_call_output", call_id: "call-a", output: "arquivo lido" }], tools: [{ type: "function", name: "read_file", parameters: { type: "object" } }], stream: true };
+    expect(responsesBodySchema.parse(body)).toEqual(body);
+  });
+  it("recusa Responses sem entrada ou referência e entradas malformadas", () => {
+    expect(responsesBodySchema.safeParse({ model: "gpt-6-astra" }).success).toBe(false);
+    expect(responsesBodySchema.safeParse({ model: "gpt-6-astra", input: 42 }).success).toBe(false);
+    expect(responsesBodySchema.safeParse({ model: "gpt-6-astra", input: ["invalid"] }).success).toBe(false);
+    expect(responsesBodySchema.safeParse({ model: "gpt-6-astra", previous_response_id: "resp-a" }).success).toBe(true);
   });
   it("restringe a lista aos modelos permitidos", () => {
     expect(availableModels([{ models: ["a", "b"] }, { models: ["b", "c"] }], ["b"])).toEqual(["b"]);
