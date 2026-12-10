@@ -1,3 +1,7 @@
+# Modelos por plano
+- [x] Retirar DeepSeek do Pro Mensal e Gemini do Enterprise Mensal, mantendo preços e limites.
+- [ ] Vincular os modelos de cada plano às chaves: aguarda confirmação de como definir os planos das cinco chaves atuais.
+
 # Estatísticas individuais das chaves
 - [x] Abrir janela ao clicar na chave com pacote, consumo e saldo.
 - [x] Registrar consumo por modelo com segurança e mostrar o mais utilizado sem inventar histórico.

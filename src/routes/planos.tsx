@@ -35,7 +35,7 @@ function PlansPage() {
           <h1 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-6xl">
             Qual o tamanho da sua <span className="text-primary">próxima ideia?</span>
           </h1>
-          <p className="mt-3 text-muted-foreground">Escolha seu acesso. Os modelos estão incluídos em todos os planos.</p>
+          <p className="mt-3 text-muted-foreground">Escolha seu acesso. Cada plano inclui os modelos indicados no seu card.</p>
         </header>
         <div role="tablist" aria-label="Tipos de plano" className="mx-auto mt-8 flex w-fit flex-wrap justify-center gap-1 rounded-full border bg-card p-1">
           {PLAN_TABS.map((t) => (
