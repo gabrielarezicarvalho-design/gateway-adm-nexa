@@ -49,3 +49,4 @@ use the editor.
 - Model discovery uses a shared OpenAI/Anthropic envelope with native type, display_name, RFC3339 created_at and pagination fields while exposing only authorized combos. Why: Claude discovery must recognize the same combo catalog as OpenAI clients without fabricated capabilities.
 
 - Public consultation presentation lives in ClientConsultationPanels and ClientDocumentationPanel with scoped client-reference styles; ClientAccessCard retains credential and request state. Why: reference styling must not change gateway behavior or other panel screens.
+- Public client catalogs use client-models to filter authorized combo names by application family, and derive a compatible selection for documentation and API tests. Why: changing applications must not expose or send a model from the other family.

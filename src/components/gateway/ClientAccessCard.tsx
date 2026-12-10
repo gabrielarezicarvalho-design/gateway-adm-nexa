@@ -6,6 +6,7 @@ import { ClientDocumentationPanel } from "./ClientDocumentationPanel";
 import { GATEWAY_BASE_URL, OPENAI_BASE_URL } from "@/lib/gateway-config";
 
 import { keyBalanceSchema, type KeyBalance } from "@/lib/key-balance";
+import { filterClientModels, selectClientModel } from "@/lib/client-models";
 
 type Mode = "claude" | "codex";
 type Language = "Python" | "Node.js" | ".env" | "cURL";
@@ -36,6 +37,8 @@ export function ClientAccessCard() {
   const [verified, setVerified] = useState(false);
   const [result, setResult] = useState("");
   const [copied, setCopied] = useState("");
+  const applicationModels = filterClientModels(models, mode);
+  const applicationModel = selectClientModel(applicationModels, model);
 
   async function copy(text: string, id: string) {
     try { await navigator.clipboard.writeText(text); setCopied(id); }
@@ -60,12 +63,12 @@ export function ClientAccessCard() {
   }
 
   async function test() {
-    if (!verified || !model) return;
+    if (!verified || !applicationModel) return;
     setBusy(true); setError(""); setResult("");
     try {
       const response = await fetch(`/api/public/v1/${mode === "claude" ? "messages" : "chat/completions"}`, {
         method: "POST", headers: { Authorization: `Bearer ${key.trim()}`, "Content-Type": "application/json", "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: 32, stream: false, messages: [{ role: "user", content: "Responda apenas: conexão funcionando." }] }),
+        body: JSON.stringify({ model: applicationModel, max_tokens: 32, stream: false, messages: [{ role: "user", content: "Responda apenas: conexão funcionando." }] }),
       });
       if (!response.ok) throw new Error(`O teste não foi concluído (HTTP ${response.status}). Tente novamente ou entre em contato com a administração.`);
       await response.json(); setResult("O combo respondeu. Conexão funcionando.");
@@ -75,11 +78,11 @@ export function ClientAccessCard() {
     finally { setBusy(false); }
   }
 
-  const code = example(mode, language, model || "NOME_DO_COMBO");
+  const code = example(mode, language, applicationModel || "NOME_DO_COMBO");
   const label = mode === "claude" ? "Claude Code" : "Codex";
   return (
     <section aria-label="Acesso dos clientes" className="client-access mt-10 w-full max-w-[560px] text-left">
-      <Tabs value={mode} onValueChange={(value) => { setMode(value === "codex" ? "codex" : "claude"); setResult(""); }}>
+      <Tabs value={mode} onValueChange={(value) => { setMode(value === "codex" ? "codex" : "claude"); setResult(""); setCopied(""); }}>
         <TabsList aria-label="Aplicativo" className="mb-3 grid h-12 w-full grid-cols-2 border border-border bg-card p-1">
           <TabsTrigger value="codex" className="h-full gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><Terminal className="size-4" />Codex</TabsTrigger>
           <TabsTrigger value="claude" className="h-full gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><Zap className="size-4" />Claude Code</TabsTrigger>
@@ -96,10 +99,10 @@ export function ClientAccessCard() {
             <ClientBalancePanel label={label} apiKey={key} busy={busy} balance={balance} onConsult={() => void consult()} onKeyChange={(value) => { setKey(value); setBalance(null); setVerified(false); setModels([]); setModel(""); setError(""); setResult(""); }} />
           </TabsContent>
           <TabsContent value="models" className="client-panel client-reference-panel">
-            <ClientModelsPanel label={label} models={models} verified={verified} />
+            <ClientModelsPanel label={label} models={applicationModels} verified={verified} />
           </TabsContent>
           <TabsContent value="docs" className="client-panel client-reference-panel">
-            <ClientDocumentationPanel label={label} mode={mode} models={models} model={model} onModelChange={setModel} language={language} onLanguageChange={setLanguage} code={code} copied={copied} onCopy={(text, id) => void copy(text, id)} busy={busy} verified={verified} onTest={() => void test()} result={result} />
+            <ClientDocumentationPanel label={label} mode={mode} models={applicationModels} model={applicationModel} onModelChange={setModel} language={language} onLanguageChange={setLanguage} code={code} copied={copied} onCopy={(text, id) => void copy(text, id)} busy={busy} verified={verified} onTest={() => void test()} result={result} />
           </TabsContent>
         </Tabs>
         {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
