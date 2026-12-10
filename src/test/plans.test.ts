@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GPT_PLANS, MONTHLY_PLANS } from "@/lib/plans";
+import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS } from "@/lib/plans";
 
 describe("Limites diários dos planos Mensal e GPT", () => {
   it.each([
@@ -18,5 +18,23 @@ describe("Preço do plano Pro", () => {
     ["GPT", GPT_PLANS, "GPT Pro"],
   ] as const)("Pro %s custa R$ 49,90 por mês", (_category, plans, name) => {
     expect(plans.find((plan) => plan.name === name)?.priceCents).toBe(4990);
+  });
+});
+describe("Preço dos planos Enterprise e Teams", () => {
+  it("Enterprise custa R$ 199,90 por mês", () => {
+    expect(MONTHLY_PLANS.find((plan) => plan.name === "Enterprise")?.priceCents).toBe(19990);
+  });
+  it("Teams custa R$ 269,90 por mês", () => {
+    expect(MONTHLY_PLANS.find((plan) => plan.name === "Teams")?.priceCents).toBe(26990);
+  });
+});
+describe("Limite diário dos combos", () => {
+  it.each([
+    ["Claude + GPT 5X", 25_000_000, "Até 25 milhões de tokens por dia"],
+    ["Claude + GPT 20X", 50_000_000, "Até 50 milhões de tokens por dia"],
+  ] as const)("%s tem %i tokens por dia", (size, limit, detail) => {
+    const combo = COMBO_PLANS.find((plan) => plan.size === size);
+    expect(combo?.dailyTokenLimit).toBe(limit);
+    expect(combo?.detail).toBe(detail);
   });
 });

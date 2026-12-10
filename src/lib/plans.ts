@@ -1,7 +1,7 @@
 /** Plans mirrored from cloudnexapro.site (same names, prices and descriptions). Prices in cents. */
 export type PlanTab = "tokens" | "mensal" | "gpt" | "combo";
 
-export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; best?: boolean };
+export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; best?: boolean; dailyTokenLimit?: number };
 export type MonthlyPlan = { code: string; name: string; priceCents: number; dailyTokenLimit: number; originalCents?: number; badge?: string; description: string; items: string[]; featured?: boolean };
 
 export const PLAN_TABS: { id: PlanTab; label: string }[] = [
@@ -38,18 +38,30 @@ export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
   };
 });
 
-export const COMBO_PLANS: TokenPlan[] = [
-  { code: "cc_mensal_5x", title: "MENSAL", size: "Claude + GPT 5X", priceCents: 14990, detail: "Até 250 milhões de tokens por dia", action: "ESCOLHER 5X" },
-  { code: "cc_mensal_20x", title: "MENSAL", size: "Claude + GPT 20X", priceCents: 20990, detail: "Até 500 milhões de tokens por dia", action: "ESCOLHER 20X", best: true },
+/** Combo plans: the owner sets each one's daily token allowance; the card text derives from it. */
+const COMBO_DEFS: { code: string; size: string; priceCents: number; dailyTokenLimit: number; action: string; best?: boolean }[] = [
+  { code: "cc_mensal_5x", size: "Claude + GPT 5X", priceCents: 14990, dailyTokenLimit: 25_000_000, action: "ESCOLHER 5X" },
+  { code: "cc_mensal_20x", size: "Claude + GPT 20X", priceCents: 20990, dailyTokenLimit: 50_000_000, action: "ESCOLHER 20X", best: true },
 ];
+
+export const COMBO_PLANS: TokenPlan[] = COMBO_DEFS.map((combo) => ({
+  code: combo.code,
+  title: "MENSAL",
+  size: combo.size,
+  priceCents: combo.priceCents,
+  dailyTokenLimit: combo.dailyTokenLimit,
+  detail: `Até ${combo.dailyTokenLimit / 1_000_000} milhões de tokens por dia`,
+  action: combo.action,
+  best: combo.best,
+}));
 
 const PC = ["Acesso pelo computador e navegador", "Claude Code e OpenCode", "Consumo no seu painel"];
 
 export const MONTHLY_PLANS: MonthlyPlan[] = [
   { code: "cc_monthly_pro", name: "Pro", dailyTokenLimit: 15_000_000, priceCents: 4990, badge: "DESTAQUE", featured: true, description: "Para quem usa IA no trabalho e nos estudos.", items: ["Claude Haiku 5.5", "Claude Sonnet 5.5", "DeepSeek V4.1 Flash", "1M contexto em todos os modelos", "Resposta rápida, sem fila de espera", ...PC, "Suporte por e-mail"] },
   { code: "cc_monthly_max", name: "Max", dailyTokenLimit: 25_000_000, priceCents: 16490, description: "Para projetos maiores e uma rotina intensa com IA.", items: ["Tudo do plano Pro", "Claude Opus 5.5", "Claude Fable 5.1", "1M contexto em todos os modelos", "20 RPM, com controle de spam", ...PC, "Suporte via Whatsapp"] },
-  { code: "cc_monthly_enterprise", name: "Enterprise", dailyTokenLimit: 35_000_000, priceCents: 65000, originalCents: 99900, description: "Para operações profissionais e equipes em crescimento.", items: ["Tudo do plano Max", "GPT-6 Astra", "Gemini 4 Argon", "1M contexto em todos os modelos", "25 RPM — demanda altíssima", "Máxima velocidade de resposta", ...PC, "Suporte VIP"] },
-  { code: "cc_monthly_teams", name: "Teams", dailyTokenLimit: 50_000_000, priceCents: 145000, originalCents: 199990, description: "Para empresas com alta demanda e projetos em equipe.", items: ["Tudo do plano Enterprise", "Claude Fable 5.2, exclusivo Teams", "1M contexto em todos os modelos", "30 RPM — demanda altíssima", "Ultra velocidade nas respostas", ...PC, "Suporte prioritário"] },
+  { code: "cc_monthly_enterprise", name: "Enterprise", dailyTokenLimit: 35_000_000, priceCents: 19990, originalCents: 99900, description: "Para operações profissionais e equipes em crescimento.", items: ["Tudo do plano Max", "GPT-6 Astra", "Gemini 4 Argon", "1M contexto em todos os modelos", "25 RPM — demanda altíssima", "Máxima velocidade de resposta", ...PC, "Suporte VIP"] },
+  { code: "cc_monthly_teams", name: "Teams", dailyTokenLimit: 50_000_000, priceCents: 26990, originalCents: 199990, description: "Para empresas com alta demanda e projetos em equipe.", items: ["Tudo do plano Enterprise", "Claude Fable 5.2, exclusivo Teams", "1M contexto em todos os modelos", "30 RPM — demanda altíssima", "Ultra velocidade nas respostas", ...PC, "Suporte prioritário"] },
 ];
 
 export const GPT_PLANS: MonthlyPlan[] = [
