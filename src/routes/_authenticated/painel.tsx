@@ -13,6 +13,7 @@ import { AliasesSection } from "@/components/gateway/AliasesSection";
 import { ModelsSection } from "@/components/gateway/ModelsSection";
 import { PasswordChange } from "@/components/gateway/PasswordChange";
 import { TokenUsageCard } from "@/components/gateway/TokenUsageCard";
+import { AccountActivityCard } from "@/components/gateway/AccountActivityCard";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -82,6 +83,7 @@ function Painel() {
           ))}
           <TokenUsageCard userId={user.id} />
         </div>
+        <AccountActivityCard onManage={() => setTab("keys")} />
         <nav className="-mx-4 flex gap-1 overflow-x-auto px-4">
           {TABS.map((t) => (
             <Button variant="ghost" key={t.id} onClick={() => setTab(t.id)} className={`tab-pill ${tab === t.id ? "tab-pill-active" : ""}`}>
