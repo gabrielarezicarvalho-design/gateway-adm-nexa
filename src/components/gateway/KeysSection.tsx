@@ -1,3 +1,4 @@
+import { TOKEN_PACKAGE_SIZES } from "@/lib/plans";
 import { Textarea } from "@/components/ui/textarea";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -26,7 +27,8 @@ export const SCOPES = [
 ];
 
 /** Pacotes do site (até 250 milhões) usados como atalhos de limite. */
-export const TOKEN_PRESETS = [30_000_000, 50_000_000, 100_000_000, 150_000_000, 200_000_000, 250_000_000];
+export const TOKEN_PRESETS = TOKEN_PACKAGE_SIZES;
+
 
 /** Mensagem entregue ao cliente junto com a chave recém-gerada. */
 export function buildClientMessage(key: string): string {

@@ -1,7 +1,7 @@
 /** Plans mirrored from cloudnexapro.site (same names, prices and descriptions). Prices in cents. */
 export type PlanTab = "tokens" | "mensal" | "gpt" | "combo";
 
-export type TokenPlan = { code: string; title: string; size: string; priceCents: number; detail: string; action: string; best?: boolean };
+export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; best?: boolean };
 export type MonthlyPlan = { code: string; name: string; priceCents: number; originalCents?: number; badge?: string; description: string; items: string[]; featured?: boolean };
 
 export const PLAN_TABS: { id: PlanTab; label: string }[] = [
@@ -11,14 +11,25 @@ export const PLAN_TABS: { id: PlanTab; label: string }[] = [
   { id: "combo", label: "Combo" },
 ];
 
-export const TOKEN_PLANS: TokenPlan[] = [
-  { code: "cc_ess_50m", title: "SEM PRAZO", size: "30 MILHÕES", priceCents: 1990, detail: "≈ R$ 0,60 por milhão", action: "LEVAR 30 MILHÕES" },
-  { code: "cc_ess_100m", title: "SEM PRAZO", size: "50 MILHÕES", priceCents: 3490, detail: "≈ R$ 0,53 por milhão", action: "LEVAR 50 MILHÕES" },
-  { code: "cc_ess_250m", title: "SEM PRAZO", size: "250 MILHÕES", priceCents: 5990, detail: "≈ R$ 0,44 por milhão", action: "LEVAR 250 MILHÕES" },
-  { code: "cc_ess_500m", title: "SEM PRAZO", size: "500 MILHÕES", priceCents: 18499, detail: "≈ R$ 0,37 por milhão", action: "LEVAR 500 MILHÕES" },
-  { code: "cc_ess_750m", title: "SEM PRAZO", size: "750 MILHÕES", priceCents: 24999, detail: "≈ R$ 0,33 por milhão", action: "LEVAR 750 MILHÕES" },
-  { code: "cc_ess_1b", title: "SEM PRAZO", size: "1 BILHÃO", priceCents: 29999, detail: "≈ R$ 0,30 por milhão", action: "LEVAR 1 BILHÃO", best: true },
-];
+/** Token package sizes configured in the panel (key creation / limit shortcuts). Single source of truth. */
+export const TOKEN_PACKAGE_SIZES = [30_000_000, 50_000_000, 100_000_000, 150_000_000, 200_000_000, 250_000_000] as const;
+
+/** Known prices per package size, in cents. Sizes without a price show "Sob consulta". */
+const TOKEN_PRICES_CENTS: Partial<Record<number, number>> = { 30_000_000: 1990, 50_000_000: 3490, 250_000_000: 5990 };
+
+export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
+  const millions = size / 1_000_000;
+  const priceCents = TOKEN_PRICES_CENTS[size] ?? null;
+  return {
+    code: `tokens_${millions}m`,
+    title: "SEM PRAZO",
+    size: `${millions} MILHÕES`,
+    priceCents,
+    detail: priceCents === null ? "Valor sob consulta" : `≈ R$ ${(priceCents / 100 / millions).toFixed(2).replace(".", ",")} por milhão`,
+    action: `LEVAR ${millions} MILHÕES`,
+    best: size === TOKEN_PACKAGE_SIZES[TOKEN_PACKAGE_SIZES.length - 1],
+  };
+});
 
 export const COMBO_PLANS: TokenPlan[] = [
   { code: "cc_mensal_5x", title: "MENSAL", size: "Claude + GPT 5X", priceCents: 14990, detail: "Até 250 milhões de tokens por dia", action: "ESCOLHER 5X" },

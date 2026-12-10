@@ -71,7 +71,7 @@ function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
           <span className="w-fit rounded-full bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">{p.best ? "MELHOR VALOR" : "TOKENS GATEWAY"}</span>
           <h3 className="mt-4 font-mono text-xs text-muted-foreground">{p.title}</h3>
           <p className="mt-1 font-display text-3xl font-bold">{p.size} <small className="text-sm font-normal text-muted-foreground">{unit}</small></p>
-          <p className="mt-4 font-mono text-4xl font-semibold"><small className="text-base">R$</small> {formatPlanPrice(p.priceCents)}</p>
+          <p className="mt-4 font-mono text-4xl font-semibold">{p.priceCents === null ? <span className="text-2xl">Sob consulta</span> : <><small className="text-base">R$</small> {formatPlanPrice(p.priceCents)}</>}</p>
           <p className="mt-1 text-sm text-muted-foreground">{p.detail}</p>
           <Button asChild className="mt-6 w-full font-mono" variant={p.best ? "default" : "outline"}>
             <a href={PLANS_CONTACT_URL} target="_blank" rel="noreferrer">{p.action}</a>

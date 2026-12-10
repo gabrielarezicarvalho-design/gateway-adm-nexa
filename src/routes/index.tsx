@@ -31,7 +31,7 @@ function Index() {
           <Link to="/painel">&gt; abrir painel</Link>
         </Button>
         <Button asChild size="lg" variant="outline" className="font-mono">
-          <Link to="/planos" target="_blank" rel="noopener">&gt; planos</Link>
+          <Link to="/planos">&gt; planos</Link>
         </Button>
       </div>
       <ClientAccessCard />
