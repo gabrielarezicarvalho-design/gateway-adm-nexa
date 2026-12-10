@@ -14,8 +14,15 @@ export const PLAN_TABS: { id: PlanTab; label: string }[] = [
 /** Token package sizes configured in the panel (key creation / limit shortcuts). Single source of truth. */
 export const TOKEN_PACKAGE_SIZES = [30_000_000, 50_000_000, 100_000_000, 150_000_000, 200_000_000, 250_000_000] as const;
 
-/** Known prices per package size, in cents. Sizes without a price show "Sob consulta". */
-const TOKEN_PRICES_CENTS: Partial<Record<number, number>> = { 30_000_000: 1990, 50_000_000: 3490, 250_000_000: 5990 };
+/** Prices per package size, in cents. Sizes without a price show "Sob consulta". */
+const TOKEN_PRICES_CENTS: Partial<Record<number, number>> = {
+  30_000_000: 1990,
+  50_000_000: 3490,
+  100_000_000: 4490,
+  150_000_000: 4990,
+  200_000_000: 5490,
+  250_000_000: 5990,
+};
 
 export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
   const millions = size / 1_000_000;
