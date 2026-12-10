@@ -87,7 +87,19 @@ export function ClientConfig() {
                 <span className="size-2.5 rounded-full bg-muted-foreground/40" /><span className="size-2.5 rounded-full bg-muted-foreground/40" /><span className="size-2.5 rounded-full bg-primary" />
                 <span className="ml-2 truncate font-mono text-[11px] text-muted-foreground">{current?.label}</span>
               </div>
-              <pre className="max-w-full overflow-x-auto p-4 font-mono text-xs leading-relaxed text-primary">{script}</pre>
+              {target === "vscode" ? (
+                <pre className="max-w-full overflow-x-auto p-4 font-mono text-xs leading-relaxed text-primary">{script}</pre>
+              ) : (
+                <ol className="divide-y">
+                  {script.split("\n").map((line, i) => (
+                    <li key={line} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Cmd {i + 1}</span>
+                      <code className="overflow-x-auto whitespace-pre font-mono text-xs text-primary">{line}</code>
+                      <Button size="icon" variant="ghost" className="size-7 shrink-0" aria-label={`Copiar comando ${i + 1}`} onClick={() => copy(line, `Comando ${i + 1} copiado`)}><Copy className="size-3.5" /></Button>
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
           </div>
         ) : <p className="p-6 text-center text-sm text-muted-foreground">Ative um combo para gerar o tutorial.</p>}

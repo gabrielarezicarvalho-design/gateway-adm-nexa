@@ -64,18 +64,22 @@ export function setupSteps(target: SetupTarget): readonly string[] {
   const swap = `Troque ${KEY_PLACEHOLDER} pela sua chave.`;
   switch (target) {
     case "bash":
-      return ["Instale o Claude Code: npm install -g @anthropic-ai/claude-code", swap, "Cole os comandos no Terminal e aperte Enter."];
+      return ["Instale o Claude Code: npm install -g @anthropic-ai/claude-code", swap, "Cole um comando por vez no Terminal, apertando Enter após cada um."];
     case "vscode":
       return ["Instale a extensão Claude Code no VS Code.", "Abra o arquivo ~/.claude/settings.json (no Windows: C:\\Users\\SeuUsuario\\.claude\\settings.json); crie se não existir.", swap, "Cole o conteúdo, salve e reinicie o VS Code."];
     case "cmd":
-      return ["Instale o Claude Code: npm install -g @anthropic-ai/claude-code", swap, "Abra o Prompt de Comando (CMD), cole os comandos e aperte Enter.", "Feche e abra o CMD de novo e digite: claude"];
+      return ["Instale o Claude Code: npm install -g @anthropic-ai/claude-code", swap, "Abra o Prompt de Comando (CMD) e cole um comando por vez, apertando Enter após cada um.", "Feche e abra o CMD de novo e digite: claude"];
     case "powershell":
-      return ["Instale o Claude Code: npm install -g @anthropic-ai/claude-code", swap, "Abra o PowerShell, cole os comandos e aperte Enter.", "Feche e abra o PowerShell de novo e digite: claude"];
+      return ["Instale o Claude Code: npm install -g @anthropic-ai/claude-code", swap, "Abra o PowerShell e cole um comando por vez, apertando Enter após cada um.", "Feche e abra o PowerShell de novo e digite: claude"];
   }
 }
 
 export function setupTutorial(target: SetupTarget, baseUrl: string, model: string): string {
   const label = SETUP_TARGETS.find((t) => t.id === target)?.label ?? "";
   const steps = setupSteps(target).map((s, i) => `${i + 1}. ${s}`).join("\n");
-  return `📘 Configuração Tokens Pro · ${label}\n\n${steps}\n\n${setupScript(target, baseUrl, model)}\n\n💬 Precisou de ajuda? Fale com nosso suporte!`;
+  const script = setupScript(target, baseUrl, model);
+  const body = target === "vscode"
+    ? script
+    : script.split("\n").map((c, i) => `▶️ Comando ${i + 1} (cole e aperte Enter):\n${c}`).join("\n\n");
+  return `📘 Configuração Tokens Pro · ${label}\n\n${steps}\n\n${body}\n\n💬 Precisou de ajuda? Fale com nosso suporte!`;
 }
