@@ -79,7 +79,7 @@ function Painel() {
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {stats.map((s) => (
             <div key={s.label} className="terminal-card p-4">
-              <p className="font-mono text-3xl font-bold text-primary">{s.value}</p>
+              <p className="font-mono text-8xl font-bold leading-none text-primary">{s.value}</p>
               <p className="text-xs text-muted-foreground">{s.label}</p>
             </div>
           ))}
