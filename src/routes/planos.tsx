@@ -66,7 +66,7 @@ function PlansPage() {
 
 function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
   return (
-    <div className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3" : "mx-auto max-w-3xl")}>
+    <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3" : "mx-auto max-w-3xl")}>
       {plans.map((p) => (
         <article key={p.code} className={cn("flex flex-col rounded-2xl border bg-card p-6 transition-transform hover:-translate-y-1", p.best && "border-primary shadow-[var(--glow)]")}>
           <span className="w-fit rounded-full bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">{p.best ? "MELHOR VALOR" : "TOKENS GATEWAY"}</span>
@@ -85,7 +85,7 @@ function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
 
 function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
       {plans.map((p) => (
         <article key={p.code} className={cn("flex flex-col rounded-2xl border bg-card p-6 transition-transform hover:-translate-y-1", p.featured && "border-primary shadow-[var(--glow)]")}>
           <header className="flex items-center justify-between gap-2">
