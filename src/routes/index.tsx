@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ClientAccessCard } from "@/components/gateway/ClientAccessCard";
+import { HomePanelButton } from "@/components/gateway/HomePanelButton";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,9 +28,7 @@ function Index() {
         Chaves, acessos, IPs, conexões e modelos. Tudo em um terminal.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Button asChild size="lg" className="font-mono">
-          <Link to="/painel">&gt; abrir painel</Link>
-        </Button>
+        <HomePanelButton />
         <Button asChild size="lg" variant="outline" className="font-mono">
           <Link to="/planos">&gt; planos</Link>
         </Button>

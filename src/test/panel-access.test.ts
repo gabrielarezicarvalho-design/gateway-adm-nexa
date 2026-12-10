@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { isApprovedPanelRole } from "@/lib/panel-access";
+import { canOpenHomePanel, isApprovedPanelRole } from "@/lib/panel-access";
 import { passwordChangeSchema } from "@/lib/password-validation";
 
 describe("acesso restrito ao painel", () => {
+  it("libera o botão inicial apenas para suporte@nexapro.site com papel admin", () => {
+    expect(canOpenHomePanel("suporte@nexapro.site", ["admin"])).toBe(true);
+    expect(canOpenHomePanel("suporte@nexapro.site", ["user"])).toBe(false);
+    expect(canOpenHomePanel("suporte@nexapro.site", [])).toBe(false);
+  });
+  it("não libera o botão inicial para outras contas ou visitantes", () => {
+    expect(canOpenHomePanel("suportezirionai@gmail.com", ["admin"])).toBe(false);
+    expect(canOpenHomePanel("cliente@example.com", ["user"])).toBe(false);
+    expect(canOpenHomePanel(undefined, [])).toBe(false);
+  });
   it("permite administradores no painel", () => {
     expect(isApprovedPanelRole("admin")).toBe(true);
     expect(isApprovedPanelRole(undefined)).toBe(false);
