@@ -67,7 +67,7 @@ function PlansPage() {
 
 function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
   return (
-    <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3" : "mx-auto max-w-3xl", unit === "de tokens" && "mx-auto max-w-[820px]")}>
+    <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3 lg:gap-6" : "mx-auto max-w-3xl", unit === "de tokens" && "mx-auto max-w-[820px]")}>
       {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
     </div>
   );
@@ -75,7 +75,7 @@ function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
 
 function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
   return (
-    <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4 xl:gap-6">
       {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
     </div>
   );
