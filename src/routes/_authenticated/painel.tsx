@@ -33,7 +33,7 @@ export const Route = createFileRoute("/_authenticated/painel")({
 const TABS = [
   { id: "keys", label: "Chaves", icon: KeyRound, el: KeysSection },
   { id: "access", label: "Acessos", icon: ShieldCheck, el: AccessSection },
-  { id: "client-access", label: "Acesso dos clientes", icon: UsersRound, el: ClientConfig },
+  { id: "client-access", label: "Configuração", icon: UsersRound, el: ClientConfig },
   { id: "ip", label: "IPs", icon: Globe, el: IpSection },
   { id: "conn", label: "Conexões", icon: Plug, el: ConnectionsSection },
   { id: "models", label: "Modelos", icon: Boxes, el: ModelsSection },
