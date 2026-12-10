@@ -82,3 +82,10 @@
 - [x] Mostrar a soma de chamadas registradas, identificando que não há separação diária no histórico existente.
 - [x] Verificar com a conta do dono, testes e apresentação no celular.
 - [ ] Exibir chamadas exatas de hoje: bloqueado pela ausência de histórico diário; os registros existentes são acumulados.
+
+# Indicador de hoje
+- [x] Registrar novos tokens por dia no horário de Brasília, sem preencher histórico inexistente.
+- [x] Mostrar o consumo diário ao lado do círculo verde.
+- [x] Preencher o círculo somente ao atingir 5.000.000.000 tokens no dia (meta confirmada por Gabriel).
+- [x] Testar captura atômica com dados fictícios revertidos, virada do dia e leitura na conta do dono; 126 testes passaram.
+- [ ] Observar incremento no painel com uma nova resposta real do fornecedor: aguarda nova chamada; não houve consumo novo durante a conferência.

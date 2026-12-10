@@ -1,0 +1,2 @@
+# Gateway components
+- DailyTokenIndicator reads owner-scoped daily counters; the database captures positive total deltas atomically in Brasília calendar days. Why: daily progress must not estimate history or double-charge totals.
