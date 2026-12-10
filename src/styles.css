@@ -156,3 +156,76 @@
 @media (prefers-reduced-motion: reduce) {
   .client-panel { animation: none; }
 }
+
+/* Reference composition, scoped to the public consultation card. */
+.client-reference-card { border: 1px solid var(--border); border-radius: 22px; background: var(--card); padding: 34px 36px 22px; box-shadow: 0 16px 40px -24px color-mix(in oklab, var(--foreground) 18%, transparent); }
+.client-reference-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; height: 48px; padding: 4px; border: 1px solid var(--border); border-radius: 13px; background: var(--muted); }
+.client-reference-tabs [role=tab] { height: 38px; padding: 0 5px; font-size: 14px; letter-spacing: -0.3px; border: 1px solid transparent; border-radius: 9px; }
+.client-reference-tabs [role=tab][data-state=active] { background: var(--card); border-color: var(--border); box-shadow: 0 2px 8px color-mix(in oklab, var(--foreground) 5%, transparent); }
+.client-reference-panel { margin-top: 26px; }
+.client-balance-title { font-size: 30px; line-height: 36px; font-weight: 650; text-align: center; letter-spacing: -0.8px; }
+.client-balance-subtitle { margin-top: 8px; font-size: 15px; line-height: 23px; text-align: center; color: var(--muted-foreground); }
+.client-key-form { margin-top: 22px; }
+.client-key-input { position: relative; }
+.client-key-input input { height: 63px; padding: 0 65px 0 20px; border: 1px solid var(--border); border-radius: 15px; background: var(--muted); font-family: var(--font-mono); font-size: 16px; box-shadow: none; }
+.client-key-input button { position: absolute; right: 12px; top: 11px; height: 40px; width: 40px; border-radius: 11px; background: var(--card); }
+.client-consult-button { width: 100%; height: 55px; margin-top: 14px; border-radius: 14px; font-size: 16px; font-weight: 650; box-shadow: none; }
+.client-balance-box { margin-top: 21px; border: 1px solid var(--border); border-radius: 16px; background: var(--muted); padding: 27px 24px 22px; }
+.client-balance-caption { text-align: center; font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted-foreground); }
+.client-balance-number { text-align: center; margin: 7px 0 19px; font-family: var(--font-mono); font-size: 50px; line-height: 58px; font-weight: 650; letter-spacing: -1.5px; overflow-wrap: anywhere; }
+.client-balance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.client-balance-cell { min-width: 0; text-align: center; border: 1px solid var(--border); border-radius: 12px; background: var(--card); min-height: 64px; padding: 11px 6px; }
+.client-balance-cell dt { font-size: 11px; line-height: 17px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted-foreground); }
+.client-balance-cell dd { margin-top: 1px; font-family: var(--font-mono); font-size: 14px; line-height: 21px; font-weight: 550; overflow-wrap: anywhere; }
+.client-section-title { font-size: 25px; line-height: 31px; letter-spacing: -0.7px; font-weight: 650; }
+.client-section-description { margin-top: 8px; font-size: 14px; line-height: 22px; color: var(--muted-foreground); }
+.client-consumption-note { margin-top: 12px; padding: 11px 15px; border: 1px solid var(--border); border-left: 2px solid var(--primary); border-radius: 11px; background: var(--muted); font-size: 13px; line-height: 20px; color: var(--muted-foreground); }
+.client-consumption-note strong { color: var(--foreground); font-weight: 550; }
+.client-catalog-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 17px 4px 7px; font-size: 14px; color: var(--muted-foreground); }
+.client-catalog-heading > span { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--foreground); }
+.client-catalog-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 18%, transparent); }
+.client-model-list { border: 1px solid var(--border); border-radius: 15px; background: var(--muted); overflow: hidden; }
+.client-model-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; padding: 13px 18px; }
+.client-model-list li + li { border-top: 1px solid var(--border); }
+.client-model-badge { flex-shrink: 0; min-width: 54px; padding: 4px 12px; text-align: center; border: 1px solid var(--border); border-radius: 9px; background: var(--card); font-size: 13px; }
+.client-empty { padding: 22px 16px; border: 1px solid var(--border); border-radius: 15px; background: var(--muted); color: var(--muted-foreground); font-size: 14px; }
+.client-expand-row { display: flex; align-items: center; gap: 14px; width: 100%; height: auto; min-height: 70px; margin-top: 16px; padding: 13px 14px; white-space: normal; text-align: left; border: 1px solid var(--border); border-radius: 15px; background: linear-gradient(115deg, color-mix(in oklab, var(--primary) 7%, var(--card)), var(--card)); box-shadow: none; }
+.client-feature-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; height: 42px; width: 42px; background: var(--primary); color: var(--primary-foreground); border-radius: 12px; }
+.client-feature-icon svg { width: 22px; height: 22px; }
+.client-feature-text { flex: 1; min-width: 0; }
+.client-feature-text strong { display: block; font-size: 16px; font-weight: 600; line-height: 21px; letter-spacing: -0.4px; }
+.client-feature-text > span { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 17px; color: var(--muted-foreground); }
+.client-small-action { display: flex; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; padding: 7px 12px; border-radius: 11px; background: var(--primary); color: var(--primary-foreground); font-size: 13px; font-weight: 600; }
+.client-small-action svg { height: 14px; width: 14px; }
+.client-tips { margin-top: 12px; padding: 16px 16px 16px 32px; list-style: decimal; font-size: 14px; line-height: 22px; color: var(--muted-foreground); }
+.client-tips li + li { margin-top: 12px; }
+.client-guide-box { margin-top: 18px; padding: 15px 16px 16px; border: 1px solid var(--border); border-radius: 17px; background: var(--muted); }
+.client-model-select { margin-top: 12px; padding: 8px 12px 5px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.client-model-select > span { font-size: 12px; color: var(--muted-foreground); }
+.client-model-select [role=combobox] { height: 26px; padding: 0; border: 0; box-shadow: none; font-family: var(--font-mono); font-size: 13px; }
+.client-copy-guide { margin-top: 12px; width: 100%; min-height: 46px; height: auto; border-radius: 12px; padding: 10px; white-space: normal; font-size: 15px; font-weight: 600; box-shadow: none; }
+.client-endpoints-row { min-height: 84px; }
+.client-protocol-badge { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 0 6px; border: 1px solid var(--border); border-radius: 5px; font-size: 11px; line-height: 17px; font-weight: 400; color: var(--muted-foreground); }
+.client-endpoint-details { margin-top: 12px; display: grid; gap: 14px; }
+.client-test-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-top: 16px; padding: 14px; border: 1px solid var(--border); border-radius: 15px; background: var(--muted); }
+.client-test-icon { display: flex; align-items: center; justify-content: center; height: 38px; width: 38px; border: 1px solid var(--border); border-radius: 11px; background: var(--card); }
+.client-test-icon svg { width: 20px; height: 20px; }
+.client-test-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.client-test-heading h3 { font-size: 14px; font-weight: 600; }
+.client-test-row p { margin-top: 3px; font-size: 12px; line-height: 17px; color: var(--muted-foreground); }
+.client-test-row > button { padding: 8px 14px; border-radius: 11px; background: var(--card); }
+.client-help-button { height: 22px; padding: 0 7px; gap: 4px; border-radius: 999px; border-color: color-mix(in oklab, var(--primary) 40%, var(--border)); background: color-mix(in oklab, var(--primary) 7%, var(--card)); font-size: 11px; font-weight: 400; box-shadow: none; }
+.client-help-button svg { width: 13px; height: 13px; }
+.client-reference-footer { margin-top: 22px; text-align: center; font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
+@media (max-width: 520px) {
+  .client-reference-card { padding: 24px 18px 22px; }
+  .client-reference-tabs [role=tab] { font-size: 11px; }
+  .client-balance-title { font-size: 25px; }
+  .client-balance-number { font-size: 38px; }
+  .client-balance-box { padding: 22px 14px; }
+  .client-expand-row { gap: 10px; flex-wrap: wrap; }
+  .client-feature-text strong { font-size: 14px; }
+  .client-small-action { margin-left: auto; }
+  .client-test-row { grid-template-columns: auto minmax(0, 1fr); }
+  .client-test-row > button { grid-column: 2; justify-self: start; }
+}

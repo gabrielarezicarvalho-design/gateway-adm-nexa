@@ -47,3 +47,5 @@ use the editor.
 
 - Client keys list only combo names in /models; combo members not replying within 30s are skipped for the next member. Why: clients pick a combo, and the panel owner controls which real models rotate behind it.
 - Model discovery uses a shared OpenAI/Anthropic envelope with native type, display_name, RFC3339 created_at and pagination fields while exposing only authorized combos. Why: Claude discovery must recognize the same combo catalog as OpenAI clients without fabricated capabilities.
+
+- Public consultation presentation lives in ClientConsultationPanels and ClientDocumentationPanel with scoped client-reference styles; ClientAccessCard retains credential and request state. Why: reference styling must not change gateway behavior or other panel screens.

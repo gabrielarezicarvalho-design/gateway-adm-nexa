@@ -1,3 +1,7 @@
+# Fidelidade do card público
+- [x] Reproduzir composição das três capturas nas cores do site sem alterar o consumo.
+- [x] Verificar saldo, abas, expansões, cópia e telas estreitas no navegador (dados e resposta simulados; 61 testes passaram).
+
 # Consumo de tokens
 - [x] Definir limite por chave; verificar criação/edição no painel e saldo individual público com chave real temporária.
 - [x] Aproximar catálogo, documentação e expansões das capturas sem encaminhar clientes ao painel.
