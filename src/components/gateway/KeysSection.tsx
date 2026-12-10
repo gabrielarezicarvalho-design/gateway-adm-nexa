@@ -23,7 +23,7 @@ export const SCOPES = [
 ];
 
 /** Pacotes do site (até 250 milhões) usados como atalhos de limite. */
-export const TOKEN_PRESETS = [30_000_000, 50_000_000, 250_000_000];
+export const TOKEN_PRESETS = [30_000_000, 50_000_000, 100_000_000, 150_000_000, 200_000_000, 250_000_000];
 
 function TokenPresets({ value, onPick }: { value: string; onPick: (v: string) => void }) {
   return (
