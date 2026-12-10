@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Copy, KeyRound, RotateCcw, Ban, Trash2, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { createApiKey, resetApiKey, updateKeyLimit } from "@/lib/gateway.functions";
+import { GATEWAY_BASE_URL, GATEWAY_ORIGIN } from "@/lib/gateway-config";
 import { ClientConfig } from "./ClientConfig";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,13 +34,13 @@ https://youtu.be/7DyTxYUXCrw?is=gtn5CIon48QwrP3L
 
 ━━━━━━━━━━━━━━━━
 
-🌐 URL Base: https://cloudnexapro.site/api/public
+🌐 URL Base: ${GATEWAY_BASE_URL}
 
 
 🔑 API Key: ${key}
 
 
-📊 Consultar Consumo: https://apirevenda.site/consumo
+📊 Consultar Consumo: ${GATEWAY_ORIGIN}
 
 ━━━━━━━━━━━━━━━━
 
