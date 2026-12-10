@@ -121,7 +121,7 @@ function PlanBrandFooter() {
     <div className="mt-6 border-t pt-4">
       <div className="flex items-center justify-center gap-2">
         <img src={nexaCloudLogo.url} alt="" aria-hidden="true" width={18} height={18} className="size-[18px] shrink-0" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Nexa Cloud</span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Tokens Pro</span>
       </div>
     </div>
   );

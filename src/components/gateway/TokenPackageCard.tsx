@@ -12,7 +12,7 @@ export interface TokenPackageCardProps extends ComponentProps<"article"> {
 export function TokenPackageCard({ plan, className, ...props }: TokenPackageCardProps) {
   return (
     <article {...props} className={cn("token-package-card flex w-full min-w-0 max-w-[280px] flex-col justify-self-center rounded border border-border bg-card px-5 pb-8 pt-7 font-sans text-card-foreground", className)}>
-      <p className="text-xs text-primary">NEXA CLOUD</p>
+      <p className="text-xs text-primary">TOKENS PRO</p>
       <p className="mt-3 text-xs text-foreground">{plan.title}</p>
       <h3 className="mt-6 text-3xl font-bold leading-none">{plan.size}</h3>
       <p className="text-xs leading-5">de tokens</p>

@@ -56,3 +56,7 @@
 - [ ] Recadastrar as conexões dos provedores: aguarda as chaves de cada fornecedor.
 - [ ] Reemitir as chaves dos clientes e as regras de IP.
 - [ ] Publicar no domínio painel.tokens-token.com.
+# Assinatura Tokens Pro
+- [x] Trocar a assinatura dos cards Mensal e GPT de "Nexa Cloud" para "Tokens Pro", mantendo a logo verde (Gabriel, 2026-12-10).
+- [x] Cards de Tokens: fundo escuro do site, checks verdes e nome "TOKENS PRO" no topo (Gabriel, 2026-12-10).
+- [x] Verificar no navegador a assinatura nos cards Mensal, GPT e Tokens, sem "Nexa" e sem fundo branco/laranja; 114 testes passaram.
