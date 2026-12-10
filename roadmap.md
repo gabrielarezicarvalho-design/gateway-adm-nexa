@@ -76,3 +76,9 @@
 # Distancia entre cards no PC
 - [x] Tokens, Mensal e GPT com 24px entre cards (antes 16px)
 - [x] Combo com a mesma distancia do mensal: 24px entre cards (antes 112px)
+
+# Dados do card de atividade
+- [x] Mostrar consumo acumulado real e quantidade exata de chaves ativas da conta.
+- [x] Mostrar a soma de chamadas registradas, identificando que não há separação diária no histórico existente.
+- [x] Verificar com a conta do dono, testes e apresentação no celular.
+- [ ] Exibir chamadas exatas de hoje: bloqueado pela ausência de histórico diário; os registros existentes são acumulados.

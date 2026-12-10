@@ -83,7 +83,7 @@ function Painel() {
           ))}
           <TokenUsageCard userId={user.id} />
         </div>
-        <AccountActivityCard onManage={() => setTab("keys")} />
+        <AccountActivityCard userId={user.id} onManage={() => setTab("keys")} />
         <nav className="-mx-4 flex gap-1 overflow-x-auto px-4">
           {TABS.map((t) => (
             <Button variant="ghost" key={t.id} onClick={() => setTab(t.id)} className={`tab-pill ${tab === t.id ? "tab-pill-active" : ""}`}>
