@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Check } from "lucide-react";
-import nexaCloudLogo from "@/assets/nexa_cloud_logo.png.asset.json";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TokenPackageCard } from "@/components/gateway/TokenPackageCard";
 import { cn } from "@/lib/utils";
@@ -87,42 +86,7 @@ function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
 function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
   return (
     <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
-      {plans.map((p) => (
-        <article key={p.code} className={cn("flex flex-col rounded-2xl border bg-card p-6 transition-transform hover:-translate-y-1", p.featured && "border-primary shadow-[var(--glow)]")}>
-          <header className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-2xl font-bold">{p.name}</h3>
-            {p.badge && <span className="rounded-full bg-primary px-2.5 py-0.5 font-mono text-[10px] text-primary-foreground">{p.badge}</span>}
-          </header>
-          <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
-          {p.originalCents && <p className="mt-4 font-mono text-sm text-muted-foreground line-through">R$ {formatPlanPrice(p.originalCents)}</p>}
-          <p className={cn("font-mono text-3xl font-semibold", !p.originalCents && "mt-4")}>R$ {formatPlanPrice(p.priceCents)}<small className="text-sm font-normal text-muted-foreground">/mês</small></p>
-          <p className="mt-3 rounded-lg bg-primary/10 px-3 py-2 font-mono text-sm font-semibold text-primary">
-            {p.dailyTokenLimit / 1_000_000} milhões de tokens por dia
-          </p>
-          <Button asChild className="mt-4 w-full font-mono" variant={p.featured ? "default" : "outline"}>
-            <a href={PLANS_PURCHASE_URL} target="_blank" rel="noreferrer">Assinar {p.name}</a>
-          </Button>
-          <p className="mt-2 text-center font-mono text-[11px] text-muted-foreground">Pagamento via PIX · 30 dias</p>
-          <ul className="mt-4 space-y-2 border-t pt-4 text-sm">
-            {p.items.map((i) => (
-              <li key={i} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{i}</li>
-            ))}
-          </ul>
-          <PlanBrandFooter />
-        </article>
-      ))}
-    </div>
-  );
-}
-
-/** Assinatura da marca no rodapé do card: linha divisória, logo e nome. */
-function PlanBrandFooter() {
-  return (
-    <div className="mt-6 border-t pt-4">
-      <div className="flex items-center justify-center gap-2">
-        <img src={nexaCloudLogo.url} alt="" aria-hidden="true" width={18} height={18} className="size-[18px] shrink-0" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Tokens Pro</span>
-      </div>
+      {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
     </div>
   );
 }

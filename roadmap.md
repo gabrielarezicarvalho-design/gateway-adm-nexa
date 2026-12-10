@@ -60,3 +60,7 @@
 - [x] Trocar a assinatura dos cards Mensal e GPT de "Nexa Cloud" para "Tokens Pro", mantendo a logo verde (Gabriel, 2026-12-10).
 - [x] Cards de Tokens: fundo escuro do site, checks verdes e nome "TOKENS PRO" no topo (Gabriel, 2026-12-10).
 - [x] Verificar no navegador a assinatura nos cards Mensal, GPT e Tokens, sem "Nexa" e sem fundo branco/laranja; 114 testes passaram.
+
+# Desenho comum dos planos
+- [x] Usar o card de referência dos Tokens também nos planos Mensal e GPT, sem mudar preços, limites ou links.
+- [x] Verificar Tokens, Mensal e GPT no navegador em desktop e celular; 114 testes passaram.
