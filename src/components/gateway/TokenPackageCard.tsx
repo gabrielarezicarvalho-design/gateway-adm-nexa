@@ -31,13 +31,13 @@ export function TokenPackageCard({ plan, className, ...props }: TokenPackageCard
       </div>
       <h3 className="mt-6 text-3xl font-bold leading-none">{title}</h3>
       <p className="text-xs leading-5">{subtitle}</p>
-      {originalCents && <p className="mt-5 text-xs text-muted-foreground line-through">R$ {formatPlanPrice(originalCents)}</p>}
-      <p className={cn("flex items-baseline gap-1 text-3xl font-bold leading-none", originalCents ? "mt-2" : "mt-5")}>
+      {originalCents && <p className="mt-7 text-xs text-muted-foreground line-through">R$ {formatPlanPrice(originalCents)}</p>}
+      <p className={cn("flex items-baseline gap-1 text-3xl font-bold leading-none", originalCents ? "mt-2" : "mt-7")}>
         {plan.priceCents === null ? <span className="text-xl">Sob consulta</span> : <><span className="text-xs">R$</span>{formatPlanPrice(plan.priceCents)}</>}
         {isSubscription && <span className="text-xs font-normal text-muted-foreground">/mês</span>}
       </p>
       {detail && <p className="mt-2 text-xs text-muted-foreground">{detail}</p>}
-      <section className="mt-10" aria-label="Modelos e benefícios incluídos">
+      <section className="mt-8" aria-label="Modelos e benefícios incluídos">
         <h4 className="text-xs font-semibold">Modelos incluídos</h4>
         <ul className="mt-1 space-y-3 text-[13px] leading-[19px] text-muted-foreground">
           {plan.items?.map((item) => (
