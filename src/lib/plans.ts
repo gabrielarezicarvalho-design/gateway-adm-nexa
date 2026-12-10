@@ -72,6 +72,7 @@ export const GPT_PLANS: MonthlyPlan[] = [
 ];
 
 export const PLANS_CONTACT_URL = "https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2";
+export const PLANS_PURCHASE_URL = "https://wa.me/message/BYSDMLHYTA6EA1";
 
 export function formatPlanPrice(cents: number) {
   return (cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

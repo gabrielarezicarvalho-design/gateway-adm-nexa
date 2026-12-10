@@ -4,7 +4,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
-  COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, PLAN_TABS, PLANS_CONTACT_URL, TOKEN_PLANS,
+  COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, PLAN_TABS, PLANS_CONTACT_URL, PLANS_PURCHASE_URL, TOKEN_PLANS,
   formatPlanPrice, type MonthlyPlan, type PlanTab, type TokenPlan,
 } from "@/lib/plans";
 
@@ -74,7 +74,7 @@ function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
           <p className="mt-4 font-mono text-4xl font-semibold">{p.priceCents === null ? <span className="text-2xl">Sob consulta</span> : <><small className="text-base">R$</small> {formatPlanPrice(p.priceCents)}</>}</p>
           <p className="mt-1 text-sm text-muted-foreground">{p.detail}</p>
           <Button asChild className="mt-6 w-full font-mono" variant={p.best ? "default" : "outline"}>
-            <a href={PLANS_CONTACT_URL} target="_blank" rel="noreferrer">{p.action}</a>
+            <a href={PLANS_PURCHASE_URL} target="_blank" rel="noreferrer">{p.action}</a>
           </Button>
         </article>
       ))}
@@ -98,7 +98,7 @@ function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
             {p.dailyTokenLimit / 1_000_000} milhões de tokens por dia
           </p>
           <Button asChild className="mt-4 w-full font-mono" variant={p.featured ? "default" : "outline"}>
-            <a href={PLANS_CONTACT_URL} target="_blank" rel="noreferrer">Assinar {p.name}</a>
+            <a href={PLANS_PURCHASE_URL} target="_blank" rel="noreferrer">Assinar {p.name}</a>
           </Button>
           <p className="mt-2 text-center font-mono text-[11px] text-muted-foreground">Pagamento via PIX · 30 dias</p>
           <ul className="mt-4 space-y-2 text-sm">
