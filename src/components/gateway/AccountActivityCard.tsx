@@ -60,9 +60,6 @@ export function AccountActivityCard({ userId, onManage }: AccountActivityCardPro
         <p className="mt-3 break-words font-mono text-[11px] text-muted-foreground">
           {totals.isPending ? "Carregando consumo…" : totals.isError ? "Não foi possível carregar o consumo" : `${tokens.toLocaleString("pt-BR")} tokens acumulados até agora`}
         </p>
-        <div className="mt-4 flex h-7 items-end border-b border-border">
-          <p className="pb-2 text-xs text-muted-foreground">{totals.data ? `Desde ${new Date(totals.data.started_at).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })}` : "Consumo registrado na conta"}</p>
-        </div>
       </div>
       <div className="min-w-0 border-b p-6 md:border-b-0 md:border-r">
         <p className="font-mono text-[11px] uppercase text-muted-foreground">Requisições registradas</p>
