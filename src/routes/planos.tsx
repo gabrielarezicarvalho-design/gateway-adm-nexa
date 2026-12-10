@@ -34,7 +34,8 @@ function PlansPage() {
         <header className="mt-6 text-center">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Um plano para cada próximo passo.</p>
           <h1 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-6xl">
-            Qual o tamanho da sua <span className="text-primary">próxima ideia?</span>
+            Qual o tamanho<br />
+            da sua <span className="text-primary">próxima ideia?</span>
           </h1>
           <p className="mt-3 text-muted-foreground">Escolha seu acesso. Cada plano inclui os modelos indicados no seu card.</p>
         </header>
