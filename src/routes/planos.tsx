@@ -67,7 +67,7 @@ function PlansPage() {
 
 function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
   return (
-    <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3 lg:gap-6" : "mx-auto max-w-3xl", unit === "de tokens" && "mx-auto max-w-[820px]")}>
+    <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3 lg:gap-6" : "mx-auto max-w-[584px] sm:gap-6", unit === "de tokens" && "mx-auto max-w-[820px]")}>
       {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
     </div>
   );

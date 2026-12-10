@@ -74,4 +74,5 @@
 - [x] Lista de beneficios do Combo so com a renovacao do limite (Gabriel confirmou em 2026-12-10)
 
 # Distancia entre cards no PC
-- [x] Tokens, Mensal e GPT com 24px entre cards (antes 16px); Combo permanece a referencia com 112px
+- [x] Tokens, Mensal e GPT com 24px entre cards (antes 16px)
+- [x] Combo com a mesma distancia do mensal: 24px entre cards (antes 112px)
