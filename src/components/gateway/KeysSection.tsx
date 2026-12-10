@@ -1,3 +1,4 @@
+import { Textarea } from "@/components/ui/textarea";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -24,6 +25,44 @@ export const SCOPES = [
 
 /** Pacotes do site (até 250 milhões) usados como atalhos de limite. */
 export const TOKEN_PRESETS = [30_000_000, 50_000_000, 100_000_000, 150_000_000, 200_000_000, 250_000_000];
+
+/** Mensagem entregue ao cliente junto com a chave recém-gerada. */
+export function buildClientMessage(key: string): string {
+  return `🎥 Vídeo Tutorial: 
+https://youtu.be/7DyTxYUXCrw?is=gtn5CIon48QwrP3L
+
+━━━━━━━━━━━━━━━━
+
+🌐 URL Base: https://cloudnexapro.site/api/public
+
+
+🔑 API Key: ${key}
+
+
+📊 Consultar Consumo: https://apirevenda.site/consumo
+
+━━━━━━━━━━━━━━━━
+
+⚠️ INFORMAÇÕES IMPORTANTES
+
+
+🔒 Seu acesso é pessoal e exclusivo.
+
+
+🚫 Não compartilhe sua API Key com terceiros.
+
+
+🚫 Não utilize vpn para ativação ( BLOQUEIA )
+
+
+📊 Acompanhe seus gastos e consumo pelo link acima.
+
+
+✅ Se nos avaliar positivamente liberamos mais 20 milhões de bônus !
+
+
+💬 Precisou de ajuda? Entre em contato com nosso suporte!`;
+}
 
 function TokenPresets({ value, onPick }: { value: string; onPick: (v: string) => void }) {
   return (
@@ -167,6 +206,8 @@ export function KeysSection() {
             <Input readOnly value={shown ?? ""} className="font-mono text-xs" />
             <Button size="icon" aria-label="Copiar" onClick={() => { navigator.clipboard.writeText(shown ?? ""); toast.success("Copiada"); }}><Copy /></Button>
           </div>
+          <Textarea readOnly value={buildClientMessage(shown ?? "")} className="h-72 font-mono text-xs" aria-label="Mensagem para o cliente" />
+          <Button onClick={() => { navigator.clipboard.writeText(buildClientMessage(shown ?? "")); toast.success("Mensagem copiada"); }}><Copy /> Copiar mensagem para o cliente</Button>
         </DialogContent>
       </Dialog>
 
