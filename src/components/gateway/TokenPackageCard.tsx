@@ -14,7 +14,7 @@ export function TokenPackageCard({ plan, className, ...props }: TokenPackageCard
   const category = isSubscription ? (plan.code.startsWith("cc_monthly_gpt_") ? "GPT" : "MENSAL") : plan.title;
   const title = isSubscription ? plan.name : plan.size;
   const subtitle = isSubscription ? `${plan.dailyTokenLimit / 1_000_000} milhões de tokens por dia` : "de tokens";
-  const detail = isSubscription ? plan.description : plan.detail;
+  const detail = isSubscription ? null : plan.detail;
   const action = isSubscription ? "Contratar plano" : plan.action;
   const actionLabel = isSubscription ? `Contratar ${plan.name}` : `Contratar plano de ${plan.size.toLowerCase()} de tokens`;
   const originalCents = isSubscription ? plan.originalCents : undefined;
@@ -36,8 +36,7 @@ export function TokenPackageCard({ plan, className, ...props }: TokenPackageCard
         {plan.priceCents === null ? <span className="text-xl">Sob consulta</span> : <><span className="text-xs">R$</span>{formatPlanPrice(plan.priceCents)}</>}
         {isSubscription && <span className="text-xs font-normal text-muted-foreground">/mês</span>}
       </p>
-      <p className="mt-2 text-xs text-muted-foreground">{detail}</p>
-      {isSubscription && <p className="mt-1 text-xs text-muted-foreground">Pagamento via PIX · 30 dias</p>}
+      {detail && <p className="mt-2 text-xs text-muted-foreground">{detail}</p>}
       <section className="mt-10" aria-label="Modelos e benefícios incluídos">
         <h4 className="text-xs font-semibold">Modelos incluídos</h4>
         <ul className="mt-1 space-y-3 text-[13px] leading-[19px] text-muted-foreground">
