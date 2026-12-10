@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS } from "@/lib/plans";
+import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, TOKEN_PLANS, planPurchaseMessage, planPurchaseUrl } from "@/lib/plans";
 
 describe("Limites diários dos planos Mensal e GPT", () => {
   it.each([
@@ -38,5 +38,30 @@ describe("Limite diário dos combos", () => {
     const combo = COMBO_PLANS.find((plan) => plan.size === size);
     expect(combo?.dailyTokenLimit).toBe(limit);
     expect(combo?.detail).toBe(detail);
+  });
+});
+
+describe("Mensagem de compra levada ao WhatsApp", () => {
+  it.each([
+    ["Pro", "Gostaria de comprar o pacote: Pro — R$ 49,90/mês"],
+    ["GPT Max", "Gostaria de comprar o pacote: GPT Max — R$ 164,90/mês"],
+  ] as const)("%s envia o nome e o valor do plano", (name, message) => {
+    const plan = [...MONTHLY_PLANS, ...GPT_PLANS].find((p) => p.name === name);
+    expect(plan && planPurchaseMessage(plan)).toBe(message);
+  });
+
+  it("pacote de tokens envia o tamanho e o valor", () => {
+    const plan = TOKEN_PLANS.find((p) => p.size === "30 MILHÕES");
+    expect(plan && planPurchaseMessage(plan)).toBe("Gostaria de comprar o pacote: 30 MILHÕES de tokens — R$ 19,90");
+  });
+
+  it("combo envia o nome e o valor mensal", () => {
+    const plan = COMBO_PLANS.find((p) => p.size === "Claude + GPT 5X");
+    expect(plan && planPurchaseMessage(plan)).toBe("Gostaria de comprar o pacote: Claude + GPT 5X — R$ 149,90/mês");
+  });
+
+  it("botão abre um link do WhatsApp", () => {
+    const plan = MONTHLY_PLANS.find((p) => p.name === "Pro");
+    expect(plan && planPurchaseUrl(plan)).toMatch(/^https:\/\/wa\.me\//);
   });
 });

@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { formatPlanPrice, PLANS_PURCHASE_URL, type MonthlyPlan, type TokenPlan } from "@/lib/plans";
+import { formatPlanPrice, planPurchaseUrl, type MonthlyPlan, type TokenPlan } from "@/lib/plans";
 
 export interface TokenPackageCardProps extends ComponentProps<"article"> {
   plan: TokenPlan | MonthlyPlan;
@@ -49,7 +49,7 @@ export function TokenPackageCard({ plan, className, ...props }: TokenPackageCard
         </ul>
       </section>
       <Button asChild variant="outline" className="mt-5 h-10 w-full rounded border-border font-sans text-xs font-normal shadow-sm">
-        <a href={PLANS_PURCHASE_URL} target="_blank" rel="noreferrer" aria-label={actionLabel}>
+        <a href={planPurchaseUrl(plan)} target="_blank" rel="noreferrer" aria-label={actionLabel}>
           {action}<ArrowRight aria-hidden="true" className="size-4" />
         </a>
       </Button>

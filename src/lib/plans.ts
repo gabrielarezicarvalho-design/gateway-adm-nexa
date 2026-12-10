@@ -1,7 +1,7 @@
 /** Plans mirrored from cloudnexapro.site (same names, prices and descriptions). Prices in cents. */
 export type PlanTab = "tokens" | "mensal" | "gpt" | "combo";
 
-export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; items?: readonly string[]; best?: boolean; dailyTokenLimit?: number };
+export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; items?: readonly string[]; best?: boolean; dailyTokenLimit?: number; unit?: string };
 export type MonthlyPlan = { code: string; name: string; priceCents: number; dailyTokenLimit: number; originalCents?: number; badge?: string; description: string; items: string[]; featured?: boolean };
 
 export const PLAN_TABS: { id: PlanTab; label: string }[] = [
@@ -44,6 +44,7 @@ export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
     detail: priceCents === null ? "Valor sob consulta" : `≈ R$ ${(priceCents / 100 / millions).toFixed(2).replace(".", ",")} por milhão`,
     action: "Contratar plano",
     items: TOKEN_PLAN_ITEMS,
+    unit: "de tokens",
     best: size === TOKEN_PACKAGE_SIZES[TOKEN_PACKAGE_SIZES.length - 1],
   };
 });
@@ -83,6 +84,29 @@ export const GPT_PLANS: MonthlyPlan[] = [
 
 export const PLANS_CONTACT_URL = "https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2";
 export const PLANS_PURCHASE_URL = "https://wa.me/message/BYSDMLHYTA6EA1";
+
+/** WhatsApp number that receives plan orders, with country code and no symbols (e.g. "5511999998888"). */
+const PLANS_WHATSAPP_NUMBER = "";
+
+/** True when the plan renews monthly: subscriptions and combos carry a daily token allowance. */
+function isMonthlyPlan(plan: TokenPlan | MonthlyPlan) {
+  return "name" in plan || plan.dailyTokenLimit !== undefined;
+}
+
+/** Order text sent to WhatsApp when the client clicks the plan button. */
+export function planPurchaseMessage(plan: TokenPlan | MonthlyPlan): string {
+  const name = "name" in plan ? plan.name : `${plan.size}${plan.unit ? ` ${plan.unit}` : ""}`;
+  const price = plan.priceCents === null
+    ? "valor sob consulta"
+    : `R$ ${formatPlanPrice(plan.priceCents)}${isMonthlyPlan(plan) ? "/mês" : ""}`;
+  return `Gostaria de comprar o pacote: ${name} — ${price}`;
+}
+
+/** Purchase link with the order text pre-filled; falls back to the plain link until the number is set. */
+export function planPurchaseUrl(plan: TokenPlan | MonthlyPlan): string {
+  if (!PLANS_WHATSAPP_NUMBER) return PLANS_PURCHASE_URL;
+  return `https://wa.me/${PLANS_WHATSAPP_NUMBER}?text=${encodeURIComponent(planPurchaseMessage(plan))}`;
+}
 
 export function formatPlanPrice(cents: number) {
   return (cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

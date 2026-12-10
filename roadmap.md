@@ -64,3 +64,7 @@
 # Desenho comum dos planos
 - [x] Usar o card de referência dos Tokens também nos planos Mensal e GPT, sem mudar preços, limites ou links.
 - [x] Verificar Tokens, Mensal e GPT no navegador em desktop e celular; 114 testes passaram.
+
+# Mensagem pronta no botao contratar plano
+- [x] planPurchaseMessage/planPurchaseUrl em src/lib/plans.ts; cards Tokens, Mensal, GPT e Combo usam o link com o texto
+- [ ] Preencher PLANS_WHATSAPP_NUMBER com o numero que o Gabriel enviar
