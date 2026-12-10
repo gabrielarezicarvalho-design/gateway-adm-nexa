@@ -143,6 +143,51 @@ export type Database = {
           },
         ]
       }
+      api_key_usage_daily: {
+        Row: {
+          api_key_id: string
+          created_at: string
+          id: string
+          input_tokens: number
+          output_tokens: number
+          total_tokens: number
+          updated_at: string
+          usage_date: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          api_key_id: string
+          created_at?: string
+          id?: string
+          input_tokens?: number
+          output_tokens?: number
+          total_tokens?: number
+          updated_at?: string
+          usage_date: string
+          user_id: string
+        }
+        Update: {
+          api_key_id?: string
+          created_at?: string
+          id?: string
+          input_tokens?: number
+          output_tokens?: number
+          total_tokens?: number
+          updated_at?: string
+          usage_date?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_key_usage_daily_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       api_keys: {
         Row: {
           allowed_models: string[]
@@ -540,6 +585,8 @@ export type Database = {
         Returns: Json
       }
       has_panel_access: { Args: Record<PropertyKey, never>; Returns: boolean }
+      key_plan_daily_limit: { Args: { p_plan: string }; Returns: number }
+      key_plan_request_limit: { Args: { p_plan: string }; Returns: number }
       record_api_key_ip: {
         Args: { p_ip: string; p_key_id: string; p_user_id: string }
         Returns: undefined

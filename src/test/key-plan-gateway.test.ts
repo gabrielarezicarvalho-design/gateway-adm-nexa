@@ -54,6 +54,18 @@ describe("Plano aplicado à descoberta e às chamadas diretas", () => {
     expect(response.status).toBe(200);
     expect(post).toHaveBeenCalledOnce();
   });
+  it("A próxima chamada observa a troca de Pro para Max sem reutilizar o plano anterior", async () => {
+    expect((await handleGateway(request("v1/chat/completions", "claude-opus-5-5"), "v1/chat/completions")).status).toBe(403);
+    state.plan = "cc_monthly_max";
+    expect((await handleGateway(request("v1/chat/completions", "claude-opus-5-5"), "v1/chat/completions")).status).toBe(200);
+    expect(post).toHaveBeenCalledOnce();
+  });
+  it.each(["v1/chat/completions", "v1/messages", "v1/messages/count_tokens"])("%s respeita a recusa da franquia diária antes de chamar o fornecedor", async (path) => {
+    authorization.mockResolvedValue({ error: null, data: { status: 429, message: "Franquia diária esgotada." } });
+    const response = await handleGateway(request(path, "claude-haiku-5-5"), path);
+    expect(response.status).toBe(429);
+    expect(post).not.toHaveBeenCalled();
+  });
   it("Tokens preserva a lista completa de combos ativos", async () => {
     state.plan = "tokens";
     const response = await handleGateway(request("v1/models"), "v1/models");

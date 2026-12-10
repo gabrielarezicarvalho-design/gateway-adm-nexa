@@ -10,7 +10,7 @@ import { createApiKey, resetApiKey, updateKeyLimit } from "@/lib/gateway.functio
 import { GATEWAY_BASE_URL, GATEWAY_ORIGIN } from "@/lib/gateway-config";
 import { KeyStatisticsDialog } from "./KeyStatisticsDialog";
 import { KeyPlanDialog, KeyPlanField } from "./KeyPlanField";
-import { keyPlanLabel, keyPlanSchema, type KeyPlanCode } from "@/lib/key-plans";
+import { keyPlanLabel, keyPlanSchema, keyPlanDailyLimit, type KeyPlanCode } from "@/lib/key-plans";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -162,13 +162,13 @@ export function KeysSection() {
               <span className="block text-xs text-muted-foreground">
                 Criada {new Date(k.created_at).toLocaleDateString("pt-BR")} · {k.rate_limit} req/min
                 {k.expires_at && ` · expira ${new Date(k.expires_at).toLocaleDateString("pt-BR")}`}
-                {` · ${k.token_limit === null ? "sem limite de tokens" : `${k.token_limit.toLocaleString("pt-BR")} tokens de limite`}`}
+                {` · ${keyPlanDailyLimit(k.plan_code) !== null ? `${keyPlanDailyLimit(k.plan_code)?.toLocaleString("pt-BR")} tokens/dia · renova à meia-noite de Brasília` : k.token_limit === null ? "sem limite de tokens" : `${k.token_limit.toLocaleString("pt-BR")} tokens de limite`}`}
               </span>
               <span className="mt-1 block text-xs text-primary">Ver estatísticas →</span>
             </button>
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="outline" onClick={() => setEditingPlan(k.id)}>Plano</Button>
-              <Button size="sm" variant="outline" onClick={() => { setEditingLimit(k.id); setLimit(k.token_limit === null ? "" : String(k.token_limit)); }}>Limite de tokens</Button>
+              {k.plan_code === "tokens" && <Button size="sm" variant="outline" onClick={() => { setEditingLimit(k.id); setLimit(k.token_limit === null ? "" : String(k.token_limit)); }}>Limite de tokens</Button>}
               <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "reset", id: k.id, name: k.name })}><RotateCcw /> Resetar</Button>
               {k.status === "active" && (
                 <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "revoke", id: k.id, name: k.name })}><Ban /> Revogar</Button>

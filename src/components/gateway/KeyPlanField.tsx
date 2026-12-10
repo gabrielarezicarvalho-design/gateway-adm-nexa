@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { KEY_PLAN_OPTIONS, keyPlanSchema, modelsForKeyPlan, type KeyPlanCode } from "@/lib/key-plans";
+import { KEY_PLAN_OPTIONS, keyPlanSchema, keyPlanDailyLimit, modelsForKeyPlan, type KeyPlanCode } from "@/lib/key-plans";
 import { updateKeyPlan } from "@/lib/gateway.functions";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,7 @@ export function KeyPlanField({ value, onChange, disabled = false }: KeyPlanField
     },
   });
   const models = modelsForKeyPlan(value, combos);
+  const dailyLimit = keyPlanDailyLimit(value);
   return (
     <div className="space-y-2">
       <Label htmlFor="key-plan">Plano da chave</Label>
@@ -36,7 +37,7 @@ export function KeyPlanField({ value, onChange, disabled = false }: KeyPlanField
       {value && <p className="break-words text-xs text-muted-foreground">
         {isPending ? "Consultando modelos ativos…" : isError ? "Não foi possível consultar os modelos ativos." : models.length ? `Modelos ativos deste plano: ${models.join(", ")}.` : "Nenhum modelo deste plano está ativo no momento."}
       </p>}
-      <p className="text-xs text-muted-foreground">A chave só lista e aceita os modelos ativos incluídos no plano escolhido. Esta seleção não altera limites de tokens ou validade.</p>
+      <p className="text-xs text-muted-foreground">{dailyLimit === null ? "Tokens usa o limite total acumulado da chave, sem renovação diária." : `${dailyLimit.toLocaleString("pt-BR")} tokens por dia, renovados à meia-noite de Brasília.`} A chave só aceita modelos ativos do plano. Histórico, credencial e validade são preservados.</p>
     </div>
   );
 }
@@ -54,6 +55,7 @@ export function KeyPlanDialog({ apiKey, onClose }: KeyPlanDialogProps) {
     mutationFn: save,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["api_keys"] });
+      await queryClient.invalidateQueries({ queryKey: ["key-statistics"] });
       toast.success("Plano da chave salvo");
       onClose();
     },
@@ -62,7 +64,7 @@ export function KeyPlanDialog({ apiKey, onClose }: KeyPlanDialogProps) {
   return (
     <Dialog open onOpenChange={(open) => { if (!open && !mutation.isPending) onClose(); }}>
       <DialogContent>
-        <DialogHeader><DialogTitle>Plano de {apiKey.name}</DialogTitle><DialogDescription>Altere apenas os modelos disponíveis para esta chave, sem resetar seu consumo ou sua credencial.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle>Plano de {apiKey.name}</DialogTitle><DialogDescription>Aplique os modelos e a franquia do plano sem apagar o consumo. Trocar de plano não reinicia o uso de hoje nem muda a validade.</DialogDescription></DialogHeader>
         <KeyPlanField value={planCode} onChange={setPlanCode} disabled={mutation.isPending} />
         <DialogFooter><Button disabled={!planCode || mutation.isPending} onClick={() => { if (planCode) mutation.mutate({ data: { id: apiKey.id, planCode } }); }}>{mutation.isPending ? "Salvando…" : "Salvar plano"}</Button></DialogFooter>
       </DialogContent>

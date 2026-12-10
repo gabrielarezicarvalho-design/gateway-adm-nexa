@@ -1,3 +1,10 @@
+# Aplicação real dos planos
+- [x] Conferir e aplicar Max na chave indicada, sem trocar a credencial ou apagar consumo.
+- [x] Garantir persistência da troca pelo painel e verificar modelos efetivamente autorizados.
+- [x] Aplicar franquia diária com renovação em Brasília, confirmada por Gabriel; preservar pacotes Tokens e histórico. Contadores individuais registram somente novas chamadas, sem estimar uso anterior.
+- [x] Testar troca e releitura no painel com conta temporária, saldo real da chave indicada, captura diária, bloqueio nos três protocolos, consumo de ontem e retorno a Tokens sem resetar histórico.
+- [ ] Publicar a nova apresentação de franquia diária no painel e na consulta pública; a regra de autorização já foi aplicada ao banco compartilhado.
+
 # Codex
 - [x] Aceitar Responses nativa preservando autenticação, planos, ferramentas e eventos SSE.
 - [x] Verificar encaminhamento, consumo, bloqueios e consulta pública: 144 testes passaram; endereço reconhecido na prévia.

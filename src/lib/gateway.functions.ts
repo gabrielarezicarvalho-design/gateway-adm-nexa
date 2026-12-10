@@ -4,6 +4,7 @@ import { extractConnectionModels, usesComboCatalog } from "./connection-models";
 import { generateGatewayKey } from "./gateway-key";
 import { tokenLimitSchema } from "./key-balance";
 import { keyPlanSchema, type KeyPlanCode } from "./key-plans";
+import { z } from "zod";
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -37,12 +38,12 @@ export const createApiKey = createServerFn({ method: "POST" })
 
 export const updateKeyPlan = createServerFn({ method: "POST" })
   .middleware([requirePanelAccess])
-  .inputValidator((i: { id: string; planCode: KeyPlanCode }) => ({ id: i.id, planCode: keyPlanSchema.parse(i.planCode) }))
+  .inputValidator((i: { id: string; planCode: KeyPlanCode }) => ({ id: z.string().uuid().parse(i.id), planCode: keyPlanSchema.parse(i.planCode) }))
   .handler(async ({ data, context }) => {
     const { data: key, error } = await context.supabase.from("api_keys")
-      .update({ plan_code: data.planCode }).eq("id", data.id).eq("user_id", context.userId).select("id").single();
-    if (error || !key) throw new Error("Não foi possível salvar o plano da chave.");
-    return { success: true };
+      .update({ plan_code: data.planCode }).eq("id", data.id).eq("user_id", context.userId).select("id,plan_code").single();
+    if (error || !key || key.plan_code !== data.planCode) throw new Error("Não foi possível salvar o plano da chave.");
+    return { success: true, planCode: key.plan_code };
   });
 
 export const updateKeyLimit = createServerFn({ method: "POST" })

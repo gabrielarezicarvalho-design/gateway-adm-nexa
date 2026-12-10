@@ -35,6 +35,19 @@ export function keyPlanLabel(code: string): string {
   return KEY_PLAN_OPTIONS.find((option) => option.code === code)?.label ?? "Plano não reconhecido";
 }
 
+/** Presentation uses the same catalog amounts enforced by the database. */
+export function keyPlanDailyLimit(code: string): number | null {
+  return [...MONTHLY_PLANS, ...GPT_PLANS, ...COMBO_PLANS].find((plan) => plan.code === code)?.dailyTokenLimit ?? null;
+}
+
+export function keyPlanBalance(code: string, cumulativeLimit: number | null, total: number, dailyTotal: number) {
+  const valid = keyPlanSchema.safeParse(code).success;
+  const daily = valid && code !== "tokens";
+  const limit = valid ? daily ? keyPlanDailyLimit(code) : cumulativeLimit : 0;
+  const used = daily ? dailyTotal : total;
+  return { limit, used, remaining: limit === null ? null : Math.max(0, limit - used), daily };
+}
+
 /** Intersect with the owner's enabled combos; an invalid or empty result never grants all models. */
 export function modelsForKeyPlan(code: string, combos: readonly { name: string; enabled: boolean }[]): string[] {
   const parsed = keyPlanSchema.safeParse(code);
