@@ -1,11 +1,12 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut, MessageSquare, Layers, Tag } from "lucide-react";
+import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut, MessageSquare, Layers, Tag, UsersRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { KeysSection, keysQuery } from "@/components/gateway/KeysSection";
 import { AccessSection } from "@/components/gateway/AccessSection";
+import { ClientConfig } from "@/components/gateway/ClientConfig";
 import { IpSection } from "@/components/gateway/IpSection";
 import { ConnectionsSection, connectionsQuery } from "@/components/gateway/ConnectionsSection";
 import { CombosSection } from "@/components/gateway/CombosSection";
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/_authenticated/painel")({
 const TABS = [
   { id: "keys", label: "Chaves", icon: KeyRound, el: KeysSection },
   { id: "access", label: "Acessos", icon: ShieldCheck, el: AccessSection },
+  { id: "client-access", label: "Acesso dos clientes", icon: UsersRound, el: ClientConfig },
   { id: "ip", label: "IPs", icon: Globe, el: IpSection },
   { id: "conn", label: "Conexões", icon: Plug, el: ConnectionsSection },
   { id: "models", label: "Modelos", icon: Boxes, el: ModelsSection },

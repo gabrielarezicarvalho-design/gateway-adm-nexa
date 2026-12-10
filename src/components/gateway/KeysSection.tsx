@@ -8,7 +8,6 @@ import { Copy, KeyRound, RotateCcw, Ban, Trash2, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { createApiKey, resetApiKey, updateKeyLimit } from "@/lib/gateway.functions";
 import { GATEWAY_BASE_URL, GATEWAY_ORIGIN } from "@/lib/gateway-config";
-import { ClientConfig } from "./ClientConfig";
 import { KeyStatisticsDialog } from "./KeyStatisticsDialog";
 import { KeyPlanDialog, KeyPlanField } from "./KeyPlanField";
 import { keyPlanLabel, keyPlanSchema, type KeyPlanCode } from "@/lib/key-plans";
@@ -151,7 +150,6 @@ export function KeysSection() {
         <Button onClick={() => { setLimit(""); setPlanCode(""); setOpen(true); }}><Plus /> Nova chave</Button>
       </div>
 
-      <ClientConfig />
       {keys.length === 0 && <Empty text="Nenhuma chave ainda. Crie a primeira." />}
       <div className="grid gap-3">
         {keys.map((k) => (
