@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { ClientAccessCard } from "@/components/gateway/ClientAccessCard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="grid-bg flex min-h-screen flex-col items-center justify-center px-6 text-center">
+    <main className="grid-bg flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
       <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">● gateway online</p>
       <h1 className="mt-4 font-display text-5xl font-bold tracking-tight md:text-7xl">
         Tokens<span className="text-primary">/</span>Gateway
@@ -28,6 +29,7 @@ function Index() {
       <Button asChild size="lg" className="mt-8 font-mono">
         <Link to="/painel">&gt; abrir painel</Link>
       </Button>
+      <ClientAccessCard />
     </main>
   );
 }

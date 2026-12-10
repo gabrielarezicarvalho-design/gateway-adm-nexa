@@ -1,4 +1,6 @@
 # Consumo de tokens
+- [x] Adicionar card de clientes abaixo de Abrir Painel, com abas, consulta de combos e exemplos nas cores do site.
+- [x] Manter o consumo real no painel sem inventar saldo por chave no card público.
 - [x] Capturar consumo informado pelo fornecedor no Chat e nas chaves dos clientes por conta.
 - [x] Exibir e verificar o card de tokens acumulados, soma concorrente e divisão de entrada/saída com dados temporários.
 - [ ] Confirmar incremento com resposta real do fornecedor: bloqueado por recusa 400 no Chat e em /messages da conexão ativa.

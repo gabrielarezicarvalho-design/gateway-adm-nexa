@@ -147,3 +147,12 @@
 @utility tab-pill-active {
   color: var(--primary-foreground); background-color: var(--primary); border-color: var(--primary);
 }
+
+@keyframes client-panel-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.client-panel { animation: client-panel-enter 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .client-panel { animation: none; }
+}
