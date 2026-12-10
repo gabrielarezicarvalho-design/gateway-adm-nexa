@@ -53,7 +53,7 @@ function PlansPage() {
           {tab === "gpt" && <MonthlyGrid plans={GPT_PLANS} />}
         </div>
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs text-muted-foreground">
-          Planos mensais Claude e GPT: 30 dias a partir da emissão da chave. Pro, Max e Enterprise pausam por 1 hora ao atingir o limite de tokens e depois liberam tudo de novo; Teams não tem limite. Combo 5x e 20x: limite diário de tokens, renovado à meia-noite (horário de Brasília).
+          Planos mensais Claude e GPT: 30 dias a partir da emissão da chave. Pro, Max, Enterprise e Teams têm a quantidade diária de tokens indicada em cada plano. Combo 5x e 20x: limite diário de tokens, renovado à meia-noite (horário de Brasília).
         </p>
         <p className="mt-4 text-center text-sm">
           Quer testar antes? <a href={PLANS_CONTACT_URL} target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Fale com a equipe</a>
@@ -94,6 +94,9 @@ function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
           <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
           {p.originalCents && <p className="mt-4 font-mono text-sm text-muted-foreground line-through">R$ {formatPlanPrice(p.originalCents)}</p>}
           <p className={cn("font-mono text-3xl font-semibold", !p.originalCents && "mt-4")}>R$ {formatPlanPrice(p.priceCents)}<small className="text-sm font-normal text-muted-foreground">/mês</small></p>
+          <p className="mt-3 rounded-lg bg-primary/10 px-3 py-2 font-mono text-sm font-semibold text-primary">
+            {p.dailyTokenLimit / 1_000_000} milhões de tokens por dia
+          </p>
           <Button asChild className="mt-4 w-full font-mono" variant={p.featured ? "default" : "outline"}>
             <a href={PLANS_CONTACT_URL} target="_blank" rel="noreferrer">Assinar {p.name}</a>
           </Button>
