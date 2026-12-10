@@ -21,11 +21,13 @@ describe("Preço do plano Pro", () => {
   });
 });
 describe("Preço dos planos Enterprise e Teams", () => {
-  it("Enterprise custa R$ 199,90 por mês", () => {
-    expect(MONTHLY_PLANS.find((plan) => plan.name === "Enterprise")?.priceCents).toBe(19990);
-  });
-  it("Teams custa R$ 269,90 por mês", () => {
-    expect(MONTHLY_PLANS.find((plan) => plan.name === "Teams")?.priceCents).toBe(26990);
+  it.each([
+    ["Mensal", MONTHLY_PLANS, "Enterprise", 19990],
+    ["Mensal", MONTHLY_PLANS, "Teams", 26990],
+    ["GPT", GPT_PLANS, "GPT Enterprise", 19990],
+    ["GPT", GPT_PLANS, "GPT Teams", 26990],
+  ] as const)("Enterprise e Teams nas duas abas: %s / %s", (_category, plans, name, cents) => {
+    expect(plans.find((plan) => plan.name === name)?.priceCents).toBe(cents);
   });
 });
 describe("Limite diário dos combos", () => {
