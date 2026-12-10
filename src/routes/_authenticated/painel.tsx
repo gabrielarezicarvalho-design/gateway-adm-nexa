@@ -78,7 +78,7 @@ function Painel() {
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {stats.map((s) => (
-            <div key={s.label} className="terminal-card p-4">
+            <div key={s.label} className="terminal-card px-4 pb-4 pt-10">
               <p className="font-mono text-5xl font-bold text-primary">{s.value}</p>
               <p className="text-xs text-muted-foreground">{s.label}</p>
             </div>
