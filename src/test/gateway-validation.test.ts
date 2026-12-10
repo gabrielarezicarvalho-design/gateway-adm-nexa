@@ -17,9 +17,9 @@ describe("gateway dos clientes", () => {
     expect(isGatewayKey(`other-${"a".repeat(48)}`)).toBe(false);
   });
   it("usa o domínio próprio solicitado", () => {
-    expect(GATEWAY_ORIGIN).toBe("https://gateway-adm-nexa.lovable.app");
-    expect(GATEWAY_BASE_URL).toBe("https://gateway-adm-nexa.lovable.app/api/public");
-    expect(OPENAI_BASE_URL).toBe("https://gateway-adm-nexa.lovable.app/api/public/v1");
+    expect(GATEWAY_ORIGIN).toBe("https://tokenspro.site");
+    expect(GATEWAY_BASE_URL).toBe("https://tokenspro.site/api/public");
+    expect(OPENAI_BASE_URL).toBe("https://tokenspro.site/api/public/v1");
   });
   it("encaminha o protocolo Claude sem perder ferramentas", () => {
     expect(gatewayOperation("v1/messages", "POST")?.upstream).toBe("/messages");
