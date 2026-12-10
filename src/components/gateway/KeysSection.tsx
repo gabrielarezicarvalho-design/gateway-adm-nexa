@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Copy, KeyRound, RotateCcw, Ban, Trash2, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { createApiKey, resetApiKey } from "@/lib/gateway.functions";
+import { createApiKey, resetApiKey, updateKeyLimit } from "@/lib/gateway.functions";
 import { ClientConfig } from "./ClientConfig";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,6 +36,9 @@ export function KeysSection() {
   const { data: keys = [] } = useQuery(keysQuery);
   const create = useServerFn(createApiKey);
   const reset = useServerFn(resetApiKey);
+  const saveLimit = useServerFn(updateKeyLimit);
+  const [limit, setLimit] = useState("");
+  const [editingLimit, setEditingLimit] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [scopes, setScopes] = useState<string[]>(["chat", "models"]);
@@ -48,7 +51,7 @@ export function KeysSection() {
 
   async function onCreate() {
     try {
-      const r = await create({ data: { name, scopes, rateLimit: rate, expiresAt: expires ? new Date(expires).toISOString() : null } });
+      const r = await create({ data: { name, scopes, rateLimit: rate, expiresAt: expires ? new Date(expires).toISOString() : null, tokenLimit: limit.trim() ? Number(limit) : null } });
       setOpen(false); setName(""); setShown(r.key); refresh();
     } catch (e) { toast.error((e as Error).message); }
   }
@@ -98,9 +101,11 @@ export function KeysSection() {
               <p className="text-xs text-muted-foreground">
                 Criada {new Date(k.created_at).toLocaleDateString("pt-BR")} · {k.rate_limit} req/min
                 {k.expires_at && ` · expira ${new Date(k.expires_at).toLocaleDateString("pt-BR")}`}
+                {` · ${k.token_limit === null ? "sem limite de tokens" : `${k.token_limit.toLocaleString("pt-BR")} tokens de limite`}`}
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" onClick={() => { setEditingLimit(k.id); setLimit(k.token_limit === null ? "" : String(k.token_limit)); }}>Limite de tokens</Button>
               <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "reset", id: k.id, name: k.name })}><RotateCcw /> Resetar</Button>
               {k.status === "active" && (
                 <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "revoke", id: k.id, name: k.name })}><Ban /> Revogar</Button>
@@ -111,6 +116,9 @@ export function KeysSection() {
         ))}
       </div>
 
+      <Dialog open={editingLimit !== null} onOpenChange={(value) => { if (!value) setEditingLimit(null); }}>
+        <DialogContent><DialogHeader><DialogTitle>Limite de tokens da chave</DialogTitle><DialogDescription>Limite total acumulado. Em branco mantém a chave sem limite. A última resposta e chamadas já em andamento podem ultrapassar o saldo; novas chamadas são bloqueadas quando ele esgota.</DialogDescription></DialogHeader><Input aria-label="Limite total de tokens" type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /><DialogFooter><Button onClick={async () => { if (!editingLimit) return; try { await saveLimit({ data: { id: editingLimit, tokenLimit: limit.trim() ? Number(limit) : null } }); setEditingLimit(null); refresh(); toast.success("Limite salvo"); } catch { toast.error("Não foi possível salvar o limite."); } }}>Salvar limite</Button></DialogFooter></DialogContent>
+      </Dialog>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader><DialogTitle>Criar chave de API</DialogTitle></DialogHeader>
@@ -129,6 +137,7 @@ export function KeysSection() {
               <div className="space-y-2"><Label>Limite (req/min)</Label><Input type="number" min={1} value={rate} onChange={(e) => setRate(Number(e.target.value))} /></div>
               <div className="space-y-2"><Label>Expira em</Label><Input type="date" value={expires} onChange={(e) => setExpires(e.target.value)} /></div>
             </div>
+            <div className="space-y-2"><Label>Limite total de tokens</Label><Input type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /></div>
           </div>
           <DialogFooter><Button onClick={onCreate} disabled={!name.trim()}>Gerar chave</Button></DialogFooter>
         </DialogContent>

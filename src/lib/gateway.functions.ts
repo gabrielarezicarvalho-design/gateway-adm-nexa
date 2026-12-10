@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { requirePanelAccess } from "./panel-access.functions";
 import { extractConnectionModels, usesComboCatalog } from "./connection-models";
 import { generateGatewayKey } from "./gateway-key";
+import { tokenLimitSchema } from "./key-balance";
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -11,9 +12,9 @@ async function sha256(text: string) {
 export const createApiKey = createServerFn({ method: "POST" })
   .middleware([requirePanelAccess])
   .inputValidator(
-    (i: { name: string; scopes: string[]; rateLimit: number; expiresAt: string | null }) => {
+    (i: { name: string; scopes: string[]; rateLimit: number; expiresAt: string | null; tokenLimit?: number | null }) => {
       if (!i.name?.trim() || i.name.length > 80) throw new Error("Nome inválido");
-      return i;
+      return { ...i, tokenLimit: tokenLimitSchema.parse(i.tokenLimit ?? null) };
     },
   )
   .handler(async ({ data, context }) => {
@@ -26,9 +27,19 @@ export const createApiKey = createServerFn({ method: "POST" })
       scopes: data.scopes,
       rate_limit: data.rateLimit,
       expires_at: data.expiresAt,
+      token_limit: data.tokenLimit,
     });
     if (error) throw new Error(error.message);
     return { key };
+  });
+
+export const updateKeyLimit = createServerFn({ method: "POST" })
+  .middleware([requirePanelAccess])
+  .inputValidator((i: { id: string; tokenLimit: number | null }) => ({ id: i.id, tokenLimit: tokenLimitSchema.parse(i.tokenLimit) }))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("api_keys").update({ token_limit: data.tokenLimit }).eq("id", data.id).eq("user_id", context.userId);
+    if (error) throw new Error("Não foi possível salvar o limite.");
+    return { success: true };
   });
 
 export const resetApiKey = createServerFn({ method: "POST" })

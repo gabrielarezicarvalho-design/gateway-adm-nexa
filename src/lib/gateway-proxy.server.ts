@@ -7,6 +7,7 @@ import { clientCombo, comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, cli
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 import { extractTokenUsage, observeTokenUsage } from "./token-usage";
 import { recordTokenUsage } from "./token-usage.server";
+import { keyBalanceSchema } from "./key-balance";
 
 export const gatewayHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -54,9 +55,14 @@ export async function handleGateway(request: Request, path: string) {
     p_hash: hash, p_scope: op.scope, ...(body?.model ? { p_model: body.model } : {}), ...(ip ? { p_ip: ip } : {}),
   });
   if (error || !data || typeof data !== "object" || Array.isArray(data)) return fail("Gateway indisponível.", 503);
-  const auth = data as { status?: number; message?: string; user_id?: string; allowed_models?: string[] };
+  const auth = data as { status?: number; message?: string; id?: string; user_id?: string; allowed_models?: string[]; balance?: unknown };
   if (auth.status !== 200 || !auth.user_id) return fail(auth.message ?? "Acesso não autorizado.", auth.status ?? 401);
   const ownerId = auth.user_id;
+  if (path === "v1/usage") {
+    const balance = keyBalanceSchema.safeParse(auth.balance);
+    if (!balance.success) return fail("Consulta de saldo indisponível.", 503);
+    return Response.json(balance.data, { headers: gatewayHeaders });
+  }
   // Privileged access starts only after the credential and all key policies passed.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: connections, error: connError } = await supabaseAdmin.from("connections")
@@ -123,7 +129,7 @@ export async function handleGateway(request: Request, path: string) {
         catch { clearTimeout(timer); if (request.signal.aborted) return fail("Requisição interrompida.", 499); lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
         clearTimeout(timer);
         const message = parseAnthropicMessage(text);
-        await recordTokenUsage(ownerId, extractTokenUsage(message));
+        await recordTokenUsage(ownerId, extractTokenUsage(message), auth.id);
         return Response.json(message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
       } catch {
         console.error("gateway invalid Anthropic validation response", { model, status: upstream.status });
@@ -132,7 +138,7 @@ export async function handleGateway(request: Request, path: string) {
       }
     }
     const isOpenAIStream = op.upstream === "/chat/completions" && upstream.body && (upstream.headers.get("content-type") ?? "").includes("event-stream");
-    const tracked = upstream.body ? observeTokenUsage(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage)) : null;
+    const tracked = upstream.body ? observeTokenUsage(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, path === "v1/messages/count_tokens" ? undefined : auth.id)) : null;
     return new Response(isOpenAIStream && tracked ? keepOpenAIChunks(tracked) : tracked, { status: upstream.status, headers: responseHeaders });
   }
   return lastFail;

@@ -8,6 +8,7 @@ export const gatewayBodySchema = z.object({
 
 export function gatewayOperation(path: string, method: string) {
   if (method === "GET" && path === "v1/models") return { scope: "models", upstream: "/models", needsMessages: false };
+  if (method === "GET" && path === "v1/usage") return { scope: "models", upstream: "", needsMessages: false };
   if (method !== "POST") return null;
   const paths: Record<string, { scope: string; upstream: string; needsMessages: boolean }> = {
     "v1/chat/completions": { scope: "chat", upstream: "/chat/completions", needsMessages: true },

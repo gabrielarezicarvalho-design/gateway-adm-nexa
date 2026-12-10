@@ -1,6 +1,9 @@
 # Consumo de tokens
+- [x] Definir limite por chave; verificar criação/edição no painel e saldo individual público com chave real temporária.
+- [x] Aproximar catálogo, documentação e expansões das capturas sem encaminhar clientes ao painel.
+- [x] Restringir painel a administradores e verificar recusa com cliente autenticado.
 - [x] Adicionar card de clientes abaixo de Abrir Painel, com abas, consulta de combos e exemplos nas cores do site.
-- [x] Manter o consumo real no painel sem inventar saldo por chave no card público.
+- [x] Manter consumo real por conta no painel e consumo individual por chave no card; sem estimar ou preencher histórico.
 - [x] Capturar consumo informado pelo fornecedor no Chat e nas chaves dos clientes por conta.
 - [x] Exibir e verificar o card de tokens acumulados, soma concorrente e divisão de entrada/saída com dados temporários.
 - [ ] Confirmar incremento com resposta real do fornecedor: bloqueado por recusa 400 no Chat e em /messages da conexão ativa.

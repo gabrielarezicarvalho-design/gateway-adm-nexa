@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- The public home client card uses same-origin keyed gateway requests, keeps credentials only in component memory, and never presents owner totals as per-key balance. Why: the gateway exposes combos but no per-key balance contract, and account usage stays private.
+- The public home card uses same-origin keyed /models and /usage requests and keeps credentials in component memory; per-key usage is server-only and atomically increments owner totals too. Why: clients must see their own balance without panel access or other clients' usage.
 - Token totals are owner-scoped, read-only in the panel and atomically incremented by server-only usage capture from native provider JSON/SSE in both Chat and client requests; never estimate or backfill missing usage. Why: consumption must be real, private and safe under concurrent calls.
 - Panel admission is stored in protected `public.user_roles`; restrictive RLS, server middleware and a root UI boundary enforce it without changing the managed auth gate. Why: signup restrictions alone do not exclude previously issued sessions or direct API calls.
 - Gateway API keys are generated server-side and only a SHA-256 hash + prefix is stored; the full key is shown once. Why: leaked DB rows must not expose usable keys.

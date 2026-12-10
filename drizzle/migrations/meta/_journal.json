@@ -22,6 +22,13 @@
       "when": 1796844220785,
       "tag": "0002_track_gateway_token_totals",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796869563673,
+      "tag": "0003_client_key_token_balances",
+      "breakpoints": true
     }
   ]
 }
