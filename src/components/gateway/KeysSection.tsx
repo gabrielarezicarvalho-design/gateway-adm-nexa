@@ -63,9 +63,6 @@ https://youtu.be/7DyTxYUXCrw?is=gtn5CIon48QwrP3L
 📊 Acompanhe seus gastos e consumo pelo link acima.
 
 
-✅ Se nos avaliar positivamente liberamos mais 20 milhões de bônus !
-
-
 💬 Precisou de ajuda? Entre em contato com nosso suporte!`;
 }
 
