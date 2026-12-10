@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut, MessageSquare, Layers, Tag, Settings } from "lucide-react";
@@ -15,6 +15,7 @@ import { ModelsSection } from "@/components/gateway/ModelsSection";
 import { PasswordChange } from "@/components/gateway/PasswordChange";
 import { TokenUsageCard } from "@/components/gateway/TokenUsageCard";
 import { AccountActivityCard } from "@/components/gateway/AccountActivityCard";
+import { PanelChat } from "@/components/gateway/PanelChat";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -39,6 +40,7 @@ const TABS = [
   { id: "models", label: "Modelos", icon: Boxes, el: ModelsSection },
   { id: "combos", label: "Combos", icon: Layers, el: CombosSection },
   { id: "aliases", label: "Apelidos", icon: Tag, el: AliasesSection },
+  { id: "chat", label: "Chat token", icon: MessageSquare, el: PanelChat },
 ] as const;
 
 function Painel() {
@@ -88,11 +90,10 @@ function Painel() {
         <AccountActivityCard userId={user.id} onManage={() => setTab("keys")} />
         <nav className="-mx-4 flex gap-1 overflow-x-auto px-4">
           {TABS.map((t) => (
-            <Button variant="ghost" key={t.id} onClick={() => setTab(t.id)} className={`tab-pill ${tab === t.id ? "tab-pill-active" : ""}`}>
+            <Button variant="ghost" key={t.id} onClick={() => setTab(t.id)} aria-pressed={tab === t.id} className={`tab-pill ${tab === t.id ? "tab-pill-active" : ""}`}>
               <t.icon className="size-4" /> {t.label}
             </Button>
           ))}
-          <Button asChild variant="ghost" className="tab-pill"><Link to="/chat"><MessageSquare className="size-4" /> Chat token</Link></Button>
         </nav>
         <Active />
       </main>

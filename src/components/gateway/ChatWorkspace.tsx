@@ -38,14 +38,21 @@ import {
   PromptInputSubmit,
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
+import { cn } from "@/lib/utils";
+
+export interface ChatWorkspaceProps {
+  threadId?: string;
+  initialMessages?: UIMessage[];
+  embedded?: boolean;
+  onThreadChange?: (threadId: string | undefined) => void;
+}
 
 export function ChatWorkspace({
   threadId,
   initialMessages = [],
-}: {
-  threadId?: string;
-  initialMessages?: UIMessage[];
-}) {
+  embedded = false,
+  onThreadChange,
+}: ChatWorkspaceProps) {
   const nav = useNavigate();
   const qc = useQueryClient();
   const { data: threads = [] } = useQuery(threadsQuery);
@@ -60,7 +67,8 @@ export function ChatWorkspace({
       return;
     }
     await qc.invalidateQueries({ queryKey: ["chat-threads"] });
-    nav({ to: "/chat/$threadId", params: { threadId: data.id } });
+    if (onThreadChange) onThreadChange(data.id);
+    else nav({ to: "/chat/$threadId", params: { threadId: data.id } });
   }
   async function removeThread(id: string) {
     const { error } = await supabase.from("chat_threads").delete().eq("id", id);
@@ -69,11 +77,14 @@ export function ChatWorkspace({
       return;
     }
     await qc.invalidateQueries({ queryKey: ["chat-threads"] });
-    if (id === threadId) nav({ to: "/chat" });
+    if (id === threadId) {
+      if (onThreadChange) onThreadChange(undefined);
+      else nav({ to: "/chat" });
+    }
   }
   return (
-    <div className="grid-bg min-h-screen">
-      <header className="border-b bg-background/80">
+    <div className={cn(!embedded && "grid-bg min-h-screen")}>
+      {!embedded && <header className="border-b bg-background/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Link to="/painel" className="font-display text-lg font-bold">
             Tokens<span className="text-primary">/</span>Gateway
@@ -84,11 +95,11 @@ export function ChatWorkspace({
             </Link>
           </Button>
         </div>
-      </header>
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      </header>}
+      <div className={cn(!embedded && "mx-auto max-w-6xl px-4 py-6")}>
         <div className="mb-5 flex items-center gap-2">
           <MessageSquare className="size-5 text-primary" />
-          <h1 className="font-display text-xl font-semibold">Chat</h1>
+          <h2 className="font-display text-xl font-semibold">Chat token</h2>
         </div>
         <div className="grid min-w-0 gap-5 md:grid-cols-[230px_minmax(0,1fr)]">
           <aside className="min-w-0 border-b pb-4 md:border-r md:border-b-0 md:pr-4">
@@ -99,13 +110,15 @@ export function ChatWorkspace({
               {threads.map((t) => (
                 <div
                   key={t.id}
-                  className={`flex min-w-0 shrink-0 items-center rounded-md md:shrink ${t.id === threadId ? "bg-accent" : ""}`}
+                  className={cn("flex min-w-0 shrink-0 items-center rounded-md md:shrink", t.id === threadId && "bg-accent")}
                 >
-                  <Button asChild variant="ghost" className="min-w-0 flex-1 justify-start">
+                  {onThreadChange ? <Button variant="ghost" className="min-w-0 flex-1 justify-start" onClick={() => onThreadChange(t.id)} aria-pressed={t.id === threadId}>
+                    <span className="max-w-44 truncate">{t.title}</span>
+                  </Button> : <Button asChild variant="ghost" className="min-w-0 flex-1 justify-start">
                     <Link to="/chat/$threadId" params={{ threadId: t.id }}>
                       <span className="max-w-44 truncate">{t.title}</span>
                     </Link>
-                  </Button>
+                  </Button>}
                   <Button
                     variant="ghost"
                     size="icon-sm"
@@ -136,7 +149,7 @@ export function ChatWorkspace({
             </div>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

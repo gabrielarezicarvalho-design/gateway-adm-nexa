@@ -1,3 +1,7 @@
+# Chat dentro do painel
+- [x] Abrir Chat token abaixo da navegação, mantendo criação e histórico no painel.
+- [x] Verificar abertura sem sair do painel no navegador; seleção e limpeza de histórico cobertas por testes.
+
 # Modelos por plano
 - [x] Retirar DeepSeek do Pro Mensal e Gemini do Enterprise Mensal, mantendo preços e limites.
 - [x] Vincular novas chaves aos modelos do plano escolhido, com seleção no painel e bloqueio no gateway.
