@@ -129,7 +129,7 @@ export async function handleGateway(request: Request, path: string) {
         catch { clearTimeout(timer); if (request.signal.aborted) return fail("Requisição interrompida.", 499); lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
         clearTimeout(timer);
         const message = parseAnthropicMessage(text);
-        await recordTokenUsage(ownerId, extractTokenUsage(message), auth.id);
+        await recordTokenUsage(ownerId, extractTokenUsage(message), auth.id, combo.name);
         return Response.json(message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
       } catch {
         console.error("gateway invalid Anthropic validation response", { model, status: upstream.status });
@@ -138,7 +138,7 @@ export async function handleGateway(request: Request, path: string) {
       }
     }
     const isOpenAIStream = op.upstream === "/chat/completions" && upstream.body && (upstream.headers.get("content-type") ?? "").includes("event-stream");
-    const tracked = upstream.body && path !== "v1/messages/count_tokens" ? observeTokenUsage(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, auth.id)) : upstream.body;
+    const tracked = upstream.body && path !== "v1/messages/count_tokens" ? observeTokenUsage(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, auth.id, combo.name)) : upstream.body;
     return new Response(isOpenAIStream && tracked ? keepOpenAIChunks(tracked) : tracked, { status: upstream.status, headers: responseHeaders });
   }
   return lastFail;

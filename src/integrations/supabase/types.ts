@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      api_key_model_usage: {
+        Row: {
+          api_key_id: string
+          created_at: string
+          id: string
+          input_tokens: number
+          messages_count: number
+          model: string
+          output_tokens: number
+          total_tokens: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          api_key_id: string
+          created_at?: string
+          id?: string
+          input_tokens?: number
+          messages_count?: number
+          model: string
+          output_tokens?: number
+          total_tokens?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          api_key_id?: string
+          created_at?: string
+          id?: string
+          input_tokens?: number
+          messages_count?: number
+          model?: string
+          output_tokens?: number
+          total_tokens?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_key_model_usage_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       api_key_usage: {
         Row: {
           api_key_id: string
@@ -416,6 +464,17 @@ export type Database = {
         Returns: Json
       }
       has_panel_access: { Args: Record<PropertyKey, never>; Returns: boolean }
+      record_api_key_model_usage: {
+        Args: {
+          p_input: number
+          p_key_id: string
+          p_model: string
+          p_output: number
+          p_total: number
+          p_user_id: string
+        }
+        Returns: undefined
+      }
       record_api_key_usage: {
         Args: {
           p_input: number

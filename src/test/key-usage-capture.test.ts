@@ -5,6 +5,10 @@ import { recordTokenUsage } from "@/lib/token-usage.server";
 
 describe("captura por chave", () => {
   beforeEach(() => rpc.mockClear());
+  it("registra o combo solicitado e os totais em uma única operação", async () => {
+    await recordTokenUsage("owner-a", { input: 12, output: 8, total: 20 }, "key-a", "claude-opus-5-5");
+    expect(rpc).toHaveBeenCalledExactlyOnceWith("record_api_key_model_usage", { p_key_id: "key-a", p_user_id: "owner-a", p_input: 12, p_output: 8, p_total: 20, p_model: "claude-opus-5-5" });
+  });
   it("grava 20 tokens somente na chave da chamada e não duplica o total da conta", async () => {
     await recordTokenUsage("owner-a", { input: 12, output: 8, total: 20 }, "key-a");
     expect(rpc).toHaveBeenCalledExactlyOnceWith("record_api_key_usage", { p_key_id: "key-a", p_user_id: "owner-a", p_input: 12, p_output: 8, p_total: 20 });

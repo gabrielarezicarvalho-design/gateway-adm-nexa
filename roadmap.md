@@ -1,3 +1,8 @@
+# Estatísticas individuais das chaves
+- [x] Abrir janela ao clicar na chave com pacote, consumo e saldo.
+- [x] Registrar consumo por modelo com segurança e mostrar o mais utilizado sem inventar histórico.
+- [x] Verificar 79 testes e janela no navegador em desktop e celular com dados temporários; conferir sem histórico e sem limite.
+
 # Ordem dos modelos
 - [x] Exibir Opus 5.5 antes de Fable 5.2 na página principal e nos catálogos do painel.
 - [x] Verificar listas no navegador com catálogo simulado e conta temporária; 68 testes passaram e a ordem dos membros permanece intacta.

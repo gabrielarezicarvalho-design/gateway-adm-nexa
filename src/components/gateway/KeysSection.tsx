@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { createApiKey, resetApiKey, updateKeyLimit } from "@/lib/gateway.functions";
 import { GATEWAY_BASE_URL, GATEWAY_ORIGIN } from "@/lib/gateway-config";
 import { ClientConfig } from "./ClientConfig";
+import { KeyStatisticsDialog } from "./KeyStatisticsDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -99,6 +100,8 @@ export function KeysSection() {
   const [rate, setRate] = useState(60);
   const [expires, setExpires] = useState("");
   const [shown, setShown] = useState<string | null>(null);
+  const [statisticsId, setStatisticsId] = useState<string | null>(null);
+  const statisticsKey = keys.find((key) => key.id === statisticsId);
   const [confirm, setConfirm] = useState<{ type: "reset" | "revoke" | "delete"; id: string; name: string } | null>(null);
 
   const refresh = () => qc.invalidateQueries({ queryKey: ["api_keys"] });
@@ -146,18 +149,19 @@ export function KeysSection() {
         {keys.map((k) => (
           <div key={k.id} className="terminal-card flex flex-col gap-3 p-4 md:flex-row md:items-center">
             <KeyRound className="hidden size-5 text-primary md:block" />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
+            <button type="button" aria-label={`Ver estatísticas de ${k.name}`} onClick={() => setStatisticsId(k.id)} className="min-w-0 flex-1 cursor-pointer rounded-md text-left transition-colors hover:bg-muted/30 focus-visible:outline-2 focus-visible:outline-ring">
+              <span className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{k.name}</span>
                 <Badge variant={k.status === "active" ? "default" : "destructive"}>{k.status === "active" ? "ativa" : "revogada"}</Badge>
-              </div>
-              <p className="truncate font-mono text-xs text-muted-foreground">{k.key_prefix}••••••••••••</p>
-              <p className="text-xs text-muted-foreground">
+              </span>
+              <span className="block truncate font-mono text-xs text-muted-foreground">{k.key_prefix}••••••••••••</span>
+              <span className="block text-xs text-muted-foreground">
                 Criada {new Date(k.created_at).toLocaleDateString("pt-BR")} · {k.rate_limit} req/min
                 {k.expires_at && ` · expira ${new Date(k.expires_at).toLocaleDateString("pt-BR")}`}
                 {` · ${k.token_limit === null ? "sem limite de tokens" : `${k.token_limit.toLocaleString("pt-BR")} tokens de limite`}`}
-              </p>
-            </div>
+              </span>
+              <span className="mt-1 block text-xs text-primary">Ver estatísticas →</span>
+            </button>
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="outline" onClick={() => { setEditingLimit(k.id); setLimit(k.token_limit === null ? "" : String(k.token_limit)); }}>Limite de tokens</Button>
               <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "reset", id: k.id, name: k.name })}><RotateCcw /> Resetar</Button>
@@ -170,6 +174,7 @@ export function KeysSection() {
         ))}
       </div>
 
+      {statisticsKey && <KeyStatisticsDialog key={statisticsKey.id} apiKey={statisticsKey} onClose={() => setStatisticsId(null)} />}
       <Dialog open={editingLimit !== null} onOpenChange={(value) => { if (!value) setEditingLimit(null); }}>
         <DialogContent><DialogHeader><DialogTitle>Limite de tokens da chave</DialogTitle><DialogDescription>Limite total acumulado. Em branco mantém a chave sem limite. A última resposta e chamadas já em andamento podem ultrapassar o saldo; novas chamadas são bloqueadas quando ele esgota.</DialogDescription></DialogHeader><Input aria-label="Limite total de tokens" type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /><TokenPresets value={limit} onPick={setLimit} /><DialogFooter><Button onClick={async () => { if (!editingLimit) return; try { await saveLimit({ data: { id: editingLimit, tokenLimit: limit.trim() ? Number(limit) : null } }); setEditingLimit(null); refresh(); toast.success("Limite salvo"); } catch { toast.error("Não foi possível salvar o limite."); } }}>Salvar limite</Button></DialogFooter></DialogContent>
       </Dialog>

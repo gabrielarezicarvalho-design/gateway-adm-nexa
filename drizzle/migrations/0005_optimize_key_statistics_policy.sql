@@ -1,0 +1,1 @@
+ALTER POLICY "Owner admin reads model usage" ON public.api_key_model_usage USING((select auth.uid())=user_id AND (select public.has_panel_access()) AND EXISTS(SELECT 1 FROM public.api_keys k WHERE k.id=api_key_id AND k.user_id=(select auth.uid())));

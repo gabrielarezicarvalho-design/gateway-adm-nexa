@@ -29,6 +29,20 @@
       "when": 1796869563673,
       "tag": "0003_client_key_token_balances",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796873062850,
+      "tag": "0004_key_model_usage_statistics",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796873111837,
+      "tag": "0005_optimize_key_statistics_policy",
+      "breakpoints": true
     }
   ]
 }
