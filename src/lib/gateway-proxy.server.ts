@@ -67,6 +67,11 @@ export async function handleGateway(request: Request, path: string) {
   // Privileged access starts only after the credential and all key policies passed.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   if (!auth.id) return fail("Gateway indisponível.", 503);
+  // Record which IP used the key; failures must never block the client request.
+  if (ip) {
+    const { error: ipError } = await supabaseAdmin.rpc("record_api_key_ip", { p_key_id: auth.id, p_user_id: ownerId, p_ip: ip });
+    if (ipError) console.error("record_api_key_ip failed", ipError.message);
+  }
   const { data: keyPlan, error: keyPlanError } = await supabaseAdmin.from("api_keys")
     .select("plan_code").eq("id", auth.id).eq("user_id", ownerId).single();
   if (keyPlanError || !keyPlan) return fail("Gateway indisponível.", 503);

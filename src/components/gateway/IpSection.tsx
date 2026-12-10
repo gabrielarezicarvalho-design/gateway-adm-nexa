@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { keysQuery, Empty } from "./KeysSection";
+import { ConnectedIps } from "./ConnectedIps";
 
 const IP_RE = /^(\d{1,3}(\.\d{1,3}){3}(\/\d{1,2})?|[0-9a-fA-F:]+(\/\d{1,3})?)$/;
 
@@ -58,6 +59,8 @@ export function IpSection() {
         <Input placeholder="Observação" value={note} onChange={(e) => setNote(e.target.value)} />
         <Button onClick={add}><Plus /> Adicionar</Button>
       </div>
+      <ConnectedIps keys={keys} />
+      <h3 className="font-display pt-2 font-semibold">Regras</h3>
       {rules.length === 0 && <Empty text="Nenhuma regra de IP." />}
       <div className="grid gap-2">
         {rules.map((r) => (
