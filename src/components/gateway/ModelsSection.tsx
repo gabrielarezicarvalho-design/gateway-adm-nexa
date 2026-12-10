@@ -4,6 +4,7 @@ import { Download, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { usesComboCatalog } from "@/lib/connection-models";
+import { orderModelDisplay } from "@/lib/model-display-order";
 import { connectionsQuery, useModelPuller } from "./ConnectionsSection";
 import { Empty } from "./KeysSection";
 
@@ -20,7 +21,7 @@ export function ModelsSection() {
       <div className="relative"><Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" /><Input className="pl-9" placeholder="Filtrar modelos" value={q} onChange={(e) => setQ(e.target.value)} /></div>
       {conns.length === 0 && <Empty text="Adicione uma conexão para puxar modelos." />}
       {conns.map((c) => {
-        const list = c.models.filter((m) => m.toLowerCase().includes(q.toLowerCase()));
+        const list = orderModelDisplay(c.models, (name) => name).filter((m) => m.toLowerCase().includes(q.toLowerCase()));
         return (
           <div key={c.id} className="terminal-card p-4">
             <div className="mb-3 flex items-center justify-between gap-2">

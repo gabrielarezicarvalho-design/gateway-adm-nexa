@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { comboMembers, type ComboMember } from "@/lib/combos";
+import { orderModelDisplay } from "@/lib/model-display-order";
 import { connectionsQuery } from "./ConnectionsSection";
 import { Empty } from "./KeysSection";
 
@@ -90,7 +91,7 @@ export function CombosSection() {
                 <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => addAll(c.id, c.models)}>Todos</Button>
               </div>
               <ul className="grid gap-1 sm:grid-cols-2">
-                {c.models.map((m) => {
+                {orderModelDisplay(c.models, (model) => model).map((m) => {
                   const on = has(c.id, m);
                   return (
                     <li key={m}>
@@ -109,7 +110,7 @@ export function CombosSection() {
         <Button onClick={save}><Layers /> Criar combo</Button>
       </div>
       {combos.length === 0 && <Empty text="Nenhum combo criado ainda." />}
-      {combos.map((c) => {
+      {orderModelDisplay(combos, (combo) => combo.name).map((c) => {
         const list = comboMembers(c.members);
         return (
           <div key={c.id} className="terminal-card space-y-3 p-4">

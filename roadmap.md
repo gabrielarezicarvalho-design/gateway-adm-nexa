@@ -1,3 +1,7 @@
+# Ordem dos modelos
+- [x] Exibir Opus 5.5 antes de Fable 5.2 na página principal e nos catálogos do painel.
+- [x] Verificar listas no navegador com catálogo simulado e conta temporária; 68 testes passaram e a ordem dos membros permanece intacta.
+
 # Fidelidade do card público
 - [x] Reproduzir composição das três capturas nas cores do site sem alterar o consumo.
 - [x] Verificar saldo, abas, expansões, cópia e telas estreitas no navegador (dados e resposta simulados; 61 testes passaram).

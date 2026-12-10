@@ -50,3 +50,4 @@ use the editor.
 
 - Public consultation presentation lives in ClientConsultationPanels and ClientDocumentationPanel with scoped client-reference styles; ClientAccessCard retains credential and request state. Why: reference styling must not change gateway behavior or other panel screens.
 - Public client catalogs use client-models to filter authorized combo names by application family, and derive a compatible selection for documentation and API tests. Why: changing applications must not expose or send a model from the other family.
+- Model catalogs share model-display-order at presentation boundaries only. Why: public and panel ordering must agree without changing saved fallback member order.
