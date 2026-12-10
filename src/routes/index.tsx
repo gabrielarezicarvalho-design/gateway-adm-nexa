@@ -26,9 +26,14 @@ function Index() {
       <p className="mt-4 max-w-md text-muted-foreground">
         Chaves, acessos, IPs, conexões e modelos. Tudo em um terminal.
       </p>
-      <Button asChild size="lg" className="mt-8 font-mono">
-        <Link to="/painel">&gt; abrir painel</Link>
-      </Button>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Button asChild size="lg" className="font-mono">
+          <Link to="/painel">&gt; abrir painel</Link>
+        </Button>
+        <Button asChild size="lg" variant="outline" className="font-mono">
+          <Link to="/planos" target="_blank" rel="noopener">&gt; planos</Link>
+        </Button>
+      </div>
       <ClientAccessCard />
     </main>
   );
