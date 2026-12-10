@@ -1,4 +1,5 @@
 # Chat dentro do painel
+- [x] Refinar o visual inspirado no Claude; conferir computador, celular e campo de mensagem com conversa simulada, sem alterar dados da conta.
 - [x] Abrir Chat token abaixo da navegação, mantendo criação e histórico no painel.
 - [x] Verificar abertura sem sair do painel no navegador; seleção e limpeza de histórico cobertas por testes.
 
