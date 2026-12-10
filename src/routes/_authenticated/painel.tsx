@@ -92,7 +92,7 @@ function Painel() {
               <t.icon className="size-4" /> {t.label}
             </Button>
           ))}
-          <Button asChild variant="ghost" className="tab-pill"><Link to="/chat"><MessageSquare className="size-4" /> Chat</Link></Button>
+          <Button asChild variant="ghost" className="tab-pill"><Link to="/chat"><MessageSquare className="size-4" /> Chat token</Link></Button>
         </nav>
         <Active />
       </main>
