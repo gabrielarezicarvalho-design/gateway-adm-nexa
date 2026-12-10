@@ -115,6 +115,7 @@ export type Database = {
           key_prefix: string
           last_used_at: string | null
           name: string
+          plan_code: string
           rate_limit: number
           revoked_at: string | null
           scopes: string[]
@@ -133,6 +134,7 @@ export type Database = {
           key_prefix: string
           last_used_at?: string | null
           name: string
+          plan_code?: string
           rate_limit?: number
           revoked_at?: string | null
           scopes?: string[]
@@ -150,6 +152,7 @@ export type Database = {
           key_prefix?: string
           last_used_at?: string | null
           name?: string
+          plan_code?: string
           rate_limit?: number
           revoked_at?: string | null
           scopes?: string[]

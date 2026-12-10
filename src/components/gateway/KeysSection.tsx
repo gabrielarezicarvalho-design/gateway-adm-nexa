@@ -1,6 +1,6 @@
 import { TOKEN_PACKAGE_SIZES } from "@/lib/plans";
 import { Textarea } from "@/components/ui/textarea";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -10,6 +10,8 @@ import { createApiKey, resetApiKey, updateKeyLimit } from "@/lib/gateway.functio
 import { GATEWAY_BASE_URL, GATEWAY_ORIGIN } from "@/lib/gateway-config";
 import { ClientConfig } from "./ClientConfig";
 import { KeyStatisticsDialog } from "./KeyStatisticsDialog";
+import { KeyPlanDialog, KeyPlanField } from "./KeyPlanField";
+import { keyPlanLabel, keyPlanSchema, type KeyPlanCode } from "@/lib/key-plans";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -98,6 +100,9 @@ export function KeysSection() {
   const [editingLimit, setEditingLimit] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
+  const [planCode, setPlanCode] = useState<KeyPlanCode | "">("");
+  const [editingPlan, setEditingPlan] = useState<string | null>(null);
+  const planKey = keys.find((key) => key.id === editingPlan);
   const [scopes, setScopes] = useState<string[]>(["chat", "models"]);
   const [rate, setRate] = useState(60);
   const [expires, setExpires] = useState("");
@@ -107,10 +112,11 @@ export function KeysSection() {
   const [confirm, setConfirm] = useState<{ type: "reset" | "revoke" | "delete"; id: string; name: string } | null>(null);
 
   const refresh = () => qc.invalidateQueries({ queryKey: ["api_keys"] });
+  const createMutation = useMutation({ mutationFn: create });
 
   async function onCreate() {
     try {
-      const r = await create({ data: { name, scopes, rateLimit: rate, expiresAt: expires ? new Date(expires).toISOString() : null, tokenLimit: limit.trim() ? Number(limit) : null } });
+      const r = await createMutation.mutateAsync({ data: { name, scopes, rateLimit: rate, expiresAt: expires ? new Date(expires).toISOString() : null, tokenLimit: limit.trim() ? Number(limit) : null, planCode: keyPlanSchema.parse(planCode) } });
       setOpen(false); setName(""); setShown(r.key); refresh();
     } catch (e) { toast.error((e as Error).message); }
   }
@@ -142,7 +148,7 @@ export function KeysSection() {
           <h2 className="font-display text-xl font-semibold">Chaves de API</h2>
           <p className="text-sm text-muted-foreground">Crie, resete e revogue as chaves do seu gateway.</p>
         </div>
-        <Button onClick={() => { setLimit(""); setOpen(true); }}><Plus /> Nova chave</Button>
+        <Button onClick={() => { setLimit(""); setPlanCode(""); setOpen(true); }}><Plus /> Nova chave</Button>
       </div>
 
       <ClientConfig />
@@ -155,6 +161,7 @@ export function KeysSection() {
               <span className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{k.name}</span>
                 <Badge variant={k.status === "active" ? "default" : "destructive"}>{k.status === "active" ? "ativa" : "revogada"}</Badge>
+                <Badge variant="outline">{keyPlanLabel(k.plan_code)}</Badge>
               </span>
               <span className="block truncate font-mono text-xs text-muted-foreground">{k.key_prefix}••••••••••••</span>
               <span className="block text-xs text-muted-foreground">
@@ -165,6 +172,7 @@ export function KeysSection() {
               <span className="mt-1 block text-xs text-primary">Ver estatísticas →</span>
             </button>
             <div className="flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" onClick={() => setEditingPlan(k.id)}>Plano</Button>
               <Button size="sm" variant="outline" onClick={() => { setEditingLimit(k.id); setLimit(k.token_limit === null ? "" : String(k.token_limit)); }}>Limite de tokens</Button>
               <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "reset", id: k.id, name: k.name })}><RotateCcw /> Resetar</Button>
               {k.status === "active" && (
@@ -177,6 +185,7 @@ export function KeysSection() {
       </div>
 
       {statisticsKey && <KeyStatisticsDialog key={statisticsKey.id} apiKey={statisticsKey} onClose={() => setStatisticsId(null)} />}
+      {planKey && <KeyPlanDialog key={planKey.id} apiKey={planKey} onClose={() => setEditingPlan(null)} />}
       <Dialog open={editingLimit !== null} onOpenChange={(value) => { if (!value) setEditingLimit(null); }}>
         <DialogContent><DialogHeader><DialogTitle>Limite de tokens da chave</DialogTitle><DialogDescription>Limite total acumulado. Em branco mantém a chave sem limite. A última resposta e chamadas já em andamento podem ultrapassar o saldo; novas chamadas são bloqueadas quando ele esgota.</DialogDescription></DialogHeader><Input aria-label="Limite total de tokens" type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /><TokenPresets value={limit} onPick={setLimit} /><DialogFooter><Button onClick={async () => { if (!editingLimit) return; try { await saveLimit({ data: { id: editingLimit, tokenLimit: limit.trim() ? Number(limit) : null } }); setEditingLimit(null); refresh(); toast.success("Limite salvo"); } catch { toast.error("Não foi possível salvar o limite."); } }}>Salvar limite</Button></DialogFooter></DialogContent>
       </Dialog>
@@ -185,6 +194,7 @@ export function KeysSection() {
           <DialogHeader><DialogTitle>Criar chave de API</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2"><Label>Nome</Label><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Cliente Acme" /></div>
+            <KeyPlanField value={planCode} onChange={setPlanCode} disabled={createMutation.isPending} />
             <div className="space-y-2">
               <Label>Permissões</Label>
               {SCOPES.map((s) => (
@@ -200,7 +210,7 @@ export function KeysSection() {
             </div>
             <div className="space-y-2"><Label>Limite total de tokens</Label><Input type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /><TokenPresets value={limit} onPick={setLimit} /></div>
           </div>
-          <DialogFooter><Button onClick={onCreate} disabled={!name.trim()}>Gerar chave</Button></DialogFooter>
+          <DialogFooter><Button onClick={onCreate} disabled={!name.trim() || !planCode || createMutation.isPending}>{createMutation.isPending ? "Gerando…" : "Gerar chave"}</Button></DialogFooter>
         </DialogContent>
       </Dialog>
 

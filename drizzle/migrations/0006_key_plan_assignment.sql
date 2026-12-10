@@ -1,0 +1,2 @@
+ALTER TABLE public.api_keys ADD COLUMN plan_code text NOT NULL DEFAULT 'tokens' CHECK (plan_code IN ('tokens','cc_monthly_pro','cc_monthly_max','cc_monthly_enterprise','cc_monthly_teams','cc_monthly_gpt_pro','cc_monthly_gpt_max','cc_monthly_gpt_enterprise','cc_monthly_gpt_teams','cc_mensal_5x','cc_mensal_20x'));
+COMMENT ON COLUMN public.api_keys.plan_code IS 'Plan controlling enabled combo access; legacy keys remain tokens. Token balances and expiry are independent.';

@@ -1,6 +1,8 @@
 # Modelos por plano
 - [x] Retirar DeepSeek do Pro Mensal e Gemini do Enterprise Mensal, mantendo preços e limites.
-- [ ] Vincular os modelos de cada plano às chaves: aguarda confirmação de como definir os planos das cinco chaves atuais.
+- [x] Vincular novas chaves aos modelos do plano escolhido, com seleção no painel e bloqueio no gateway.
+- [x] Manter as cinco chaves existentes no plano Tokens sem alterar credenciais, saldo, validade ou limites.
+- [x] Verificar criação, troca e persistência do plano no painel com conta temporária; catálogo restrito e recusas nas três operações públicas; 114 testes passaram.
 
 # Estatísticas individuais das chaves
 - [x] Abrir janela ao clicar na chave com pacote, consumo e saldo.

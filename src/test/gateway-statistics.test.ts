@@ -8,6 +8,10 @@ vi.mock("@/lib/chat-route", () => ({ postChat: post, keepOpenAIChunks: (body: Re
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     from: (table: string) => {
+      if (table === "api_keys") return {
+        select() { return this; }, eq() { return this; },
+        single: async () => ({ data: { plan_code: "tokens" }, error: null }),
+      };
       const data = table === "connections" ? [
         { id: "a", base_url: "https://provider.invalid/v1", api_key: "test", models: ["first", "second"] },
       ] : [

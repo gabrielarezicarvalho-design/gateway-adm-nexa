@@ -3,6 +3,7 @@ import { requirePanelAccess } from "./panel-access.functions";
 import { extractConnectionModels, usesComboCatalog } from "./connection-models";
 import { generateGatewayKey } from "./gateway-key";
 import { tokenLimitSchema } from "./key-balance";
+import { keyPlanSchema, type KeyPlanCode } from "./key-plans";
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -12,9 +13,9 @@ async function sha256(text: string) {
 export const createApiKey = createServerFn({ method: "POST" })
   .middleware([requirePanelAccess])
   .inputValidator(
-    (i: { name: string; scopes: string[]; rateLimit: number; expiresAt: string | null; tokenLimit?: number | null }) => {
+    (i: { name: string; scopes: string[]; rateLimit: number; expiresAt: string | null; tokenLimit?: number | null; planCode: KeyPlanCode }) => {
       if (!i.name?.trim() || i.name.length > 80) throw new Error("Nome inválido");
-      return { ...i, tokenLimit: tokenLimitSchema.parse(i.tokenLimit ?? null) };
+      return { ...i, planCode: keyPlanSchema.parse(i.planCode), tokenLimit: tokenLimitSchema.parse(i.tokenLimit ?? null) };
     },
   )
   .handler(async ({ data, context }) => {
@@ -28,9 +29,20 @@ export const createApiKey = createServerFn({ method: "POST" })
       rate_limit: data.rateLimit,
       expires_at: data.expiresAt,
       token_limit: data.tokenLimit,
+      plan_code: data.planCode,
     });
     if (error) throw new Error(error.message);
     return { key };
+  });
+
+export const updateKeyPlan = createServerFn({ method: "POST" })
+  .middleware([requirePanelAccess])
+  .inputValidator((i: { id: string; planCode: KeyPlanCode }) => ({ id: i.id, planCode: keyPlanSchema.parse(i.planCode) }))
+  .handler(async ({ data, context }) => {
+    const { data: key, error } = await context.supabase.from("api_keys")
+      .update({ plan_code: data.planCode }).eq("id", data.id).eq("user_id", context.userId).select("id").single();
+    if (error || !key) throw new Error("Não foi possível salvar o plano da chave.");
+    return { success: true };
   });
 
 export const updateKeyLimit = createServerFn({ method: "POST" })

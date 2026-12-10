@@ -8,6 +8,7 @@ import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-respons
 import { extractTokenUsage, observeTokenUsage } from "./token-usage";
 import { recordTokenUsage } from "./token-usage.server";
 import { keyBalanceSchema } from "./key-balance";
+import { modelsForKeyPlan } from "./key-plans";
 
 export const gatewayHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -65,14 +66,21 @@ export async function handleGateway(request: Request, path: string) {
   }
   // Privileged access starts only after the credential and all key policies passed.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  if (!auth.id) return fail("Gateway indisponível.", 503);
+  const { data: keyPlan, error: keyPlanError } = await supabaseAdmin.from("api_keys")
+    .select("plan_code").eq("id", auth.id).eq("user_id", ownerId).single();
+  if (keyPlanError || !keyPlan) return fail("Gateway indisponível.", 503);
   const { data: connections, error: connError } = await supabaseAdmin.from("connections")
     .select("id, base_url, api_key, models").eq("user_id", auth.user_id).eq("enabled", true).order("created_at");
   const { data: combos, error: comboError } = await supabaseAdmin.from("model_combos")
     .select("id, name, enabled, members").eq("user_id", auth.user_id).eq("enabled", true);
   if (connError || comboError) return fail("Gateway indisponível.", 503);
-  if (op.scope === "models") return Response.json(clientModelCatalog(combos ?? [], auth.allowed_models ?? []), { headers: gatewayHeaders });
+  const permitted = modelsForKeyPlan(keyPlan.plan_code, combos ?? []);
+  const planCombos = (combos ?? []).filter((combo) => permitted.includes(combo.name));
+  if (op.scope === "models") return Response.json(clientModelCatalog(planCombos, auth.allowed_models ?? []), { headers: gatewayHeaders });
   if (!body) return fail("Requisição inválida.", 400);
-  const combo = clientCombo(combos ?? [], body.model);
+  if (!permitted.includes(body.model)) return fail("Modelo não incluído no plano desta chave.", 403);
+  const combo = clientCombo(planCombos, body.model);
   if (!combo) return fail("Use um combo disponível para esta chave.", 404);
   const targets = comboTargets(combo, connections ?? []);
   if (!targets.length) return fail("O combo não tem modelos ativos.", 404);
