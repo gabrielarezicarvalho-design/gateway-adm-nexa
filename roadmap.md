@@ -17,6 +17,7 @@
 - [x] Verificar abertura sem sair do painel no navegador; seleção e limpeza de histórico cobertas por testes.
 
 # Modelos por plano
+- [x] Confirmar no gateway real e no site publicado que a chave Max lista Haiku 5.5, Sonnet 5.5, Opus 5.5 e Fable 5.1, recusando Fable 5.2 com 403 em Messages, count_tokens, Chat Completions e Responses; reforçar testes de Tokens, Mensal, GPT e Combo (66 testes passaram), sem alterar planos, credenciais ou gastar tokens.
 - [x] Retirar DeepSeek do Pro Mensal e Gemini do Enterprise Mensal, mantendo preços e limites.
 - [x] Vincular novas chaves aos modelos do plano escolhido, com seleção no painel e bloqueio no gateway.
 - [x] Manter as cinco chaves existentes no plano Tokens sem alterar credenciais, saldo, validade ou limites.
