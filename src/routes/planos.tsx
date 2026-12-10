@@ -102,7 +102,7 @@ function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
             <a href={PLANS_PURCHASE_URL} target="_blank" rel="noreferrer">Assinar {p.name}</a>
           </Button>
           <p className="mt-2 text-center font-mono text-[11px] text-muted-foreground">Pagamento via PIX · 30 dias</p>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-4 space-y-2 border-t pt-4 text-sm">
             {p.items.map((i) => (
               <li key={i} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{i}</li>
             ))}
