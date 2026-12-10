@@ -22,6 +22,20 @@ export const SCOPES = [
   { id: "admin", label: "Administração" },
 ];
 
+/** Pacotes do site (até 250 milhões) usados como atalhos de limite. */
+export const TOKEN_PRESETS = [30_000_000, 50_000_000, 250_000_000];
+
+function TokenPresets({ value, onPick }: { value: string; onPick: (v: string) => void }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {TOKEN_PRESETS.map((n) => (
+        <Button key={n} type="button" size="sm" variant={value === String(n) ? "default" : "outline"} onClick={() => onPick(String(n))}>{n / 1_000_000} milhões</Button>
+      ))}
+      <Button type="button" size="sm" variant={value === "" ? "default" : "outline"} onClick={() => onPick("")}>Sem limite</Button>
+    </div>
+  );
+}
+
 export const keysQuery = {
   queryKey: ["api_keys"],
   queryFn: async () => {
@@ -83,7 +97,7 @@ export function KeysSection() {
           <h2 className="font-display text-xl font-semibold">Chaves de API</h2>
           <p className="text-sm text-muted-foreground">Crie, resete e revogue as chaves do seu gateway.</p>
         </div>
-        <Button onClick={() => setOpen(true)}><Plus /> Nova chave</Button>
+        <Button onClick={() => { setLimit(""); setOpen(true); }}><Plus /> Nova chave</Button>
       </div>
 
       <ClientConfig />
@@ -117,7 +131,7 @@ export function KeysSection() {
       </div>
 
       <Dialog open={editingLimit !== null} onOpenChange={(value) => { if (!value) setEditingLimit(null); }}>
-        <DialogContent><DialogHeader><DialogTitle>Limite de tokens da chave</DialogTitle><DialogDescription>Limite total acumulado. Em branco mantém a chave sem limite. A última resposta e chamadas já em andamento podem ultrapassar o saldo; novas chamadas são bloqueadas quando ele esgota.</DialogDescription></DialogHeader><Input aria-label="Limite total de tokens" type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /><DialogFooter><Button onClick={async () => { if (!editingLimit) return; try { await saveLimit({ data: { id: editingLimit, tokenLimit: limit.trim() ? Number(limit) : null } }); setEditingLimit(null); refresh(); toast.success("Limite salvo"); } catch { toast.error("Não foi possível salvar o limite."); } }}>Salvar limite</Button></DialogFooter></DialogContent>
+        <DialogContent><DialogHeader><DialogTitle>Limite de tokens da chave</DialogTitle><DialogDescription>Limite total acumulado. Em branco mantém a chave sem limite. A última resposta e chamadas já em andamento podem ultrapassar o saldo; novas chamadas são bloqueadas quando ele esgota.</DialogDescription></DialogHeader><Input aria-label="Limite total de tokens" type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /><TokenPresets value={limit} onPick={setLimit} /><DialogFooter><Button onClick={async () => { if (!editingLimit) return; try { await saveLimit({ data: { id: editingLimit, tokenLimit: limit.trim() ? Number(limit) : null } }); setEditingLimit(null); refresh(); toast.success("Limite salvo"); } catch { toast.error("Não foi possível salvar o limite."); } }}>Salvar limite</Button></DialogFooter></DialogContent>
       </Dialog>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
@@ -137,7 +151,7 @@ export function KeysSection() {
               <div className="space-y-2"><Label>Limite (req/min)</Label><Input type="number" min={1} value={rate} onChange={(e) => setRate(Number(e.target.value))} /></div>
               <div className="space-y-2"><Label>Expira em</Label><Input type="date" value={expires} onChange={(e) => setExpires(e.target.value)} /></div>
             </div>
-            <div className="space-y-2"><Label>Limite total de tokens</Label><Input type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /></div>
+            <div className="space-y-2"><Label>Limite total de tokens</Label><Input type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /><TokenPresets value={limit} onPick={setLimit} /></div>
           </div>
           <DialogFooter><Button onClick={onCreate} disabled={!name.trim()}>Gerar chave</Button></DialogFooter>
         </DialogContent>
