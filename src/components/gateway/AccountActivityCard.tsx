@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { compactTokens, loadActiveKeyCount, recordedRequests } from "@/lib/account-activity";
+import { compactTokens, recordedRequests } from "@/lib/account-activity";
 import { DailyTokenIndicator } from "./DailyTokenIndicator";
 
 export interface AccountActivityCardProps {
@@ -32,39 +32,35 @@ export function AccountActivityCard({ userId, onManage }: AccountActivityCardPro
         requests += recordedRequests(data ?? []);
         if (!data || data.length < 500) break;
       }
-      return { requests, activeKeys: await loadActiveKeyCount(userId) };
+      return { requests };
     },
     refetchInterval: 30_000,
   });
   const tokens = totals.data?.total_tokens ?? 0;
   const tokenValue = totals.isPending ? "…" : totals.isError ? "—" : compactTokens(tokens);
   const requestValue = activity.isPending ? "…" : activity.isError ? "—" : activity.data.requests.toLocaleString("pt-BR");
-  const activeKeys = activity.isPending ? "…" : activity.isError ? "—" : activity.data.activeKeys.toLocaleString("pt-BR");
   return (
-    <section aria-label="Atividade da conta" className="grid overflow-hidden rounded-lg border bg-card md:grid-cols-[1.5fr_1fr_0.9fr_1fr]">
-      <DailyTokenIndicator userId={userId} />
-      <div className="min-w-0 border-b p-6 md:border-b-0 md:border-r">
-        <p className="font-mono text-[11px] uppercase text-muted-foreground">Semana</p>
-        <p className="mt-2 font-display text-3xl font-bold" aria-live="polite">{tokenValue}</p>
-        <div className="mt-3 h-1 rounded-full bg-muted" aria-hidden="true" />
-        <p className="mt-3 break-words font-mono text-[11px] text-muted-foreground">
-          {totals.isPending ? "Carregando consumo…" : totals.isError ? "Não foi possível carregar o consumo" : `${tokens.toLocaleString("pt-BR")} tokens acumulados até agora`}
-        </p>
-      </div>
-      <div className="min-w-0 border-b p-6 md:border-b-0 md:border-r">
-        <p className="font-mono text-[11px] uppercase text-muted-foreground">Requisições registradas</p>
-        <p className="mt-2 font-display text-3xl font-bold" aria-live="polite">{requestValue}</p>
-        <p className="mt-3 font-mono text-[11px] text-muted-foreground">{activity.isError ? "Não foi possível carregar as chamadas" : "Chamadas acumuladas nas chaves"}</p>
-        <p className="mt-2 font-mono text-[11px] text-muted-foreground">Sem separação por dia</p>
-      </div>
-      <div className="min-w-0 p-6">
-        <p className="font-mono text-[11px] uppercase text-muted-foreground">Chaves ativas</p>
-        <p className="mt-2 font-display text-3xl font-bold" aria-live="polite">{activeKeys}</p>
-        <p className="mt-3 font-mono text-[11px] text-muted-foreground">{activity.isError ? "Não foi possível carregar as chaves" : "Chaves ativas e não vencidas"}</p>
-        <div className="mt-4 flex items-center justify-between gap-2 border-t pt-3">
-          <p className="font-mono text-[11px] text-muted-foreground">Chaves de clientes</p>
-          <Button variant="link" size="sm" className="h-auto shrink-0 px-0 py-0 font-mono text-[11px]" onClick={onManage}>Gerenciar</Button>
+    <section aria-label="Atividade da conta" className="overflow-hidden rounded-lg border bg-card">
+      <div className="grid md:grid-cols-[1.6fr_1fr_0.9fr]">
+        <DailyTokenIndicator userId={userId} />
+        <div className="min-w-0 border-b p-6 md:border-b-0 md:border-r">
+          <p className="font-mono text-[11px] uppercase text-muted-foreground">Semana</p>
+          <p className="mt-2 font-display text-3xl font-bold" aria-live="polite">{tokenValue}</p>
+          <div className="mt-3 h-1 rounded-full bg-muted" aria-hidden="true" />
+          <p className="mt-3 break-words font-mono text-[11px] text-muted-foreground">
+            {totals.isPending ? "Carregando consumo…" : totals.isError ? "Não foi possível carregar o consumo" : `${tokens.toLocaleString("pt-BR")} tokens acumulados até agora`}
+          </p>
         </div>
+        <div className="min-w-0 p-6">
+          <p className="font-mono text-[11px] uppercase text-muted-foreground">Requisições registradas</p>
+          <p className="mt-2 font-display text-3xl font-bold" aria-live="polite">{requestValue}</p>
+          <p className="mt-3 font-mono text-[11px] text-muted-foreground">{activity.isError ? "Não foi possível carregar as chamadas" : "Chamadas acumuladas nas chaves"}</p>
+          <p className="mt-2 font-mono text-[11px] text-muted-foreground">Sem separação por dia</p>
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-2 border-t px-6 py-3">
+        <p className="font-mono text-[11px] text-muted-foreground">Chaves de clientes</p>
+        <Button variant="link" size="sm" className="h-auto shrink-0 px-0 py-0 font-mono text-[11px]" onClick={onManage}>Gerenciar</Button>
       </div>
     </section>
   );
