@@ -52,7 +52,7 @@ export const COMBO_PLANS: TokenPlan[] = COMBO_DEFS.map((combo) => ({
   dailyTokenLimit: combo.dailyTokenLimit,
   detail: `Até ${combo.dailyTokenLimit / 1_000_000} milhões de tokens por dia`,
   action: combo.action,
-  best: combo.best,
+  ...(combo.best === undefined ? {} : { best: combo.best }),
 }));
 
 const PC = ["Acesso pelo computador e navegador", "Claude Code e OpenCode", "Consumo no seu painel"];
