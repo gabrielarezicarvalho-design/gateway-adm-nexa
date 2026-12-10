@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- TokenPackageCard renders token, monthly and GPT reference cards. Why: keep one plan design.
+- TokenPackageCard renders token, monthly, GPT and combo reference cards. Why: keep one plan design.
 - Key statistics read owner-scoped totals and model aggregates under RLS; rank models by recorded responses then tokens. Gateway capture passes the requested combo into one atomic server-only RPC that updates model, key and owner totals, never count_tokens or historical estimates. Why: per-key analytics must stay private and avoid double charging.
 - The public home card uses same-origin keyed /models and /usage requests and keeps credentials in component memory; per-key usage is server-only and atomically increments owner totals too. Why: clients must see their own balance without panel access or other clients' usage.
 - Token totals are owner-scoped, read-only in the panel and atomically incremented by server-only usage capture from native provider JSON/SSE in both Chat and client requests; never estimate or backfill missing usage. Why: consumption must be real, private and safe under concurrent calls.

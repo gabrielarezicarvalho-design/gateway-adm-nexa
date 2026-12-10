@@ -1,7 +1,7 @@
 /** Plans mirrored from cloudnexapro.site (same names, prices and descriptions). Prices in cents. */
 export type PlanTab = "tokens" | "mensal" | "gpt" | "combo";
 
-export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; items?: readonly string[]; best?: boolean; dailyTokenLimit?: number; unit?: string };
+export type TokenPlan = { code: string; title: string; size: string; priceCents: number | null; detail: string; action: string; items?: readonly string[]; best?: boolean; dailyTokenLimit?: number; unit?: string; badge?: string };
 export type MonthlyPlan = { code: string; name: string; priceCents: number; dailyTokenLimit: number; originalCents?: number; badge?: string; description: string; items: string[]; featured?: boolean };
 
 export const PLAN_TABS: { id: PlanTab; label: string }[] = [
@@ -49,10 +49,13 @@ export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
   };
 });
 
+/** Combo cards list only the combo's own rule: the daily allowance and when it renews. */
+const COMBO_ITEMS = ["Limite renovado à meia-noite (horário de Brasília)"] as const;
+
 /** Combo plans: the owner sets each one's daily token allowance; the card text derives from it. */
-const COMBO_DEFS: { code: string; size: string; priceCents: number; dailyTokenLimit: number; action: string; best?: boolean }[] = [
+const COMBO_DEFS: { code: string; size: string; priceCents: number; dailyTokenLimit: number; action: string; best?: boolean; badge?: string }[] = [
   { code: "cc_mensal_5x", size: "Claude + GPT 5X", priceCents: 14990, dailyTokenLimit: 25_000_000, action: "ESCOLHER 5X" },
-  { code: "cc_mensal_20x", size: "Claude + GPT 20X", priceCents: 20990, dailyTokenLimit: 50_000_000, action: "ESCOLHER 20X", best: true },
+  { code: "cc_mensal_20x", size: "Claude + GPT 20X", priceCents: 20990, dailyTokenLimit: 50_000_000, action: "ESCOLHER 20X", best: true, badge: "MELHOR VALOR" },
 ];
 
 export const COMBO_PLANS: TokenPlan[] = COMBO_DEFS.map((combo) => ({
@@ -63,7 +66,9 @@ export const COMBO_PLANS: TokenPlan[] = COMBO_DEFS.map((combo) => ({
   dailyTokenLimit: combo.dailyTokenLimit,
   detail: `Até ${combo.dailyTokenLimit / 1_000_000} milhões de tokens por dia`,
   action: combo.action,
+  items: COMBO_ITEMS,
   ...(combo.best === undefined ? {} : { best: combo.best }),
+  ...(combo.badge === undefined ? {} : { badge: combo.badge }),
 }));
 
 const PC = ["Acesso pelo computador e navegador", "Claude Code e OpenCode", "Consumo no seu painel"];

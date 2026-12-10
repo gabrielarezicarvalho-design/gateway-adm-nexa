@@ -8,17 +8,21 @@ export interface TokenPackageCardProps extends ComponentProps<"article"> {
   plan: TokenPlan | MonthlyPlan;
 }
 
-/** Shared reference presentation; plan prices, limits and key access are unchanged. */
+/** Shared reference presentation for token packages, monthly plans, GPT plans and combos. */
 export function TokenPackageCard({ plan, className, ...props }: TokenPackageCardProps) {
   const isSubscription = "name" in plan;
+  const dailyLimit = plan.dailyTokenLimit;
+  const unit = "unit" in plan ? plan.unit : undefined;
+  const monthly = isSubscription || dailyLimit !== undefined;
   const category = isSubscription ? (plan.code.startsWith("cc_monthly_gpt_") ? "GPT" : "MENSAL") : plan.title;
   const title = isSubscription ? plan.name : plan.size;
-  const subtitle = isSubscription ? `${plan.dailyTokenLimit / 1_000_000} milhões de tokens por dia` : "de tokens";
-  const detail = isSubscription ? null : plan.detail;
+  const subtitle = dailyLimit === undefined ? "de tokens" : `${dailyLimit / 1_000_000} milhões de tokens por dia`;
+  const detail = monthly ? null : plan.detail;
   const action = isSubscription ? "Contratar plano" : plan.action;
-  const actionLabel = isSubscription ? `Contratar ${plan.name}` : `Contratar plano de ${plan.size.toLowerCase()} de tokens`;
+  const actionLabel = `Contratar ${title}${unit ? ` ${unit}` : ""}`;
   const originalCents = isSubscription ? plan.originalCents : undefined;
-  const badge = isSubscription ? plan.badge : undefined;
+  const badge = plan.badge;
+  const items = plan.items;
 
   return (
     <article {...props} className={cn("token-package-card flex w-full min-w-0 max-w-[280px] flex-col justify-self-center rounded border border-border bg-card px-5 pb-8 pt-7 font-sans text-card-foreground", className)}>
@@ -34,20 +38,22 @@ export function TokenPackageCard({ plan, className, ...props }: TokenPackageCard
       {originalCents && <p className="mt-7 text-xs text-muted-foreground line-through">R$ {formatPlanPrice(originalCents)}</p>}
       <p className={cn("flex items-baseline gap-1 text-3xl font-bold leading-none", originalCents ? "mt-2" : "mt-7")}>
         {plan.priceCents === null ? <span className="text-xl">Sob consulta</span> : <><span className="text-xs">R$</span>{formatPlanPrice(plan.priceCents)}</>}
-        {isSubscription && <span className="text-xs font-normal text-muted-foreground">/mês</span>}
+        {monthly && <span className="text-xs font-normal text-muted-foreground">/mês</span>}
       </p>
       {detail && <p className="mt-2 text-xs text-muted-foreground">{detail}</p>}
-      <section className="mt-8" aria-label="Modelos e benefícios incluídos">
-        <h4 className="text-xs font-semibold">Modelos incluídos</h4>
-        <ul className="mt-1 space-y-3 text-[13px] leading-[19px] text-muted-foreground">
-          {plan.items?.map((item) => (
-            <li key={item} className="flex items-center gap-2">
-              <Check aria-hidden="true" className="size-3 shrink-0 text-primary" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {items && items.length > 0 && (
+        <section className="mt-8" aria-label="Modelos e benefícios incluídos">
+          <h4 className="text-xs font-semibold">Modelos incluídos</h4>
+          <ul className="mt-1 space-y-3 text-[13px] leading-[19px] text-muted-foreground">
+            {items.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <Check aria-hidden="true" className="size-3 shrink-0 text-primary" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <Button asChild variant="outline" className="mt-5 h-10 w-full rounded border-border font-sans text-xs font-normal shadow-sm">
         <a href={planPurchaseUrl(plan)} target="_blank" rel="noreferrer" aria-label={actionLabel}>
           {action}<ArrowRight aria-hidden="true" className="size-4" />

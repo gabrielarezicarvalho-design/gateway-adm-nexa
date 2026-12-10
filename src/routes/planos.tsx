@@ -6,7 +6,7 @@ import { TokenPackageCard } from "@/components/gateway/TokenPackageCard";
 import { cn } from "@/lib/utils";
 import {
   COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, PLAN_TABS, PLANS_CONTACT_URL, TOKEN_PLANS,
-  formatPlanPrice, planPurchaseUrl, type MonthlyPlan, type PlanTab, type TokenPlan,
+  type MonthlyPlan, type PlanTab, type TokenPlan,
 } from "@/lib/plans";
 
 export const Route = createFileRoute("/planos")({
@@ -68,18 +68,7 @@ function PlansPage() {
 function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
   return (
     <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3" : "mx-auto max-w-3xl", unit === "de tokens" && "mx-auto max-w-[820px]")}>
-      {plans.map((p) => unit === "de tokens" ? <TokenPackageCard key={p.code} plan={p} /> : (
-        <article key={p.code} className={cn("flex flex-col rounded-2xl border bg-card p-6 transition-transform hover:-translate-y-1", p.best && "border-primary shadow-[var(--glow)]")}>
-          <span className="w-fit rounded-full bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">{p.best ? "MELHOR VALOR" : "TOKENS GATEWAY"}</span>
-          <h3 className="mt-4 font-mono text-xs text-muted-foreground">{p.title}</h3>
-          <p className="mt-1 font-display text-3xl font-bold">{p.size} <small className="text-sm font-normal text-muted-foreground">{unit}</small></p>
-          <p className="mt-4 font-mono text-4xl font-semibold">{p.priceCents === null ? <span className="text-2xl">Sob consulta</span> : <><small className="text-base">R$</small> {formatPlanPrice(p.priceCents)}</>}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{p.detail}</p>
-          <Button asChild className="mt-6 w-full font-mono" variant={p.best ? "default" : "outline"}>
-            <a href={planPurchaseUrl(p)} target="_blank" rel="noreferrer">{p.action}</a>
-          </Button>
-        </article>
-      ))}
+      {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
     </div>
   );
 }

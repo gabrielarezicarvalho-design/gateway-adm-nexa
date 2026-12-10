@@ -68,3 +68,7 @@
 # Mensagem pronta no botao contratar plano
 - [x] planPurchaseMessage/planPurchaseUrl em src/lib/plans.ts; cards Tokens, Mensal, GPT e Combo usam o link com o texto
 - [x] PLANS_WHATSAPP_NUMBER = 5521998816461 (numero enviado pelo Gabriel em 2026-12-10)
+
+# Combo no desenho comum
+- [x] Cards de Combo passam a usar o mesmo card de Tokens/Mensal/GPT, com limite diario, preco /mes e selo MELHOR VALOR no 20X
+- [x] Lista de beneficios do Combo so com a renovacao do limite (Gabriel confirmou em 2026-12-10)
