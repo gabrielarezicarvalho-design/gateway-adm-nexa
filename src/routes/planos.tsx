@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
+import nexaCloudLogo from "@/assets/nexa_cloud_logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -106,8 +107,21 @@ function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
               <li key={i} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{i}</li>
             ))}
           </ul>
+          <PlanBrandFooter />
         </article>
       ))}
+    </div>
+  );
+}
+
+/** Assinatura da marca no rodapé do card: linha divisória, logo e nome. */
+function PlanBrandFooter() {
+  return (
+    <div className="mt-6 border-t pt-4">
+      <div className="flex items-center justify-center gap-2">
+        <img src={nexaCloudLogo.url} alt="" aria-hidden="true" width={18} height={18} className="size-[18px] shrink-0" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Nexa Cloud</span>
+      </div>
     </div>
   );
 }
