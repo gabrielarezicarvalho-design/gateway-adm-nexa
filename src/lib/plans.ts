@@ -86,7 +86,7 @@ export const PLANS_CONTACT_URL = "https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK
 export const PLANS_PURCHASE_URL = "https://wa.me/message/BYSDMLHYTA6EA1";
 
 /** WhatsApp number that receives plan orders, with country code and no symbols (e.g. "5511999998888"). */
-const PLANS_WHATSAPP_NUMBER = "";
+const PLANS_WHATSAPP_NUMBER = "5521998816461";
 
 /** True when the plan renews monthly: subscriptions and combos carry a daily token allowance. */
 function isMonthlyPlan(plan: TokenPlan | MonthlyPlan) {

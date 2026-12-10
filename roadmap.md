@@ -67,4 +67,4 @@
 
 # Mensagem pronta no botao contratar plano
 - [x] planPurchaseMessage/planPurchaseUrl em src/lib/plans.ts; cards Tokens, Mensal, GPT e Combo usam o link com o texto
-- [ ] Preencher PLANS_WHATSAPP_NUMBER com o numero que o Gabriel enviar
+- [x] PLANS_WHATSAPP_NUMBER = 5521998816461 (numero enviado pelo Gabriel em 2026-12-10)
