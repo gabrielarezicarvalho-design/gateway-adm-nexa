@@ -1,0 +1,1 @@
+- Key IPs: gateway-proxy records them via service-only record_api_key_ip; never blocks requests. Why: private per-owner tracking.
