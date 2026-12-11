@@ -61,7 +61,7 @@ export function ClientLogin() {
 
   return <main className="lg-page">
     <section className="lg-left">
-      <Link to="/nexa-cloud" className="lg-brand"><img src={logo} alt="" width={26} height={26} />TOKENS <em>PRO</em></Link>
+      <Link to="/tokens-pro" className="lg-brand"><img src={logo} alt="" width={26} height={26} />TOKENS <em>PRO</em></Link>
       <div className="lg-form">
         <h1>{create ? "Criar conta" : "Bem-vindo de volta"}</h1>
         <p className="lg-sub">{create ? <>Criar sua conta para receber e acompanhar<br />Suas chaves Tokens Pro.</> : "Suas chaves, planos e consumo ficam nesta conta."}</p>

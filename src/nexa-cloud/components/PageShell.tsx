@@ -9,11 +9,11 @@ import { LanguageToggle } from "./LanguageToggle";
 export const SUPPORT_WHATSAPP = "https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2";
 
 export function Brand() {
-  return <Link to="/nexa-cloud" className="brand"><img src={iconAsset.url} alt="" /><span>TOKENS <em>PRO</em></span></Link>;
+  return <Link to="/tokens-pro" className="brand"><img src={iconAsset.url} alt="" /><span>TOKENS <em>PRO</em></span></Link>;
 }
 
 export function BackButton() {
-  return <><LanguageToggle /><Button asChild className="gateway-button"><Link to="/nexa-cloud"><ArrowLeft size={15} />Voltar ao site</Link></Button></>;
+  return <><LanguageToggle /><Button asChild className="gateway-button"><Link to="/tokens-pro"><ArrowLeft size={15} />Voltar ao site</Link></Button></>;
 }
 
 export function PagesFooter({ top = false }: { top?: boolean }) {

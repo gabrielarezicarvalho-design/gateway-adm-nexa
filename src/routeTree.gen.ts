@@ -21,6 +21,7 @@ import { Route as ReembolsoRouteImport } from './routes/reembolso'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TermosRouteImport } from './routes/termos'
+import { Route as TokensProRouteImport } from './routes/tokens-pro'
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -86,6 +87,11 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TokensProRoute = TokensProRouteImport.update({
+  id: '/tokens-pro',
+  path: '/tokens-pro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedChatRoute = AuthenticatedChatRouteImport.update({
   id: '/chat',
   path: '/chat',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/status': typeof StatusRoute
   '/termos': typeof TermosRoute
+  '/tokens-pro': typeof TokensProRoute
   '/chat': typeof AuthenticatedChatRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/api/chat': typeof ApiChatRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/status': typeof StatusRoute
   '/termos': typeof TermosRoute
+  '/tokens-pro': typeof TokensProRoute
   '/chat': typeof AuthenticatedChatRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/api/chat': typeof ApiChatRoute
@@ -163,6 +171,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/status': typeof StatusRoute
   '/termos': typeof TermosRoute
+  '/tokens-pro': typeof TokensProRoute
   '/_authenticated/chat': typeof AuthenticatedChatRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/api/chat': typeof ApiChatRoute
@@ -183,6 +192,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/status'
     | '/termos'
+    | '/tokens-pro'
     | '/chat'
     | '/painel'
     | '/api/chat'
@@ -201,6 +211,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/status'
     | '/termos'
+    | '/tokens-pro'
     | '/chat'
     | '/painel'
     | '/api/chat'
@@ -220,6 +231,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/status'
     | '/termos'
+    | '/tokens-pro'
     | '/_authenticated/chat'
     | '/_authenticated/painel'
     | '/api/chat'
@@ -240,6 +252,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   StatusRoute: typeof StatusRoute
   TermosRoute: typeof TermosRoute
+  TokensProRoute: typeof TokensProRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiPublicSplatRoute: typeof ApiPublicSplatRoute
 }
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tokens-pro': {
+      id: '/tokens-pro'
+      path: '/tokens-pro'
+      fullPath: '/tokens-pro'
+      preLoaderRoute: typeof TokensProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/chat': {
       id: '/_authenticated/chat'
       path: '/chat'
@@ -396,6 +416,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   StatusRoute: StatusRoute,
   TermosRoute: TermosRoute,
+  TokensProRoute: TokensProRoute,
   ApiChatRoute: ApiChatRoute,
   ApiPublicSplatRoute: ApiPublicSplatRoute,
 }

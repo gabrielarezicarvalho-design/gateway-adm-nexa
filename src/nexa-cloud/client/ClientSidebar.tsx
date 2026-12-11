@@ -30,7 +30,7 @@ export function ClientSidebar({ active, open, onSelect, name, email, planKey, lo
     <Button key={id} variant="ghost" className={`${active === id ? "is-active" : ""} ${id === "chaves" || id === "plano" ? "client-nav-divider" : ""}`} onClick={() => onSelect(id)} aria-pressed={active === id}><Icon />{label}</Button>
   );
   return <aside className={`client-workspace-sidebar ${open ? "is-open" : ""}`}>
-    <div className="client-workspace-brand"><Link to="/nexa-cloud" className="brand"><img src={logoAsset.url} alt="Tokens Pro" />TOKENS <em>PRO</em></Link></div>
+    <div className="client-workspace-brand"><Link to="/tokens-pro" className="brand"><img src={logoAsset.url} alt="Tokens Pro" />TOKENS <em>PRO</em></Link></div>
     <nav className="client-workspace-nav" aria-label="Seções do painel">
       <span className="client-nav-heading">Operação</span>
       {SECTIONS.slice(0, 3).map(item)}
