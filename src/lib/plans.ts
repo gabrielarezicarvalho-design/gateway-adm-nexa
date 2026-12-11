@@ -113,6 +113,12 @@ export function planPurchaseUrl(plan: TokenPlan | MonthlyPlan): string {
   return `https://wa.me/${PLANS_WHATSAPP_NUMBER}?text=${encodeURIComponent(planPurchaseMessage(plan))}`;
 }
 
+/** Support link with a free-text question pre-filled for the attendant. */
+export function plansSupportUrl(question: string): string {
+  if (!PLANS_WHATSAPP_NUMBER) return PLANS_CONTACT_URL;
+  return `https://wa.me/${PLANS_WHATSAPP_NUMBER}?text=${encodeURIComponent(question)}`;
+}
+
 export function formatPlanPrice(cents: number) {
   return (cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }

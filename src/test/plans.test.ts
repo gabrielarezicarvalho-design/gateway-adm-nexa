@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, TOKEN_PLANS, planPurchaseMessage, planPurchaseUrl } from "@/lib/plans";
+import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, TOKEN_PLANS, planPurchaseMessage, planPurchaseUrl, plansSupportUrl } from "@/lib/plans";
 
 describe("Limites diários dos planos Mensal e GPT", () => {
   it.each([
@@ -63,5 +63,13 @@ describe("Mensagem de compra levada ao WhatsApp", () => {
   it("botão abre um link do WhatsApp", () => {
     const plan = MONTHLY_PLANS.find((p) => p.name === "Pro");
     expect(plan && planPurchaseUrl(plan)).toMatch(/^https:\/\/wa\.me\//);
+  });
+});
+
+describe("Pergunta do cartão de configuração", () => {
+  it("abre o atendimento com a pergunta escrita no texto", () => {
+    expect(plansSupportUrl("Onde eu colo o opencode.json?")).toBe(
+      "https://wa.me/5521998816461?text=Onde%20eu%20colo%20o%20opencode.json%3F",
+    );
   });
 });

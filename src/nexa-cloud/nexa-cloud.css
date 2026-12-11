@@ -2048,3 +2048,11 @@
 /* Tokens Pro: testimonial cards */
 .nexa-scope .whatsapp-testimonial { background: oklch(0.2 0.02 160 / 0.85); border: 1px solid oklch(0.84 0.2 150 / 0.25); border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px -15px oklch(0 0 0 / 0.6); }
 .nexa-scope .gpt-logo-white { filter: brightness(0) invert(1); }
+
+/* Tokens Pro: cartão de dúvida ao lado do aplicativo para Windows */
+.nexa-scope .gateway-assistance .oc-chat { margin-top: 22px; }
+.nexa-scope .oc-chat .oc-vazio { margin-bottom: 14px; }
+.nexa-scope .oc-form input { color: var(--foreground); }
+.nexa-scope .oc-form input::placeholder { color: var(--muted-foreground); }
+.nexa-scope .oc-form input:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.nexa-scope .oc-nota { display: block; margin-top: 10px; color: var(--muted-foreground); font-size: 12px; }
