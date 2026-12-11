@@ -32,7 +32,7 @@ export function ConnectedToolsIllustration() {
           <TooltipContent>{tool.name}</TooltipContent>
         </Tooltip></div>)}</TooltipProvider>
       </div>
-      <div className="gateway-tools-center"><img src={logo.url} alt="TOKENS PRO" width={64} height={64} /></div>
+      <div className="gateway-tools-center"><img src={logo.url} alt="TOKENS PRO" width={64} height={64} className="gpt-logo-white" /></div>
     </div>
     <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}>
       <DialogContent className="gateway-tool-dialog">
