@@ -2043,3 +2043,4 @@
 .nexa-scope .login-cookies p { color: oklch(0.8 0.02 160); }
 .nexa-scope .login-cookies p b { color: oklch(0.84 0.2 150); }
 .nexa-scope .cookies-essenciais { background: transparent; color: oklch(0.95 0.01 160); border-color: oklch(0.84 0.2 150 / 0.5); }
+.nexa-scope .cookies-aceitar { color: #000; }
