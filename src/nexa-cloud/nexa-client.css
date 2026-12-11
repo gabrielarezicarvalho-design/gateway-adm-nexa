@@ -1,0 +1,1046 @@
+/* Login e painel do cliente copiados do Nexa Cloud; escopo .nexa-scope. */
+.nexa-scope .business-progress { display: block; width: 100%; height: 7px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--paper-dark); }
+.nexa-scope .business-progress::-webkit-progress-bar { background: var(--paper-dark); border-radius: 4px; }
+.nexa-scope .business-progress::-webkit-progress-value { background: var(--orange); border-radius: 4px; }
+.nexa-scope .business-progress::-moz-progress-bar { background: var(--orange); border-radius: 4px; }
+
+/* Escolha pelo ritmo de uso */
+/* Controle de navegador — duas colunas no PC, como na imagem */
+
+/* ===== Pop-up PIX ===== */
+
+/* ===== Página de login /minha-chave ===== */
+
+/* ===== Dashboard operacional ===== */
+
+/* Customer workspace — NEXA paper and orange */
+.nexa-scope .client-page { min-height:100vh; display:flex; flex-direction:column; background:var(--background); color:var(--foreground); letter-spacing:0; overflow-x:clip; }
+.nexa-scope .client-page h1,.nexa-scope .client-page h2,.nexa-scope .client-page h3,.nexa-scope .client-page p { margin:0; }
+.nexa-scope .client-page button { letter-spacing:0; }
+.nexa-scope .client-header { position:sticky; top:0; z-index:40; height:72px; border-bottom:1px solid var(--line); background:var(--paper); }
+.nexa-scope .client-header > div { width:min(1360px,calc(100% - 56px)); height:100%; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.nexa-scope .client-header .brand { font-size:18px; }
+.nexa-scope .client-header .brand small { font:600 12px var(--font-sans); color:var(--muted-foreground); padding-left:10px; border-left:1px solid var(--line); }
+.nexa-scope .client-header nav { display:flex; gap:18px; align-items:center; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-header nav a { display:flex; align-items:center; gap:5px; }
+.nexa-scope .client-header-panel > div { justify-content:flex-start; gap:14px; }
+.nexa-scope .client-header-panel .client-headnav { display:flex; align-items:center; gap:3px; margin-left:2px; padding:5px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 2px 6px color-mix(in oklab, var(--foreground) 6%, transparent); }
+.nexa-scope .client-header-panel .client-headnav button { height:30px; padding-inline:12px; border-radius:9px; font-size:13px; font-weight:600; color:var(--muted-foreground); }
+.nexa-scope .client-header-panel .client-headnav button.is-active { color:var(--paper); background:var(--orange); box-shadow:0 2px 8px color-mix(in oklab, var(--orange) 35%, transparent); }
+.nexa-scope .client-head-actions { display:flex; align-items:center; gap:10px; margin-left:auto; }
+.nexa-scope .client-avatar { display:grid; place-items:center; width:34px; height:34px; flex:none; border:1px solid color-mix(in oklab,var(--orange) 42%,var(--line)); border-radius:50%; background:color-mix(in oklab,var(--orange) 12%,var(--paper)); color:var(--orange); font:700 12px var(--font-display); }
+.nexa-scope .client-two-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.nexa-scope .client-section.client-panel { min-width:0; border:1px solid var(--line); border-radius:12px; background:var(--paper); padding:24px 20px; }
+.nexa-scope .client-page main > section.client-panel + section.client-panel { margin-top:24px; }
+.nexa-scope .client-section > .client-panel { min-width:0; margin-top:18px; border:1px solid var(--line); border-radius:12px; background:var(--paper); padding:22px 20px; }
+.nexa-scope .client-section > .client-panel > .client-model-usage:first-child { margin-top:0; }
+.nexa-scope .client-section > .client-panel > .client-connection-status:first-child { margin-top:0; }
+.nexa-scope .client-info-band { display:flex; align-items:center; gap:10px; margin:32px 0 0; padding:13px 16px; border:1px solid color-mix(in oklab,var(--orange) 32%,var(--line)); border-radius:10px; background:color-mix(in oklab,var(--orange) 7%,var(--paper)); color:var(--muted-foreground); font-size:12px; line-height:1.5; }
+.nexa-scope .client-page .client-info-band { margin-top:32px; }
+.nexa-scope .client-info-band svg { color:var(--orange); flex:none; }
+.nexa-scope .client-login-layout { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:1fr 1fr; width:min(1360px,calc(100% - 56px)); margin:0 auto; }
+.nexa-scope .client-footer { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:6px 14px; width:min(1360px,calc(100% - 56px)); margin:0 auto; padding:12px 0 14px; color:var(--muted-foreground); font-size:12px; }
+.nexa-scope .client-footer-copy { justify-self:start; color:var(--foreground); }
+.nexa-scope .client-footer-nav { justify-self:end; display:flex; gap:12px; }
+.nexa-scope .client-footer-nav a { color:var(--muted-foreground); text-decoration:none; }
+.nexa-scope .client-footer-nav a:hover { color:var(--orange); text-decoration:underline; }
+.nexa-scope .client-footer-credit { justify-self:end; padding:6px 12px; border:1px solid color-mix(in oklab, var(--orange) 78%, var(--line)); border-radius:6px; color:var(--orange); font-family:var(--font-display); font-weight:600; font-size:12px; }
+@media(max-width:600px) { .nexa-scope .client-footer { grid-template-columns:1fr; justify-items:center; gap:9px; padding:16px 0 22px; }.nexa-scope .client-footer-copy { justify-self:center; text-align:center; }.nexa-scope .client-footer-nav { justify-self:center; }.nexa-scope .client-footer-credit { justify-self:center; } }
+.nexa-scope .client-login-form { width:min(520px,100%); margin:26px 0 22px; }
+.nexa-scope .client-terminal { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--orange); margin:0 auto 16px; }
+.nexa-scope .client-login-form h1 { font-size:28px; line-height:1.2; }
+.nexa-scope .client-login-form > p { margin:10px 0 18px; color:var(--muted-foreground); font-size:14px; }
+.nexa-scope .client-google { width:100%; height:44px; background:var(--paper); }
+.nexa-scope .client-google-letter { font-size:19px; color:var(--orange); font-weight:800; }
+.nexa-scope .client-divider { display:flex; align-items:center; gap:14px; margin:16px 0 18px; font:600 12px monospace; color:var(--muted-foreground); }
+.nexa-scope .client-divider:before,.nexa-scope .client-divider:after { content:''; height:1px; flex:1; background:var(--line); }
+.nexa-scope .client-login-form form > label { display:block; margin:0 0 14px; font-size:12px; font-weight:700; color:var(--muted-foreground); }
+.nexa-scope .client-login-form input { display:block; width:100%; height:46px; padding:0 14px; margin-top:7px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--foreground); font:400 14px var(--font-sans); outline:none; }
+.nexa-scope .client-login-form input:focus { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in oklab,var(--orange) 15%,transparent); }
+.nexa-scope .client-password-heading { display:flex; align-items:center; justify-content:space-between; }
+.nexa-scope .client-password-heading label { font-size:12px; font-weight:700; color:var(--muted-foreground); }
+.nexa-scope .client-password-heading button { height:auto; padding:0; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-password { position:relative; }
+.nexa-scope .client-password input { padding-right:44px; }
+.nexa-scope .client-password > button { position:absolute; right:5px; top:5px; color:var(--muted-foreground); }
+.nexa-scope .client-human-wrap { position:relative; margin:14px 0 12px; }
+.nexa-scope .client-human-trap { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+.nexa-scope .client-human { display:flex; align-items:center; gap:11px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); cursor:pointer; transition:border-color .18s, box-shadow .18s, background .18s; }
+.nexa-scope .client-human:hover { border-color:color-mix(in oklab,var(--orange) 45%,var(--line)); }
+.nexa-scope .client-human:focus-within { border-color:var(--orange); box-shadow:0 0 0 3px color-mix(in oklab,var(--orange) 16%,transparent); }
+.nexa-scope .client-human-input { position:absolute; opacity:0; width:0; height:0; }
+.nexa-scope .client-human-box { display:grid; place-items:center; width:21px; height:21px; flex:none; border:1.5px solid color-mix(in oklab,var(--muted-foreground) 45%,var(--line)); border-radius:5px; background:var(--paper); color:var(--paper); }
+.nexa-scope .client-human-label { font-size:13px; font-weight:600; color:var(--foreground); }
+.nexa-scope .client-human-brand { margin-left:auto; display:flex; align-items:center; gap:7px; padding:6px 9px; border:1px solid var(--line); border-radius:8px; color:var(--foreground); }
+.nexa-scope .client-human-brand i { width:7px; height:7px; border-radius:50%; background:var(--orange); }
+.nexa-scope .client-human.is-ok .client-human-brand i { background:var(--client-dot-green); }
+.nexa-scope .client-human.is-fail .client-human-brand i { background:var(--client-dot-red); }
+.nexa-scope .client-human.is-checking { cursor:default; }
+.nexa-scope .client-human.is-checking .client-human-box { border-color:color-mix(in oklab,var(--orange) 55%,var(--line)); color:var(--orange); }
+.nexa-scope .client-human.is-checking .client-human-label { color:var(--muted-foreground); }
+.nexa-scope .client-human.is-ok { border-color:color-mix(in oklab,var(--orange) 40%,var(--line)); background:color-mix(in oklab,var(--orange) 5%,var(--paper)); }
+.nexa-scope .client-human.is-ok .client-human-box { border-color:var(--orange); background:var(--orange); }
+.nexa-scope .client-human.is-fail { border-color:color-mix(in oklab,var(--client-danger) 45%,var(--line)); }
+.nexa-scope .client-human-note { margin:8px 2px 0; color:var(--client-danger); font-size:12px; }
+.nexa-scope .client-primary { background:var(--orange); color:var(--paper); box-shadow:none; }
+.nexa-scope .client-primary:hover { background:color-mix(in oklab,var(--orange) 90%,var(--foreground)); }
+.nexa-scope .client-submit { width:100%; height:45px; margin-top:6px; }
+.nexa-scope .client-switch { margin-top:16px; padding-top:12px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-switch button { padding:0 5px; color:var(--orange); font-size:12px; }
+.nexa-scope .client-support { display:flex; justify-content:center; align-items:center; gap:6px; margin-top:14px; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-login-aside { position:relative; border-left:1px solid var(--line); background:var(--client-tint); padding:26px 40px 22px; display:flex; justify-content:center; }
+.nexa-scope .client-login-aside::after { content:''; position:absolute; top:0; bottom:0; left:100%; width:50vw; background:var(--client-tint); }
+.nexa-scope .client-login-aside > div { width:min(520px,100%); }
+.nexa-scope .client-kicker { display:flex; align-items:center; gap:8px; color:var(--orange); font-size:12px; font-weight:700; }
+.nexa-scope .client-login-aside h2 { margin-top:18px; font-size:36px; line-height:1.15; }
+.nexa-scope .client-aside-sub { margin-top:14px !important; font-size:16px; color:var(--muted-foreground); }
+.nexa-scope .client-model-library { margin-top:20px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--paper); box-shadow:0 24px 52px -36px color-mix(in oklab,var(--foreground) 45%,transparent); }
+.nexa-scope .client-model-head { display:flex; align-items:center; gap:12px; padding:11px 18px; border-bottom:1px solid var(--line); }
+.nexa-scope .client-model-dots { display:flex; align-items:center; gap:6px; flex:none; }
+.nexa-scope .client-model-dots i { width:9px; height:9px; border-radius:50%; background:var(--client-dot-red); }
+.nexa-scope .client-model-dots i:nth-child(2) { background:var(--client-dot-amber); }
+.nexa-scope .client-model-dots i:nth-child(3) { background:var(--client-dot-green); }
+.nexa-scope .client-model-title { color:var(--muted-foreground); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+.nexa-scope .client-model-count { margin-left:auto; display:flex; align-items:center; gap:7px; color:var(--orange); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; font-weight:700; }
+.nexa-scope .client-model-count i { width:7px; height:7px; border-radius:50%; background:var(--client-dot-green); }
+.nexa-scope .client-model-library article { padding:11px 18px; display:flex; align-items:center; gap:14px; border-top:1px solid var(--line); }
+.nexa-scope .client-model-library article:first-of-type { border-top:0; }
+.nexa-scope .client-model-icon { display:grid; place-items:center; width:36px; height:36px; flex:none; border:1px solid var(--line); border-radius:9px; color:var(--orange); background:var(--client-tint); font-size:13px; font-weight:700; }
+.nexa-scope .client-model-icon img { display:block; }
+.nexa-scope .client-model-library strong,.nexa-scope .client-model-library small { display:block; }
+.nexa-scope .client-model-library strong { font-size:15px; font-weight:700; }
+.nexa-scope .client-model-library small { color:var(--muted-foreground); font-size:12px; margin-top:3px; }
+.nexa-scope .client-model-badge { margin-left:auto; flex:none; padding:4px 10px; border:1px solid color-mix(in oklab,var(--orange) 30%,var(--line)); border-radius:7px; background:color-mix(in oklab,var(--orange) 8%,var(--paper)); color:var(--orange); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+@media(max-width:600px) { .nexa-scope .client-model-head { padding:12px 14px; gap:8px; }.nexa-scope .client-model-title { font-size:11px; white-space:nowrap; }.nexa-scope .client-model-count { gap:5px; }.nexa-scope .client-model-library article { padding:15px 14px; gap:11px; }.nexa-scope .client-model-badge { padding:3px 8px; font-size:11px; } }
+@media(max-width:380px) { .nexa-scope .client-model-title { font-size:10px; } }
+.nexa-scope .client-aside-footer { margin:18px 0 16px; }
+.nexa-scope .client-aside-footer strong,.nexa-scope .client-aside-footer small { display:block; font-size:12px; }
+.nexa-scope .client-aside-footer small { margin-top:8px; color:var(--muted-foreground); font-size:12px; }
+/* Textos centralizados na tela de entrar/cadastrar */
+.nexa-scope .client-login-form h1,.nexa-scope .client-login-form > p { text-align:center; }
+.nexa-scope .client-login-aside .client-kicker { justify-content:center; }
+.nexa-scope .client-login-aside > div > p.client-kicker { display:flex; width:fit-content; margin:0 auto; padding:10px 22px; border:1px solid color-mix(in oklab,var(--orange) 40%,transparent); border-radius:999px; background:color-mix(in oklab,var(--orange) 8%,var(--paper)); }
+.nexa-scope .client-login-aside h2,.nexa-scope .client-aside-sub,.nexa-scope .client-aside-footer { text-align:center; }
+.nexa-scope .client-login-form { justify-self:center; }
+.nexa-scope .client-login-aside { justify-content:center; }
+.nexa-scope .client-error { color:var(--client-danger); margin:12px 0 !important; font-size:13px; }
+.nexa-scope .client-notice { color:var(--orange); margin:12px 0 !important; font-size:13px; }
+.nexa-scope .client-loading { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; }
+.nexa-scope .client-dashboard { width:min(1360px,calc(100% - 56px)); margin:0 auto; padding:44px 0 24px; }
+.nexa-scope .client-greeting { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:144px; padding:28px; border:1px solid var(--line); border-radius:16px; background:var(--paper); }
+.nexa-scope .client-greeting h1 { font-size:34px; line-height:1.2; overflow-wrap:anywhere; }
+.nexa-scope .client-greeting p { margin-top:10px; color:var(--muted-foreground); font-size:13px; }
+.nexa-scope .client-greeting > div:first-child { min-width:0; }
+.nexa-scope .client-greeting > div:last-child { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.nexa-scope .client-greeting > div:last-child > :is(button,a) { min-height:40px; border-radius:10px; }
+.nexa-scope .client-greeting .client-primary { padding-inline:18px; }
+.nexa-scope .client-tabs { display:none; flex-wrap:wrap; gap:3px; margin:24px 0 28px; padding:5px; background:var(--card); border:1px solid var(--line); border-radius:14px; width:fit-content; max-width:100%; box-shadow:0 2px 6px color-mix(in oklab, var(--foreground) 6%, transparent); }
+.nexa-scope .client-tabs button { font-size:14px; color:var(--muted-foreground); border-radius:9px; font-weight:600; }
+.nexa-scope .client-tabs button.is-active { color:var(--paper); background:var(--orange); }
+.nexa-scope .client-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:24px; }
+.nexa-scope .client-metrics article { padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:12px; min-width:0; box-shadow:0 1px 2px color-mix(in oklab,var(--foreground) 5%,transparent); transition:border-color .18s, box-shadow .18s, transform .18s; }
+.nexa-scope .client-metrics article:hover { border-color:color-mix(in oklab,var(--orange) 38%,var(--line)); box-shadow:0 12px 26px -18px color-mix(in oklab,var(--orange) 60%,transparent); transform:translateY(-1px); }
+.nexa-scope .client-metrics article > div { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; color:var(--muted-foreground); }
+.nexa-scope .client-metrics span { font:700 11px/1.4 var(--font-sans); letter-spacing:.08em; }
+.nexa-scope .client-metrics i { display:grid; place-items:center; width:30px; height:30px; flex:none; border:1px solid color-mix(in oklab,var(--orange) 22%,var(--line)); border-radius:9px; background:color-mix(in oklab,var(--orange) 12%,var(--paper)); color:var(--orange); }
+.nexa-scope .client-metrics strong { display:block; margin:16px 0 10px; font:700 29px var(--font-display); overflow-wrap:anywhere; }
+.nexa-scope .client-metrics article.is-accent strong { color:var(--orange); }
+.nexa-scope .client-metrics small { color:color-mix(in oklab,var(--muted-foreground) 78%,var(--foreground)); font-size:12px; }
+.nexa-scope .client-terminal-band { display:flex; gap:18px; align-items:flex-start; background:var(--client-tint); border:1px solid var(--line); border-left:3px solid var(--orange); border-radius:14px; padding:24px 22px; margin:24px 0; }
+.nexa-scope .client-terminal-icon { display:grid; place-items:center; width:60px; height:60px; flex:none; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+.nexa-scope .client-terminal-icon img { width:40px; height:40px; object-fit:contain; }
+.nexa-scope .client-terminal-band > div { min-width:0; }
+.nexa-scope .client-terminal-band h2 { font-size:20px; margin-top:6px; }
+.nexa-scope .client-terminal-band p { margin-top:8px; color:var(--muted-foreground); font-size:13px; max-width:74ch; }
+.nexa-scope .client-terminal-band > div > div { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.nexa-scope .client-terminal-band button { font-size:12px; }
+.nexa-scope .client-section { border-top:1px solid var(--line); padding:24px 0; }
+.nexa-scope .client-section-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.nexa-scope .client-section-heading h2 { font-size:18px; }
+.nexa-scope .client-section-heading p { font-size:12px; color:var(--muted-foreground); margin-top:6px; }
+.nexa-scope .client-section-heading > span { font:600 12px monospace; color:var(--muted-foreground); }
+.nexa-scope .client-section-heading > svg { color:var(--orange); }
+.nexa-scope .client-section-heading button:not(.client-primary) { font-size:12px; color:var(--orange); }
+.nexa-scope .client-chart { height:290px; min-width:0; margin-top:20px; }
+.nexa-scope .client-section.client-activity-chart { margin-bottom:24px; padding:24px 20px 18px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+.nexa-scope .client-section.client-card { margin:16px 0; padding:24px 20px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+.nexa-scope .client-activity-chart .client-section-heading { align-items:flex-start; }
+.nexa-scope .client-activity-chart .client-section-heading h2 { font-size:16px; }
+.nexa-scope .client-activity-chart .client-section-heading p { margin-top:4px; }
+.nexa-scope .client-activity-chart .client-section-heading > span { padding-top:4px; font-size:11px; letter-spacing:.08em; text-align:right; }
+.nexa-scope .client-activity-chart .client-chart { height:248px; margin-top:18px; }
+.nexa-scope .client-activity-chart .recharts-default-tooltip { border:1px solid var(--line) !important; border-radius:6px; background:var(--paper) !important; color:var(--foreground); font-size:12px; }
+@media(max-width:600px) { .nexa-scope .client-section.client-activity-chart { padding:20px 14px 14px; }.nexa-scope .client-activity-chart .client-chart { height:220px; }.nexa-scope .client-activity-chart .client-section-heading { gap:10px; } }
+.nexa-scope .client-empty { min-height:110px; display:flex; flex-direction:column; gap:15px; align-items:center; justify-content:center; padding:25px 15px; color:var(--muted-foreground); font-size:13px; text-align:center; }
+.nexa-scope .client-model-usage { margin-top:20px; }
+.nexa-scope .client-model-usage > div { display:grid; grid-template-columns:minmax(0,1fr) auto auto; min-width:0; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.nexa-scope .client-model-usage > div:last-child { border-bottom:0; }
+.nexa-scope .client-model-usage strong { overflow-wrap:anywhere; min-width:0; }
+.nexa-scope .client-model-usage span { color:var(--muted-foreground); }
+.nexa-scope .client-model-usage code.client-model-command { font-size:12px; color:var(--muted-foreground); overflow-wrap:anywhere; }
+.nexa-scope .client-plan-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:20px; }
+.nexa-scope .client-plan-grid article { display:flex; flex-direction:column; padding:22px; border:1px solid var(--line); border-radius:14px; background:var(--paper); box-shadow:0 1px 2px color-mix(in oklab,var(--foreground) 5%,transparent); }
+.nexa-scope .client-plan-grid h3 { font-size:16px; }
+.nexa-scope .client-plan-grid article > strong { display:block; margin-top:18px; font:700 25px var(--font-display); }
+.nexa-scope .client-plan-grid article > strong small { font-size:12px; font-weight:500; color:var(--muted-foreground); }
+.nexa-scope .client-plan-items { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px; }
+.nexa-scope .client-plan-items li { display:flex; align-items:flex-start; gap:9px; font-size:13px; color:var(--muted-foreground); }
+.nexa-scope .client-plan-items svg { flex:none; margin-top:3px; color:var(--orange); }
+.nexa-scope .client-plan-grid progress { display:block; width:100%; height:5px; accent-color:var(--orange); margin:16px 0 0; }
+.nexa-scope .client-plan-cta { width:100%; margin-top:18px; justify-content:center; font-size:13px; }
+.nexa-scope .client-plan-note { margin-top:18px !important; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-badge { padding:4px 7px; color:var(--orange); background:var(--client-tint); border:1px solid var(--line); border-radius:4px; font-size:12px; font-weight:600; flex-shrink:0; }
+.nexa-scope .client-connection-status { display:flex; gap:12px; align-items:center; margin:20px 0 12px; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-copy-row { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:14px 0; min-width:0; }
+.nexa-scope .client-copy-row > div:first-child { min-width:0; }
+.nexa-scope .client-copy-row small { font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-copy-row code { display:block; margin-top:7px; font-size:13px; overflow-wrap:anywhere; }
+.nexa-scope .client-copy-row button { flex-shrink:0; }
+.nexa-scope .client-key-list { display:grid; gap:14px; margin-top:20px; }
+.nexa-scope .client-key-list article { border:1px solid var(--line); background:var(--paper); padding:20px; border-radius:8px; min-width:0; }
+.nexa-scope .client-key-head { display:flex; align-items:center; gap:12px; min-width:0; }
+.nexa-scope .client-key-icon { width:44px; height:44px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:8px; background:var(--client-tint); color:var(--orange); border:1px solid var(--line); }
+.nexa-scope .client-key-id { min-width:0; display:flex; flex-direction:column; gap:3px; }
+.nexa-scope .client-key-id strong { font-size:14px; }
+.nexa-scope .client-key-id code { font-size:12px; color:var(--muted-foreground); overflow-wrap:anywhere; }
+.nexa-scope .client-key-head .client-badge { margin-left:auto; }
+.nexa-scope .client-key-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.nexa-scope .client-key-facts > div { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.nexa-scope .client-key-facts span { font-size:11px; color:var(--muted-foreground); }
+.nexa-scope .client-key-facts strong { font-size:14px; overflow-wrap:anywhere; }
+.nexa-scope .client-key-facts small { font-size:11px; color:var(--muted-foreground); }
+.nexa-scope .client-key-actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+.nexa-scope .client-key-actions button svg { margin-right:2px; }
+@media(max-width:600px) { .nexa-scope .client-key-facts { grid-template-columns:1fr; gap:10px; } }
+.nexa-scope .client-account { margin:20px 0 0; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:0 18px; }
+.nexa-scope .client-page-title { margin:0 0 18px; }
+.nexa-scope .client-page-title h2 { margin:0; font-size:28px; letter-spacing:-0.5px; }
+.nexa-scope .client-page-title p { margin:6px 0 0; color:var(--muted-foreground); font-size:14px; }
+.nexa-scope .client-subscription-row { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.nexa-scope .client-subscription-row > span { font-weight:600; font-size:14px; min-width:0; overflow-wrap:anywhere; }
+.nexa-scope .client-account div { display:flex; gap:24px; justify-content:space-between; align-items:center; padding:15px 0; }
+.nexa-scope .client-account div + div { border-top:1px solid var(--line); }
+.nexa-scope .client-account dt { font:600 12px monospace; color:var(--muted-foreground); }
+.nexa-scope .client-account dd { margin:0; font-size:13px; text-align:right; overflow-wrap:anywhere; min-width:0; }
+.nexa-scope .client-code-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; margin-bottom:12px; }
+.nexa-scope .client-code-heading h3 { font-size:14px; }
+.nexa-scope .client-code { padding:20px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--foreground); white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; line-height:1.8; }
+.nexa-scope .client-dashboard .client-footer { width:100%; border-top:1px solid var(--line); padding:18px 0 0; }
+.nexa-scope .client-dashboard-footer span { color:var(--orange); font-weight:700; letter-spacing:.05em; }
+.nexa-scope .client-dashboard-footer nav { display:flex; gap:12px; }
+.nexa-scope .client-dashboard-footer nav a { color:var(--muted-foreground); text-decoration:none; }
+.nexa-scope .client-dashboard-footer nav a:hover { color:var(--orange); text-decoration:underline; }
+.nexa-scope .client-dashboard-footer small { font-size:11px; }
+.nexa-scope .client-bars { display:grid; gap:16px; margin-top:20px; }
+.nexa-scope .client-bars > div { display:grid; gap:8px; min-width:0; }
+.nexa-scope .client-bars > div > div { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:13px; }
+.nexa-scope .client-bars strong { min-width:0; overflow-wrap:anywhere; }
+.nexa-scope .client-bars span { color:var(--muted-foreground); font:600 12px var(--font-display); flex:none; }
+@media(max-width:1100px) { .nexa-scope .client-header-panel .client-headnav { display:none; }.nexa-scope .client-tabs { display:flex; } }
+@media(max-width:900px) { .nexa-scope .client-two-col { grid-template-columns:1fr; }.nexa-scope .client-greeting { align-items:flex-start; flex-direction:column; }.nexa-scope .client-greeting > div:last-child { justify-content:flex-start; } }
+@media(max-width:600px) { .nexa-scope .client-header-panel > div { gap:10px; }.nexa-scope .client-head-actions { gap:8px; }.nexa-scope .client-head-actions .client-primary { display:none; }.nexa-scope .client-avatar { width:30px; height:30px; font-size:11px; }.nexa-scope .client-section.client-panel,.nexa-scope .client-section > .client-panel { padding:20px 14px; }.nexa-scope .client-terminal-icon { width:44px; height:44px; border-radius:10px; }.nexa-scope .client-terminal-icon img { width:28px; height:28px; }.nexa-scope .client-plan-items { gap:8px; }.nexa-scope .client-plan-items li { font-size:12px; }.nexa-scope .client-info-band { padding:11px 13px; } }
+@media(max-width:800px) { .nexa-scope .client-login-aside { padding:48px 25px; }.nexa-scope .client-login-aside h2 { font-size:32px; }.nexa-scope .client-login-form { margin-top:48px; }.nexa-scope .client-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .nexa-scope .client-header { height:62px; }.nexa-scope .client-header > div { width:calc(100% - 32px); }.nexa-scope .client-header .brand { font-size:15px; }.nexa-scope .client-header .brand small { display:none; }.nexa-scope .client-login-layout { display:block; }.nexa-scope .client-login-form { width:calc(100% - 48px); max-width:380px; margin-top:35px; }.nexa-scope .client-login-aside { border-left:0; border-top:1px solid var(--line); padding:35px 24px; }.nexa-scope .client-login-aside h2 { font-size:30px; }.nexa-scope .client-dashboard { width:calc(100% - 32px); padding-top:30px; }.nexa-scope .client-greeting { align-items:flex-start; }.nexa-scope .client-greeting h1 { font-size:25px; }.nexa-scope .client-greeting > div:last-child button { font-size:12px; padding-inline:10px; }.nexa-scope .client-tabs { gap:3px; margin-bottom:20px; }.nexa-scope .client-tabs button { padding-inline:9px; font-size:12px; }.nexa-scope .client-metrics article { padding:16px 12px; }.nexa-scope .client-metrics strong { font-size:23px; }.nexa-scope .client-plan-grid { grid-template-columns:1fr; }.nexa-scope .client-terminal-band { padding:20px 12px; gap:10px; }.nexa-scope .client-terminal-band img { width:36px; height:36px; }.nexa-scope .client-terminal-band h2 { font-size:16px; }.nexa-scope .client-terminal-band button { padding-inline:9px; }.nexa-scope .client-chart { height:220px; }.nexa-scope .client-model-usage > div { grid-template-columns:1fr auto; gap:8px; }.nexa-scope .client-model-usage strong { grid-column:1/-1; }.nexa-scope .client-key-list article { padding:15px; }.nexa-scope .client-key-title { flex-wrap:wrap; }.nexa-scope .client-copy-row code { font-size:12px; }.nexa-scope .client-account div { gap:12px; }.nexa-scope .client-account dd { font-size:12px; }.nexa-scope .client-code-heading { flex-wrap:wrap; } }
+@media(max-width:600px) {
+  .nexa-scope .client-greeting { flex-direction:column; gap:16px; padding:22px 18px; }
+  .nexa-scope .client-greeting > div:last-child { flex-wrap:wrap; width:100%; }
+  .nexa-scope .client-greeting > div:last-child .client-primary { flex:1; }
+  .nexa-scope .client-tabs { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-inline:0; width:100%; }
+  .nexa-scope .client-tabs::-webkit-scrollbar { display:none; }
+  .nexa-scope .client-tabs button { flex-shrink:0; font-size:12px; padding:8px 11px; }
+  .nexa-scope .client-section { padding:20px 0; }
+  .nexa-scope .client-section.client-card { padding:20px 14px; }
+  .nexa-scope .client-section-heading > span { font-size:12px; }
+  .nexa-scope .client-metrics { gap:10px; }
+  .nexa-scope .client-metrics strong { font-size:21px; margin:12px 0 8px; }
+  .nexa-scope .client-metrics small { font-size:12px; }
+  .nexa-scope .client-copy-row { gap:8px; }
+  .nexa-scope .client-copy-row code { font-size:12px; }
+  .nexa-scope .client-code { padding:16px; font-size:12px; line-height:1.7; }
+  .nexa-scope .client-code-heading h3 { font-size:13px; }
+  .nexa-scope .client-account dd { font-size:12px; }
+  .nexa-scope .client-plan-grid article { padding:16px; }
+  .nexa-scope .client-plan-grid article > strong { font-size:21px; }
+  .nexa-scope .client-terminal-band > div > div > :is(button,a) { flex:1 1 100%; min-width:0; justify-content:center; }
+  .nexa-scope .client-key-list .client-copy-row { flex-wrap:wrap; }
+  .nexa-scope .client-key-list .client-copy-row code { flex:1 1 100%; }
+  .nexa-scope .client-key-list .client-copy-row > div { margin-left:auto; }
+}
+@media(max-width:800px) { .nexa-scope .client-login-aside { padding:48px 0 48px 25px; } }
+@media(max-width:600px) { .nexa-scope .client-login-layout { width:calc(100% - 32px); }.nexa-scope .client-login-form { margin-inline:auto; }.nexa-scope .client-login-aside { padding:35px 24px; justify-content:flex-start; }.nexa-scope .client-login-aside::after { display:none; } }
+/* Barra do celular: WhatsApp + conta + planos */
+.nexa-scope .client-dashboard .provider-notice { border:1px solid color-mix(in oklab, var(--orange) 35%, transparent); border-radius:12px; margin-bottom:18px; }
+
+/* Painel de revenda */
+
+/* Shared text legibility: keep compact controls readable without scaling layouts. */
+
+/* Seletor de idioma no painel do cliente */
+.nexa-scope .client-head-actions .lang-toggle{display:inline-flex;align-items:center;gap:4px;padding:3px 5px;min-height:34px;border:1px solid var(--border);border-radius:8px;background:var(--background);}
+.nexa-scope .client-head-actions .lang-flag{display:inline-flex;align-items:center;justify-content:center;padding:3px;border:0;background:none;cursor:pointer;line-height:0;border-radius:5px;filter:grayscale(1);opacity:.5;transition:filter .2s,opacity .2s;}
+.nexa-scope .client-head-actions .lang-flag:hover,.nexa-scope .client-head-actions .lang-flag.is-active{filter:none;opacity:1;}
+.nexa-scope .client-head-actions .lang-flag.is-active{background:var(--muted);}
+.nexa-scope .client-head-actions .lang-flag svg{width:24px;height:16px;border-radius:4px;box-shadow:0 0 0 1px var(--border);}
+
+/* Assistente Alexa */
+
+/* ============ Botão flutuante de conversa (estilo suporte) ============ */
+/* Atendimento unificado no PC: WhatsApp + Alexa lado a lado, como nas abas dos planos */
+
+/* Each control owns its hover colors: light hover surfaces must retain dark text. */
+.nexa-scope .client-plan-models{margin-top:1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card);overflow:hidden}
+.nexa-scope .client-plan-models-head{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+.nexa-scope .client-plan-models-head h3{margin:0;font-size:.95rem;font-weight:600;color:var(--foreground)}
+.nexa-scope .client-plan-models-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.nexa-scope .client-plan-models-grid button{display:flex;align-items:center;gap:.75rem;padding:1rem;background:var(--card);text-align:left;min-width:0;cursor:pointer;color:var(--foreground)}
+.nexa-scope .client-plan-models-grid button:hover{background:var(--paper-dark)}
+.nexa-scope .client-plan-models-grid strong{display:block;font-size:.9rem;font-weight:600}
+.nexa-scope .client-plan-models-grid small{display:block;font-size:.75rem;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nexa-scope .client-plan-models-grid button>span:last-child{min-width:0}
+.nexa-scope .client-plan-model-icon{flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid var(--line);border-radius:.5rem;background:var(--background)}
+@media (max-width:900px){.nexa-scope .client-plan-models-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.nexa-scope .client-plan-models-grid{grid-template-columns:1fr}}
+.nexa-scope .client-plan-models-grid{gap:0;background:transparent}
+.nexa-scope .client-plan-models .client-plan-models-grid>button{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}
+.nexa-scope .client-plan-models .client-plan-models-grid>button:nth-child(3n){border-right:0}
+@media (max-width:900px){.nexa-scope .client-plan-models .client-plan-models-grid>button:nth-child(3n){border-right:1px solid var(--line)}.nexa-scope .client-plan-models .client-plan-models-grid>button:nth-child(2n){border-right:0}}
+@media (max-width:560px){.nexa-scope .client-plan-models .client-plan-models-grid>button{border-right:0}}
+.nexa-scope .client-plan-models + .client-info-band{margin-top:1rem}
+
+/* Checkout em página */
+
+/* Tela de entrar (split) */
+.nexa-scope .lg-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--background); color: var(--foreground); }
+.nexa-scope .lg-left { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 90px 24px 70px; }
+.nexa-scope .lg-brand { position: absolute; top: 26px; left: 32px; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: var(--foreground); }
+.nexa-scope .lg-brand em, .nexa-scope .lg-aside em { color: var(--orange); font-style: normal; }
+.nexa-scope .lg-form { width: 100%; max-width: 400px; display: flex; flex-direction: column; text-align: center; }
+.nexa-scope .lg-form h1 { font-size: 26px; font-weight: 600; margin: 0 0 12px; }
+.nexa-scope .lg-sub { font-size: 14px; color: var(--muted-foreground); line-height: 1.6; max-width: 260px; margin: 0 auto 36px; }
+.nexa-scope .lg-form form { display: grid; gap: 8px; text-align: left; }
+.nexa-scope .lg-form form > label { display: grid; gap: 8px; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+.nexa-scope .lg-form input:not([type=checkbox]) { width: 100%; height: 48px; border-radius: 6px; border: 1px solid transparent; background: var(--paper-dark); padding: 0 16px; font-size: 15px; color: var(--foreground); font-weight: 400; }
+.nexa-scope .lg-form input:focus { outline: none; border-color: var(--orange); }
+.nexa-scope .lg-password { position: relative; margin-bottom: 8px; }
+.nexa-scope .lg-password button { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); }
+.nexa-scope .lg-submit { height: 46px !important; margin-top: 8px; background: var(--orange) !important; color: var(--paper) !important; font-weight: 700; border-radius: 6px; box-shadow: 0 4px 14px -6px var(--orange); }
+.nexa-scope .lg-forgot { margin: 30px auto 0; font-size: 13px; color: var(--muted-foreground); }
+.nexa-scope .lg-forgot:hover, .nexa-scope .lg-help:hover, .nexa-scope .lg-foot a:hover { color: var(--orange); }
+.nexa-scope .lg-google { margin-top: 20px; height: 44px !important; gap: 10px; background: #FFFFFF !important; border: 1px solid #747775 !important; color: #1F1F1F !important; font-size: 14px; font-weight: 500; border-radius: 6px; padding: 0 12px; }
+.nexa-scope .lg-switch { margin-top: 36px; font-size: 13px; color: var(--muted-foreground); }
+.nexa-scope .lg-switch button, .nexa-scope .lg-help { color: var(--orange); font-size: 13px; }
+.nexa-scope .lg-help { margin-top: 18px; }
+.nexa-scope .lg-foot { position: absolute; bottom: 20px; left: 32px; right: 32px; font-size: 12px; color: var(--muted-foreground); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.nexa-scope .lg-foot-right { display: flex; align-items: center; gap: 14px; }
+.nexa-scope .lg-foot-copy { color: var(--foreground); }
+.nexa-scope .lg-foot-badge { border: 1px solid var(--orange); color: var(--orange); font-weight: 600; border-radius: 6px; padding: 5px 12px; }
+.nexa-scope .lg-aside { background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative; }
+.nexa-scope .lg-aside::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklab, var(--foreground) 35%, transparent), color-mix(in oklab, var(--foreground) 15%, transparent)); }
+.nexa-scope .lg-aside > p { position: relative; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; font-size: 30px; font-weight: 500; color: var(--paper); text-shadow: 0 2px 14px color-mix(in oklab, var(--foreground) 60%, transparent); padding: 0 24px; }
+.nexa-scope .lg-aside > p span { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; }
+@media (max-width: 900px) { .nexa-scope .lg-page { grid-template-columns: 1fr; } .nexa-scope .lg-aside { display: none; } }
+.nexa-scope .lg-lang { position: absolute; top: 22px; right: 32px; }
+.nexa-scope .lg-lang .lang-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 3px 5px; min-height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); }
+.nexa-scope .lg-lang .lang-toggle { border-color: color-mix(in oklab, var(--foreground) 22%, transparent); }
+.nexa-scope .lg-lang .lang-flag { display: inline-flex; align-items: center; justify-content: center; padding: 3px; border: 1px solid var(--border); background: var(--card); cursor: pointer; line-height: 0; border-radius: 6px; filter: grayscale(1); opacity: .55; transition: filter .2s, opacity .2s, border-color .2s; }
+.nexa-scope .lg-lang .lang-flag:hover, .nexa-scope .lg-lang .lang-flag.is-active { filter: none; opacity: 1; }
+.nexa-scope .lg-lang .lang-flag.is-active { border-color: var(--orange); }
+.nexa-scope .lg-lang .lang-flag svg { width: 24px; height: 16px; border-radius: 3px; }
+.nexa-scope .lg-term { position: relative; z-index: 1; width: 400px; max-width: 90%; --gateway-terminal: oklch(.17 .005 60); --gateway-terminal-text: oklch(.92 .005 70); --gateway-terminal-muted: oklch(.8 .005 70); --gateway-success: oklch(.72 .13 155); --gateway-shadow: 0 18px 50px color-mix(in oklab,var(--foreground) 30%,transparent); }
+.nexa-scope .lg-term .gateway-hero-terminal { position: relative; top: auto; right: auto; transform: none; width: 100%; }
+.nexa-scope .lg-lang .lang-toggle { gap: 6px; padding: 4px 6px; border-radius: 10px; background: var(--card); box-shadow: 0 1px 3px color-mix(in oklab, var(--foreground) 10%, transparent); }
+.nexa-scope .lg-lang .lang-flag { padding: 4px 5px; border-radius: 6px; }
+.nexa-scope .lg-term .gateway-hero-terminal p { display: block; font-size: 12px; font-weight: 400; line-height: 1.5; text-shadow: none; padding: 0; color: inherit; text-align: left; }
+.nexa-scope .lg-term .gateway-hero-terminal p.gateway-terminal-success { color: var(--gateway-success); }
+.nexa-scope .lg-term .gateway-terminal-welcome img { width: 50px; height: 50px; }
+
+@media (max-width: 768px) {
+  .nexa-scope .lg-foot { flex-direction: column; justify-content: center; text-align: center; }
+  .nexa-scope .lg-foot-right { justify-content: center; flex-wrap: wrap; }
+}
+
+
+.nexa-scope .client-invoice-summary { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:18px; }
+.nexa-scope .client-invoice-summary article { display:flex; align-items:center; gap:12px; padding:16px 18px; background:var(--paper); border:1px solid var(--line); border-radius:14px; }
+.nexa-scope .client-invoice-summary-icon { display:flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none; border-radius:10px; background:var(--client-tint, color-mix(in oklab, var(--orange) 12%, var(--paper))); color:var(--orange); }
+.nexa-scope .client-invoice-summary small { display:block; color:var(--muted-foreground); font-size:12px; }
+.nexa-scope .client-invoice-summary strong { font-size:18px; font-weight:800; }
+.nexa-scope .client-invoices-panel { padding:6px 0; }
+.nexa-scope .client-invoice-list { list-style:none; margin:0; padding:0; }
+.nexa-scope .client-invoice-list li { display:flex; align-items:center; gap:14px; padding:14px 18px; }
+.nexa-scope .client-invoice-list li + li { border-top:1px solid var(--line); }
+.nexa-scope .client-invoice-icon { display:flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none; border-radius:10px; background:var(--paper-dark); color:var(--muted-foreground); }
+.nexa-scope .client-invoice-main { min-width:0; flex:1; }
+.nexa-scope .client-invoice-main strong { display:block; font-size:14px; font-weight:700; }
+.nexa-scope .client-invoice-main small { color:var(--muted-foreground); font-size:12px; }
+.nexa-scope .client-invoice-side { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:none; }
+.nexa-scope .client-invoice-side > strong { font-size:15px; font-weight:800; }
+.nexa-scope .client-invoice-status { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+.nexa-scope .client-invoice-status.is-ok { color:var(--success-text); background:color-mix(in oklab, var(--success-text) 12%, var(--paper)); }
+.nexa-scope .client-invoice-status.is-wait { color:var(--orange); background:color-mix(in oklab, var(--orange) 12%, var(--paper)); }
+.nexa-scope .client-invoice-status.is-bad { color:oklch(0.5 0.16 27); background:color-mix(in oklab, oklch(0.5 0.16 27) 10%, var(--paper)); }
+@media (max-width: 720px) {
+  .nexa-scope .client-invoice-summary { grid-template-columns:1fr; }
+  .nexa-scope .client-invoice-list li { flex-wrap:wrap; }
+  .nexa-scope .client-invoice-side { flex-direction:row; align-items:center; justify-content:space-between; width:100%; }
+}
+
+/* Acesso à API */
+.nexa-scope .client-api { display:flex; flex-direction:column; gap:16px; }
+.nexa-scope .client-api-status { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 16px; background:var(--paper); border:1px solid var(--line); border-radius:12px; font-size:13px; color:var(--muted-foreground); }
+.nexa-scope .client-api-status strong { color:var(--foreground); font-weight:700; }
+.nexa-scope .client-api-dot { width:9px; height:9px; border-radius:50%; background:var(--client-dot-amber); box-shadow:0 0 0 4px color-mix(in oklab, var(--client-dot-amber) 22%, transparent); }
+.nexa-scope .client-api-dot.is-on { background:var(--client-dot-green); box-shadow:0 0 0 4px color-mix(in oklab, var(--client-dot-green) 22%, transparent); }
+.nexa-scope .client-api-status-note { margin-left:auto; font-size:12px; }
+.nexa-scope .client-api-endpoints { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+.nexa-scope .client-api-endpoints article { display:flex; flex-direction:column; gap:14px; min-width:0; padding:18px; background:var(--paper); border:1px solid var(--line); border-radius:14px; transition:border-color .2s, box-shadow .2s; }
+.nexa-scope .client-api-endpoints article:hover { border-color:color-mix(in oklab, var(--orange) 45%, var(--line)); box-shadow:0 10px 26px -18px color-mix(in oklab, var(--orange) 60%, transparent); }
+.nexa-scope .client-api-endpoints header { display:flex; align-items:flex-start; gap:12px; }
+.nexa-scope .client-api-endpoints header > div { flex:1; min-width:0; }
+.nexa-scope .client-api-endpoints h3 { font-size:15px; font-weight:800; }
+.nexa-scope .client-api-endpoints p { margin-top:3px; font-size:12.5px; line-height:1.45; color:var(--muted-foreground); }
+.nexa-scope .client-api-icon { display:flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none; border-radius:10px; background:color-mix(in oklab, var(--orange) 12%, var(--paper)); color:var(--orange); }
+.nexa-scope .client-api-tag { flex:none; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--client-tint); color:var(--orange); font-size:11px; font-weight:700; letter-spacing:.02em; }
+.nexa-scope .client-api-url { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:10px; row-gap:6px; align-items:center; padding:12px; border-radius:10px; background:var(--background); border:1px solid var(--line); }
+.nexa-scope .client-api-url small { grid-column:1 / -1; font-size:10.5px; font-weight:700; letter-spacing:.08em; color:var(--muted-foreground); }
+.nexa-scope .client-api-url code { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:600; color:var(--foreground); }
+.nexa-scope .client-api-steps { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; list-style:none; margin:0; padding:0; }
+.nexa-scope .client-api-steps li { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--paper); border:1px solid var(--line); border-radius:12px; min-width:0; }
+.nexa-scope .client-api-steps li > span { display:flex; align-items:center; justify-content:center; width:26px; height:26px; flex:none; border-radius:50%; background:var(--orange); color:var(--paper); font-size:12px; font-weight:800; }
+.nexa-scope .client-api-steps li > div { display:grid; grid-template-columns:auto 1fr; column-gap:6px; align-items:center; min-width:0; }
+.nexa-scope .client-api-steps li svg { color:var(--orange); }
+.nexa-scope .client-api-steps strong { font-size:13px; }
+.nexa-scope .client-api-steps small { grid-column:1 / -1; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-api-terminal { overflow:hidden; border-radius:14px; background:var(--client-terminal-bg); border:1px solid color-mix(in oklab, var(--client-terminal-bg) 70%, var(--line)); box-shadow:0 18px 40px -28px color-mix(in oklab, var(--client-terminal-bg) 90%, transparent); }
+.nexa-scope .client-terminal-bar { display:flex; align-items:center; gap:14px; padding:10px 12px; background:var(--client-terminal-bar); border-bottom:1px solid color-mix(in oklab, var(--client-terminal-fg) 10%, transparent); }
+.nexa-scope .client-terminal-dots { display:flex; gap:6px; }
+.nexa-scope .client-terminal-dots i { width:10px; height:10px; border-radius:50%; background:var(--client-dot-red); }
+.nexa-scope .client-terminal-dots i:nth-child(2) { background:var(--client-dot-amber); }
+.nexa-scope .client-terminal-dots i:nth-child(3) { background:var(--client-dot-green); }
+.nexa-scope .client-terminal-tabs { display:flex; gap:4px; }
+.nexa-scope .client-terminal-tabs button, .nexa-scope .client-terminal-copy { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:7px; font-size:12px; font-weight:600; color:var(--client-terminal-muted); background:transparent; border:1px solid transparent; cursor:pointer; transition:color .15s, background .15s; }
+.nexa-scope .client-terminal-tabs button:hover, .nexa-scope .client-terminal-copy:hover { color:var(--client-terminal-fg); }
+.nexa-scope .client-terminal-tabs button.is-active { color:var(--client-terminal-fg); background:color-mix(in oklab, var(--client-terminal-fg) 10%, transparent); border-color:color-mix(in oklab, var(--client-terminal-fg) 14%, transparent); }
+.nexa-scope .client-terminal-copy { margin-left:auto; color:var(--client-terminal-fg); border-color:color-mix(in oklab, var(--client-terminal-fg) 18%, transparent); }
+.nexa-scope .client-terminal-body { margin:0; padding:18px 20px; color:var(--client-terminal-fg); font-size:13px; line-height:1.85; white-space:pre-wrap; overflow-wrap:anywhere; }
+.nexa-scope .client-terminal-body .is-run { color:var(--client-terminal-ok); font-weight:700; }
+.nexa-scope .client-terminal-body .is-model { color:var(--client-terminal-accent); font-weight:700; }
+.nexa-scope .client-terminal-prompt { display:inline-block; width:18px; color:var(--client-terminal-muted); user-select:none; }
+.nexa-scope .client-api-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:13px; color:var(--muted-foreground); }
+.nexa-scope .client-api-footer code { padding:2px 7px; border-radius:6px; background:var(--client-tint); border:1px solid var(--line); color:var(--orange); font-weight:700; }
+.nexa-scope .client-api-footer a { color:var(--orange); }
+@media(max-width:760px) {
+  .nexa-scope .client-api-endpoints, .nexa-scope .client-api-steps { grid-template-columns:1fr; }
+  .nexa-scope .client-api-url code { white-space:normal; overflow-wrap:anywhere; font-size:12px; }
+  .nexa-scope .client-api-status-note { margin-left:0; flex-basis:100%; }
+  .nexa-scope .client-terminal-bar { flex-wrap:wrap; }
+  .nexa-scope .client-terminal-dots { display:none; }
+  .nexa-scope .client-terminal-copy { margin-left:0; }
+  .nexa-scope .client-terminal-body { padding:14px; font-size:12px; }
+}
+
+.nexa-scope .client-workspace { --background: oklch(.972 .003 80); --paper: oklch(1 0 0); --line: oklch(.9 .006 80); --muted-foreground: oklch(.4 .012 55); --client-tint: color-mix(in oklab,var(--orange) 8%,var(--paper)); display:block; }
+.nexa-scope .client-workspace-sidebar { position:fixed; inset:0 auto 0 0; z-index:45; width:224px; display:flex; flex-direction:column; background:var(--paper); border-right:1px solid var(--line); overflow-x:hidden; scrollbar-width:none; }
+.nexa-scope .client-workspace-sidebar::-webkit-scrollbar { display:none; }
+.nexa-scope .client-workspace-brand { height:56px; flex-shrink:0; padding:0 22px; border-bottom:1px solid var(--line); display:flex; align-items:center; }
+.nexa-scope .client-workspace-brand .brand { font-size:17px; gap:8px; }
+.nexa-scope .client-workspace-brand img { width:27px; height:27px; }
+.nexa-scope .client-workspace-nav { display:grid; align-content:start; gap:2px; padding:10px 12px; min-height:0; overflow:auto; scrollbar-width:none; }
+.nexa-scope .client-workspace-nav::-webkit-scrollbar { display:none; }
+.nexa-scope .client-workspace-nav :is(button,a) { width:100%; min-height:32px; justify-content:flex-start; padding:6px 13px; font-size:13px; color:var(--muted-foreground); border-radius:6px; }
+.nexa-scope .client-workspace-nav :is(button,a):hover { background:var(--client-tint); color:var(--orange); }
+.nexa-scope .client-workspace-nav .is-active { color:var(--orange); background:var(--client-tint); }
+.nexa-scope .client-workspace-nav .client-nav-divider { margin-top:8px; position:relative; }
+.nexa-scope .client-workspace-nav .client-nav-divider::before { content:""; position:absolute; top:-5px; left:13px; right:13px; height:1px; background:var(--line); pointer-events:none; }
+.nexa-scope .client-workspace-nav svg { width:17px; height:17px; margin-right:4px; }
+.nexa-scope .client-workspace-bottom { margin-top:auto; padding:8px 12px 10px; flex-shrink:0; }
+.nexa-scope .client-workspace-quota { border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--background); margin-bottom:8px; display:grid; gap:3px; }
+.nexa-scope .client-workspace-quota small { font-size:11px; color:var(--muted-foreground); }
+.nexa-scope .client-workspace-quota strong { font-size:14px; }
+.nexa-scope .client-workspace-quota .business-progress { margin-top:4px; }
+.nexa-scope .client-workspace-quota :is(button,a) { margin-top:5px; width:100%; }
+.nexa-scope .client-workspace-profile { border-top:1px solid var(--line); padding-top:10px; display:flex; align-items:center; gap:9px; }
+.nexa-scope .client-workspace-profile > div { min-width:0; flex:1; }
+.nexa-scope .client-workspace-profile strong,.nexa-scope .client-workspace-profile small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nexa-scope .client-workspace-profile strong { font-size:12px; }
+.nexa-scope .client-workspace-profile small { font-size:11px; color:var(--muted-foreground); margin-top:3px; }
+.nexa-scope .client-workspace-content { margin-left:224px; min-width:0; }
+.nexa-scope .client-workspace-topbar { position:sticky; top:0; z-index:35; min-height:68px; padding:14px 28px; background:var(--paper); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.nexa-scope .client-workspace-topbar h1 { font-size:20px; }
+.nexa-scope .client-workspace-topbar > div { display:flex; gap:10px; align-items:center; }
+.nexa-scope .client-workspace-plan-label { font-size:12px; color:var(--muted-foreground); max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nexa-scope .client-workspace-menu { display:none; }
+.nexa-scope .client-workspace .client-dashboard { width:100%; padding:28px; min-height:calc(100dvh - 68px); display:flex; flex-direction:column; gap:22px; }
+.nexa-scope .client-workspace .client-greeting { min-height:0; border:0; background:none; border-radius:0; padding:0; gap:14px; }
+.nexa-scope .client-workspace .client-greeting h2 { font-size:18px; }
+.nexa-scope .client-workspace .client-greeting p { margin-top:5px; }
+.nexa-scope .client-workspace .client-metrics { margin:0; gap:14px; grid-template-columns:repeat(5,minmax(0,1fr)); }
+.nexa-scope .client-workspace .client-metrics article { border-radius:8px; padding:17px; }
+.nexa-scope .client-workspace .client-metrics strong { font-size:24px; margin:10px 0 6px; font-variant-numeric:tabular-nums; }
+.nexa-scope .client-workspace .client-metrics span { font-size:11px; letter-spacing:0; }
+.nexa-scope .client-workspace .client-metrics small { font-size:11px; }
+.nexa-scope .client-workspace .client-metrics article:nth-child(3) i { color:var(--client-dot-green); background:color-mix(in oklab,var(--client-dot-green) 10%,var(--paper)); }
+.nexa-scope .client-workspace .client-metrics article:nth-child(4) i { color:var(--foreground); background:var(--background); }
+.nexa-scope .client-workspace .client-section { border-top:0; padding:0; }
+.nexa-scope .client-workspace .client-section.client-panel,.nexa-scope .client-workspace .client-section > .client-panel,.nexa-scope .client-workspace .client-activity-chart { padding:22px; border:1px solid var(--line); border-radius:8px; margin:0; background:var(--paper); }
+.nexa-scope .client-workspace .client-section > .client-panel { margin-top:16px; }
+.nexa-scope .client-workspace .client-activity-chart .client-chart { height:260px; }
+.nexa-scope .client-workspace .client-section-heading h2 { font-size:16px; }
+.nexa-scope .client-workspace .client-two-col { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:20px; align-items:start; }
+.nexa-scope .client-workspace .client-plan-grid { margin:16px 0 0; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.nexa-scope .client-workspace .client-plan-grid article { border-radius:8px; }
+.nexa-scope .client-first-plan .gateway-price-tabs { margin:20px 0; }
+.nexa-scope .client-workspace .client-first-plan .token-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); align-items:start; }
+.nexa-scope .client-first-plan .gateway-plan-size--combo { white-space:normal; }
+.nexa-scope .client-first-plan .pix-modal { max-height:calc(100dvh - 40px); overflow-y:auto; }
+.nexa-scope .client-plan-reference { padding:20px; border:1px solid var(--line); border-radius:8px; background:var(--paper); margin-top:16px; }
+.nexa-scope .client-plan-consumption { position:relative; margin-top:16px; padding:24px; min-height:340px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+.nexa-scope .client-plan-consumption-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; color:var(--muted-foreground); margin-bottom:4px; }
+.nexa-scope .client-plan-consumption .hourly-limit.is-compact { padding:0; border:0; background:none; margin:0 0 16px; }
+.nexa-scope .client-plan-consumption .hourly-limit-head { justify-content:flex-end; }
+.nexa-scope .client-plan-consumption .hourly-limit-head > small { position:absolute; top:24px; left:24px; min-height:32px; display:flex; align-items:center; padding-right:44px; }
+.nexa-scope .client-plan-consumption .hourly-limit-value { font-size:26px; margin-top:10px; }
+.nexa-scope .client-plan-consumption .hourly-limit-value em { font-size:13px; }
+.nexa-scope .client-plan-consumption .client-plan-hero-icon { border-radius:8px; }
+.nexa-scope .client-plan-consumption .client-plan-hero-key > div { flex:1; }
+.nexa-scope .client-plan-consumption .client-plan-hero-keyrow code { overflow-wrap:anywhere; min-width:0; }
+.nexa-scope .client-plan-consumption .client-plan-hero-keyrow button { flex-shrink:0; }
+.nexa-scope .client-plan-consumption-total > small { display:block; font-size:11px; color:var(--muted-foreground); margin:12px 0; }
+.nexa-scope .client-plan-consumption-total > strong { display:block; font-size:26px; margin-bottom:14px; }
+.nexa-scope .client-plan-consumption-total em { font-size:13px; font-style:normal; font-weight:400; color:var(--muted-foreground); }
+@media(max-width:600px) { .nexa-scope .client-plan-consumption { padding:18px 14px; min-height:320px; }.nexa-scope .client-plan-consumption .hourly-limit-head > small { top:18px; left:14px; }.nexa-scope .client-plan-consumption .hourly-limit-value { font-size:23px; } }
+.nexa-scope .client-plan-reference > small { color:var(--muted-foreground); text-transform:uppercase; font-size:11px; font-weight:600; }
+.nexa-scope .client-plan-reference-title { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:6px; }
+.nexa-scope .client-plan-reference-title h3 { font-size:28px; line-height:1.25; margin:0; }
+.nexa-scope .client-plan-reference-title .client-badge { display:inline-flex; align-items:center; gap:6px; }
+.nexa-scope .client-plan-reference-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--line); border-radius:6px; margin:20px 0 18px; }
+.nexa-scope .client-plan-reference-facts > div { padding:12px; min-width:0; border-left:1px solid var(--line); }
+.nexa-scope .client-plan-reference-facts > div:first-child { border-left:0; }
+.nexa-scope .client-plan-reference-facts dt { font:10px/1.5 ui-monospace,monospace; text-transform:uppercase; color:var(--muted-foreground); }
+.nexa-scope .client-plan-reference-facts dd { font:600 13px/1.5 ui-monospace,monospace; margin:4px 0 0; overflow-wrap:anywhere; }
+.nexa-scope .client-plan-reference-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.nexa-scope .client-plan-reference-actions > :is(button,a) { height:38px; font-size:12px; border-radius:5px; }
+@media(max-width:600px) { .nexa-scope .client-plan-reference { padding:16px; }.nexa-scope .client-plan-reference-title h3 { font-size:23px; }.nexa-scope .client-plan-reference-facts { grid-template-columns:1fr 1fr; }.nexa-scope .client-plan-reference-facts > div:nth-child(3) { border-left:0; }.nexa-scope .client-plan-reference-facts > div:nth-child(n+3) { border-top:1px solid var(--line); }.nexa-scope .client-plan-reference-actions > :is(button,a) { width:100%; } }
+.nexa-scope .client-workspace .client-plan-cta { margin-top:18px; }
+.nexa-scope .client-workspace .client-plan-items { margin-bottom:18px; }
+.nexa-scope .client-workspace .client-plan-hero { margin-top:16px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border:1px solid var(--line); border-radius:8px; background:var(--paper); overflow:hidden; }
+.nexa-scope .client-workspace .client-plan-hero-left { padding:24px; border-right:1px solid var(--line); display:flex; flex-direction:column; align-items:flex-start; }
+.nexa-scope .client-workspace .client-plan-hero-right { padding:24px; display:flex; flex-direction:column; }
+.nexa-scope .client-workspace .client-plan-hero-top { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.nexa-scope .client-workspace .client-plan-hero-icon { width:48px; height:48px; border:1px solid var(--line); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:var(--orange); background:var(--client-tint); flex:none; }
+.nexa-scope .client-workspace .client-plan-hero-left > small,.nexa-scope .client-workspace .client-plan-hero-right > .client-plan-hero-top > small { font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-workspace .client-plan-hero-left > small { margin-top:16px; }
+.nexa-scope .client-workspace .client-plan-hero-left h3 { font-size:26px; margin-top:4px; }
+.nexa-scope .client-workspace .client-plan-hero-left > p { font-size:13px; color:var(--muted-foreground); margin-top:6px; }
+.nexa-scope .client-workspace .client-plan-hero-facts { width:100%; margin:22px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:16px 12px; }
+.nexa-scope .client-workspace .client-plan-hero-facts dt { font-size:11px; color:var(--muted-foreground); }
+.nexa-scope .client-workspace .client-plan-hero-facts dd { font-size:14px; font-weight:600; margin-top:4px; }
+.nexa-scope .client-workspace .client-plan-hero-cta { margin-top:22px; }
+.nexa-scope .client-workspace .client-plan-hero-tokens { font-size:30px; margin-top:14px; font-variant-numeric:tabular-nums; }
+.nexa-scope .client-workspace .client-plan-hero-tokens small { font-size:13px; font-weight:400; color:var(--muted-foreground); }
+.nexa-scope .client-workspace .client-plan-hero-usage { margin:16px 0; height:8px; }
+.nexa-scope .client-workspace .client-plan-hero-requests { font-size:13px; color:var(--muted-foreground); }
+.nexa-scope .client-workspace .client-plan-hero-key { margin-top:22px; display:flex; gap:12px; align-items:flex-start; }
+.nexa-scope .client-workspace .client-plan-hero-key > div { min-width:0; }
+.nexa-scope .client-workspace .client-plan-hero-key small { font-size:12px; color:var(--muted-foreground); display:block; margin-bottom:5px; }
+.nexa-scope .client-workspace .client-plan-hero-key p { font-size:13px; line-height:1.6; }
+.nexa-scope .client-workspace .client-plan-hero-keyrow { display:flex; align-items:center; gap:8px; }
+.nexa-scope .client-workspace .client-plan-hero-keyrow code { font-size:12px; overflow-wrap:anywhere; }
+.nexa-scope .client-workspace .client-plan-hero-progress { margin-top:14px; }
+.nexa-scope .client-workspace .client-footer { margin-top:auto; width:100%; padding-top:18px; }
+.nexa-scope .client-workspace-range { display:flex; padding:3px; background:var(--background); border:1px solid var(--line); border-radius:6px; }
+.nexa-scope .client-workspace-range button { height:27px; padding:0 10px; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-workspace-range .is-active { background:var(--paper); color:var(--foreground); box-shadow:0 1px 3px color-mix(in oklab,var(--foreground) 8%,transparent); }
+.nexa-scope .client-workspace-range button:hover { background:color-mix(in oklab,var(--orange) 12%,transparent); color:var(--foreground); }
+.nexa-scope .client-workspace-range .is-active:hover { background:var(--paper); color:var(--foreground); }
+.nexa-scope .client-workspace-table { overflow-x:auto; }
+.nexa-scope .client-workspace-table table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; }
+.nexa-scope .client-workspace-table th { padding:16px 12px; border-bottom:1px solid var(--line); color:var(--muted-foreground); font-size:11px; font-weight:600; white-space:nowrap; }
+.nexa-scope .client-workspace-table td { padding:16px 12px; border-bottom:1px solid var(--line); }
+.nexa-scope .client-workspace-table tr:last-child td { border:0; }
+.nexa-scope .client-workspace-table code { font-size:12px; overflow-wrap:anywhere; }
+.nexa-scope .client-workspace-table th:not(:first-child),.nexa-scope .client-workspace-table td:not(:first-child) { text-align:right; }
+.nexa-scope .client-workspace-settings { width:min(780px,100%); display:grid; gap:20px; }
+.nexa-scope .client-workspace-settings .client-account { border:0; padding:0; }
+.nexa-scope .client-workspace-identity { display:flex; align-items:center; gap:15px; }
+.nexa-scope .client-workspace-identity .client-avatar { width:48px; height:48px; border-radius:8px; font-size:17px; }
+.nexa-scope .client-workspace-identity > div { min-width:0; flex:1; }
+.nexa-scope .client-workspace-identity h2 { overflow-wrap:anywhere; }
+.nexa-scope .client-workspace-identity p { color:var(--muted-foreground); font-size:13px; margin-top:5px; overflow-wrap:anywhere; }
+.nexa-scope .client-workspace-support { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.nexa-scope .client-workspace-support article { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:16px; }
+.nexa-scope .client-workspace-support article > svg { color:var(--orange); width:28px; height:28px; }
+.nexa-scope .client-workspace-support h2 { font-size:18px; }
+.nexa-scope .client-workspace-support p { color:var(--muted-foreground); font-size:14px; line-height:1.6; }
+.nexa-scope .client-workspace-support a { margin-top:auto; }
+.nexa-scope .client-workspace-overlay { display:none; }
+@media(max-width:1200px) { .nexa-scope .client-workspace .client-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }.nexa-scope .client-workspace .client-plan-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.nexa-scope .client-workspace-plan-label { display:none; } }
+@media(max-width:900px) { .nexa-scope .client-workspace .client-plan-hero { grid-template-columns:1fr; }.nexa-scope .client-workspace .client-plan-hero-left { border-right:0; border-bottom:1px solid var(--line); }.nexa-scope .client-workspace-sidebar { transform:translateX(-100%); transition:transform .2s; }.nexa-scope .client-workspace-sidebar.is-open { transform:translateX(0); }.nexa-scope .client-workspace-content { margin-left:0; }.nexa-scope .client-workspace-menu { display:inline-flex; }.nexa-scope .client-workspace-topbar { padding:12px 18px; }.nexa-scope .client-workspace-topbar > div:first-child { display:flex; gap:10px; }.nexa-scope .client-workspace-overlay { display:block; position:fixed; inset:0; z-index:44; width:100%; height:100%; border-radius:0; background:color-mix(in oklab,var(--foreground) 30%,transparent); }.nexa-scope .client-workspace .client-dashboard { padding:22px 18px; }.nexa-scope .client-workspace .client-two-col { grid-template-columns:1fr; }.nexa-scope .client-workspace-support { grid-template-columns:1fr; } }
+@media(max-width:600px) { .nexa-scope .client-workspace-topbar h1 { font-size:17px; }.nexa-scope .client-workspace-topbar .client-head-keys { display:none; }.nexa-scope .client-workspace .client-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }.nexa-scope .client-workspace .client-metrics article:last-child { grid-column:1/-1; }.nexa-scope .client-workspace .client-plan-grid { grid-template-columns:1fr; }.nexa-scope .client-workspace .client-greeting { flex-direction:column; align-items:flex-start; }.nexa-scope .client-workspace .client-section.client-panel,.nexa-scope .client-workspace .client-section > .client-panel,.nexa-scope .client-workspace .client-activity-chart { padding:18px 14px; }.nexa-scope .client-workspace .client-activity-chart .client-chart { height:220px; }.nexa-scope .client-workspace-table td,.nexa-scope .client-workspace-table th { padding:14px 9px; }.nexa-scope .client-workspace .client-footer { grid-template-columns:1fr; }.nexa-scope .client-workspace .client-account div { align-items:flex-start; }.nexa-scope .client-workspace-topbar > div { gap:6px; } }
+@media(prefers-reduced-motion:reduce) { .nexa-scope .client-workspace-sidebar { transition:none; } }
+.nexa-scope .client-usage-cards { display:grid; gap:16px; min-width:0; }
+.nexa-scope .client-usage-heading.client-usage-title { margin:-6px 0 10px; align-items:center; }
+.nexa-scope .client-usage-title h2 { font-size:16px; }
+.nexa-scope .client-usage-title p { margin-top:2px; }
+.nexa-scope .client-usage-summary { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.nexa-scope .client-usage-summary-card { padding:18px; background:var(--paper); border:1px solid var(--line); border-radius:8px; min-width:0; }
+.nexa-scope .client-usage-summary-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.nexa-scope .client-usage-summary-head > span { font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--muted-foreground); }
+.nexa-scope .client-usage-summary-head > i { display:grid; place-items:center; width:34px; height:34px; flex:none; border-radius:9px; background:color-mix(in oklab,var(--orange) 12%,var(--paper)); color:var(--orange); }
+.nexa-scope .client-usage-summary-card strong { display:block; margin:12px 0 6px; font-size:26px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.nexa-scope .client-usage-summary-card strong.is-accent { color:var(--orange); }
+.nexa-scope .client-usage-summary-card small { font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-usage-section { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:22px; min-width:0; }
+.nexa-scope .client-usage-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:18px; }
+.nexa-scope .client-usage-heading h2 { font-size:16px; margin:0; }
+.nexa-scope .client-usage-heading p,.nexa-scope .client-usage-note,.nexa-scope .client-usage-empty { font-size:13px; color:var(--muted-foreground); margin:6px 0 0; line-height:1.6; }
+.nexa-scope .client-usage-history-metrics { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px; }
+.nexa-scope .client-usage-metric { padding:17px 14px; min-width:0; border:1px solid var(--line); background:var(--background); border-radius:8px; }
+.nexa-scope .client-usage-metric > span,.nexa-scope .client-usage-totals article > span { display:flex; align-items:center; gap:8px; min-height:34px; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-usage-metric svg { flex:none; }
+.nexa-scope .client-usage-metric strong,.nexa-scope .client-usage-totals strong { display:block; margin:12px 0 7px; font-size:23px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.nexa-scope .client-usage-metric small,.nexa-scope .client-usage-totals small { font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-usage-calendar { margin-top:24px; overflow-x:auto; padding:4px 0; }
+.nexa-scope .client-usage-calendar-grid { display:grid; grid-template-rows:repeat(7,14px); grid-auto-flow:column; grid-auto-columns:14px; gap:4px; width:max-content; }
+.nexa-scope .client-usage-day { display:block; width:14px; height:14px; border:1px solid var(--line); border-radius:3px; }
+.nexa-scope .client-usage-day:focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
+.nexa-scope .client-usage-day.level-0 { background:var(--background); }
+.nexa-scope .client-usage-day.level-1 { background:color-mix(in oklab,var(--orange) 25%,var(--paper)); }
+.nexa-scope .client-usage-day.level-2 { background:color-mix(in oklab,var(--orange) 50%,var(--paper)); }
+.nexa-scope .client-usage-day.level-3 { background:color-mix(in oklab,var(--orange) 75%,var(--paper)); }
+.nexa-scope .client-usage-day.level-4 { background:var(--orange); }
+.nexa-scope .client-usage-calendar-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:15px; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-usage-calendar-footer > div { display:flex; align-items:center; gap:4px; }
+.nexa-scope .client-usage-empty { padding:10px 0; }
+.nexa-scope .client-usage-model-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.nexa-scope .client-usage-model-row:last-child { border-bottom:0; }
+.nexa-scope .client-usage-model-row > div { min-width:0; }
+.nexa-scope .client-usage-model-row strong { overflow-wrap:anywhere; }
+.nexa-scope .client-usage-model-row span { display:block; margin-top:4px; color:var(--muted-foreground); font-size:12px; }
+.nexa-scope .client-usage-periods,.nexa-scope .client-usage-totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.nexa-scope .client-usage-periods .client-usage-metric:last-child { border-color:var(--line); }
+.nexa-scope .client-usage-periods .client-usage-metric > span { min-height:0; }
+.nexa-scope .client-usage-comparison { display:flex; justify-content:space-between; margin:18px 0 8px; font-size:12px; }
+.nexa-scope .client-usage-totals article { padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:8px; min-width:0; }
+.nexa-scope .client-usage-totals article > span { min-height:0; }
+@media(max-width:1250px) { .nexa-scope .client-usage-history-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }.nexa-scope .client-usage-heading { flex-wrap:wrap; }.nexa-scope .client-usage-summary { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:600px) { .nexa-scope .client-usage-section { padding:18px 14px; }.nexa-scope .client-usage-history-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }.nexa-scope .client-usage-periods,.nexa-scope .client-usage-totals { grid-template-columns:1fr; }.nexa-scope .client-usage-heading .client-workspace-range { flex-wrap:wrap; }.nexa-scope .client-usage-metric { padding:14px; }.nexa-scope .client-usage-summary { grid-template-columns:1fr; } }.nexa-scope .client-upgrade-list > div:last-of-type { border-bottom:0; padding-bottom:0; }
+.nexa-scope .client-upgrade-list > div:first-of-type { padding-top:0; }
+.nexa-scope .client-connect-card { display:flex; flex-direction:column; gap:10px; }
+.nexa-scope .client-connect-eyebrow { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); }
+.nexa-scope .client-connect-card > h2 { margin:0; font-size:22px; font-weight:700; color:var(--foreground); }
+.nexa-scope .client-connect-card > p { margin:0; font-size:14px; color:var(--muted-foreground); max-width:640px; }
+.nexa-scope .client-connect-steps { display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+.nexa-scope .client-connect-steps > :is(button,a) { display:flex; align-items:center; gap:14px; width:100%; height:auto; white-space:normal; text-align:left; text-decoration:none; padding:14px 16px; background:var(--paper); border:1px solid var(--line); border-radius:8px; cursor:pointer; transition:border-color .15s, background .15s; }
+.nexa-scope .client-connect-steps > :is(button,a):hover { border-color:var(--orange); background:var(--client-tint); }
+.nexa-scope .client-connect-num { flex:none; width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--orange); border-radius:8px; font-size:12px; font-weight:700; color:var(--orange); }
+.nexa-scope .client-connect-steps > :is(button,a) > div { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.nexa-scope .client-connect-steps strong { font-size:14px; line-height:20px; color:var(--foreground); }
+.nexa-scope .client-connect-steps small { font-size:12px; line-height:18px; font-weight:400; color:var(--muted-foreground); }
+.nexa-scope .client-connect-steps > :is(button,a) > svg { flex:none; color:var(--muted-foreground); }
+.nexa-scope .client-workspace .client-section.client-savings-card { display:flex; flex-direction:column; gap:14px; padding:18px 16px; border:1px solid var(--savings-border); border-radius:14px; background:var(--savings-surface); color:var(--savings-text); letter-spacing:0; }
+.nexa-scope .client-savings-card .client-section-heading { margin:0; }
+.nexa-scope .client-savings-card .client-section-heading h2 { font-size:13px; line-height:18px; color:var(--savings-text); }
+.nexa-scope .client-savings-card .client-section-heading p { margin:2px 0 0; font-size:11px; line-height:16px; color:var(--savings-muted); }
+.nexa-scope .client-savings-hero { display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:112px; padding:20px 18px; border:1px solid var(--savings-positive-border); border-radius:12px; background:var(--savings-positive); }
+.nexa-scope .client-savings-hero > span { font:700 9px/1.4 ui-monospace,monospace; letter-spacing:0; text-transform:uppercase; color:var(--savings-positive-foreground); }
+.nexa-scope .client-savings-hero > div { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.nexa-scope .client-savings-hero strong { font-size:36px; line-height:1.1; font-weight:700; color:var(--savings-positive-foreground); overflow-wrap:anywhere; }
+.nexa-scope .client-savings-hero em { font:700 11px/1.3 ui-monospace,monospace; color:var(--savings-positive-foreground); background:var(--savings-positive-tint); border:1px solid var(--savings-positive-border); border-radius:999px; padding:3px 9px; }
+.nexa-scope .client-savings-bars { display:flex; flex-direction:column; gap:12px; }
+.nexa-scope .client-savings-bar-label { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px; }
+.nexa-scope .client-savings-bar-label span { font:700 9px/1.4 ui-monospace,monospace; letter-spacing:0; text-transform:uppercase; color:var(--savings-muted); }
+.nexa-scope .client-savings-bar-label strong { font:700 13px/1.4 ui-monospace,monospace; color:var(--savings-text); }
+.nexa-scope .client-savings-bars > div:first-child strong { color:var(--savings-reference); }
+.nexa-scope .client-savings-bars > div:nth-child(2) strong { color:var(--savings-consumed); }
+.nexa-scope .client-savings-bars > div:nth-child(3) strong { color:var(--savings-plan); }
+.nexa-scope .client-savings-bar { height:7px; border-radius:999px; background:var(--savings-track); overflow:hidden; }
+.nexa-scope .client-savings-bar i { display:block; height:100%; border-radius:999px; background:var(--savings-plan); }
+.nexa-scope .client-savings-bar i.is-full { background:var(--savings-reference); }
+.nexa-scope .client-savings-bars > div:nth-child(2) .client-savings-bar i { background:var(--savings-consumed); }
+.nexa-scope .client-savings-models { display:flex; flex-direction:column; padding-top:12px; border-top:1px solid var(--savings-track); }
+.nexa-scope .client-savings-models > div { display:grid; grid-template-columns:22px minmax(0,1fr) auto auto; align-items:center; gap:8px; min-height:34px; padding:5px 6px; }
+.nexa-scope .client-savings-model-icon { width:20px; height:20px; display:grid; place-items:center; border:1px solid var(--savings-border); border-radius:4px; color:var(--savings-text); background:var(--savings-icon-surface); }
+.nexa-scope .client-savings-model-icon :is(img,svg,span) { width:14px; height:14px; display:block; }
+.nexa-scope .client-savings-model-icon .client-models-gpt-icon { background:var(--savings-positive); mask-size:contain; mask-repeat:no-repeat; mask-position:center; }
+.nexa-scope .client-savings-models strong { font-size:12px; line-height:1.4; font-weight:500; color:var(--savings-text); overflow-wrap:anywhere; }
+.nexa-scope .client-savings-models small { text-align:right; font:10px/1.4 ui-monospace,monospace; color:var(--savings-muted); }
+.nexa-scope .client-savings-models b { font:700 12px/1.4 ui-monospace,monospace; color:var(--savings-text); text-align:right; }
+@media(max-width:600px) { .nexa-scope .client-savings-hero strong { font-size:28px; }.nexa-scope .client-savings-models > div { grid-template-columns:22px minmax(0,1fr) auto; }.nexa-scope .client-savings-models small { grid-column:2; grid-row:2; text-align:left; }.nexa-scope .client-savings-models b { grid-column:3; grid-row:1 / span 2; } }
+.nexa-scope .client-model-period-list { display:flex; flex-direction:column; min-height:0; overflow-y:auto; overscroll-behavior-y:contain; scrollbar-gutter:stable; }
+.nexa-scope .client-model-period-row { flex-shrink:0; }
+.nexa-scope .client-model-period-row { display:flex; flex-direction:column; gap:6px; padding:14px 0; border-bottom:1px solid var(--line); }
+.nexa-scope .client-model-period-row:last-child { border-bottom:0; padding-bottom:0; }
+.nexa-scope .client-model-period-row:first-child { padding-top:0; }
+.nexa-scope .client-model-period-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.nexa-scope .client-model-period-head code { font-size:14px; font-weight:600; color:var(--foreground); background:none; border:0; padding:0; }
+.nexa-scope .client-model-period-head span { font-size:13px; color:var(--foreground); white-space:nowrap; }
+.nexa-scope .client-model-period-bar { height:6px; border-radius:999px; background:var(--paper); border:1px solid var(--line); overflow:hidden; }
+.nexa-scope .client-model-period-bar i { display:block; height:100%; border-radius:999px; background:var(--orange); }
+.nexa-scope .client-model-period-row > small { font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .plan-uc { margin-top:16px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; }
+.nexa-scope .plan-uc-col { display:grid; gap:16px; grid-auto-rows:1fr; }
+.nexa-scope .plan-uc-card { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:22px; display:flex; flex-direction:column; gap:14px; min-width:0; }
+.nexa-scope .plan-uc-card small, .nexa-scope .plan-uc dt { font-size:11px; letter-spacing:.12em; color:var(--muted-foreground); font-weight:600; }
+.nexa-scope .plan-uc-card > strong { font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; }
+.nexa-scope .plan-uc-card em { font-style:normal; font-size:13px; font-weight:400; color:var(--muted-foreground); }
+.nexa-scope .plan-uc-card > p { font-size:13px; color:var(--muted-foreground); }
+.nexa-scope .plan-uc-tables { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.nexa-scope .plan-uc-table { padding:20px 22px; gap:12px; }
+.nexa-scope .plan-uc-cost-table { width:100%; border-collapse:collapse; font-size:13px; }
+.nexa-scope .plan-uc-cost-table th { font-size:11px; letter-spacing:.12em; color:var(--muted-foreground); font-weight:600; text-align:right; padding:4px 0 10px; }
+.nexa-scope .plan-uc-cost-table th:first-child { text-align:left; }
+.nexa-scope .client-calls-toggle { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted-foreground); cursor:pointer; user-select:none; }
+.nexa-scope .client-calls-toggle input { accent-color:var(--brand, #D75402); width:16px; height:16px; cursor:pointer; }
+.nexa-scope .client-calls-summary { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-bottom:18px; }
+.nexa-scope .client-calls-summary-card { border:1px solid var(--line); border-radius:0; background:var(--paper); padding:14px; display:flex; flex-direction:column; gap:8px; min-width:0; min-height:100px; }
+.nexa-scope .client-calls-summary-card small { font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-calls-summary-card strong { font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; }
+.nexa-scope .client-calls-percent { font-size:12px; font-weight:600; color:var(--primary); margin-left:4px; }
+.nexa-scope .client-calls-summary-card em { font-style:normal; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .client-calls-summary-card.is-accent { background:color-mix(in srgb, var(--brand, #D75402) 8%, var(--paper)); border-color:color-mix(in srgb, var(--brand, #D75402) 25%, var(--line)); }
+.nexa-scope .client-calls-table-wrap { overflow:auto; max-height:360px; overscroll-behavior:contain; scrollbar-gutter:stable; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+.nexa-scope .client-calls-table { width:100%; border-collapse:collapse; font-size:13px; min-width:760px; }
+.nexa-scope .client-calls-table th { position:sticky; top:0; z-index:1; background:var(--paper); font-size:11px; letter-spacing:.12em; color:var(--muted-foreground); font-weight:600; text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.nexa-scope .client-calls-table td { padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.nexa-scope .client-calls-table tbody tr:last-child td { border-bottom:none; }
+.nexa-scope .client-calls-model { display:inline-flex; align-items:center; gap:8px; }
+.nexa-scope .client-calls-model .client-models-brand-icon,.nexa-scope .client-calls-model .client-models-gpt-icon { width:16px; height:16px; }
+.nexa-scope .client-calls-model > svg { width:16px; height:16px; color:var(--orange); }
+.nexa-scope .client-calls-table td code { font-size:12px; background:color-mix(in srgb, var(--muted-foreground) 10%, transparent); padding:2px 6px; border-radius:4px; }
+.nexa-scope .client-calls-status { display:inline-block; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; }
+.nexa-scope .client-calls-status.is-ok { background:color-mix(in srgb, #16a34a 12%, transparent); color:var(--success-text); }
+.nexa-scope .client-calls-status.is-error { background:color-mix(in srgb, #dc2626 12%, transparent); color:#b91c1c; }
+@media (max-width: 1000px) { .nexa-scope .client-calls-summary { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .nexa-scope .client-calls-summary { grid-template-columns:1fr; } }
+.nexa-scope .plan-uc-cost-table td { padding:10px 0; border-top:1px dashed var(--line); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.nexa-scope .plan-uc-cost-table td:first-child { text-align:left; }
+.nexa-scope .plan-uc-cost-table td code { font-size:12.5px; }
+@media (max-width: 900px) { .nexa-scope .plan-uc-tables { grid-template-columns:1fr; } .nexa-scope .plan-uc-cost-table td code { white-space:normal; } }
+.nexa-scope .plan-uc-card b { color:var(--foreground); }
+.nexa-scope .plan-uc-blocks { display:grid; grid-template-columns:repeat(12,1fr); gap:4px; }
+.nexa-scope .plan-uc-blocks i { height:16px; border-radius:2px; background:color-mix(in oklab,var(--orange) 10%,var(--background)); }
+.nexa-scope .plan-uc-blocks.is-a i.is-on { background:var(--orange); }
+.nexa-scope .plan-uc-blocks.is-b i.is-on { background:color-mix(in oklab,var(--orange) 55%,var(--foreground) 10%); }
+.nexa-scope .plan-uc-card dl { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:6px; margin:0; }
+.nexa-scope .plan-uc-card dl > div { padding:12px; border-left:1px solid var(--line); }
+.nexa-scope .plan-uc-card dl > div:first-child { border-left:0; }
+.nexa-scope .plan-uc dd { font-size:15px; font-weight:600; margin-top:6px; font-variant-numeric:tabular-nums; }
+.nexa-scope .plan-uc-card dl.plan-uc-two { grid-template-columns:1fr 1fr; gap:12px; border:0; }
+.nexa-scope .plan-uc-two > div, .nexa-scope .plan-uc-two > div:first-child { border:1px solid var(--line) !important; border-radius:6px; padding:14px; }
+.nexa-scope .plan-uc-head { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--muted-foreground); }
+.nexa-scope .plan-uc-tag { border:1px solid var(--orange); color:var(--orange); border-radius:4px; padding:3px 9px; font-size:12px; }
+.nexa-scope .plan-uc-big { font-size:44px !important; color:var(--orange); }
+.nexa-scope .plan-uc-line { height:5px; border-radius:3px; background:linear-gradient(90deg,var(--orange),color-mix(in oklab,var(--orange) 40%,var(--paper))); }
+.nexa-scope .plan-uc-heat { border:1px solid var(--line); border-radius:6px; padding:14px; display:grid; gap:12px; }
+.nexa-scope .plan-uc-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+.nexa-scope .plan-uc-grid b { text-align:center; font-size:11px; color:var(--muted-foreground); font-weight:600; }
+.nexa-scope .plan-uc-grid i, .nexa-scope .plan-uc-legend i { height:14px; border-radius:2px; }
+.nexa-scope .plan-uc .lv0 { background:color-mix(in oklab,var(--foreground) 7%,var(--paper)); }
+.nexa-scope .plan-uc .lv1 { background:color-mix(in oklab,var(--orange) 25%,var(--paper)); }
+.nexa-scope .plan-uc .lv2 { background:color-mix(in oklab,var(--orange) 50%,var(--paper)); }
+.nexa-scope .plan-uc .lv3 { background:color-mix(in oklab,var(--orange) 75%,var(--paper)); }
+.nexa-scope .plan-uc .lv4 { background:var(--orange); }
+.nexa-scope .plan-uc-legend { display:flex; justify-content:flex-end; align-items:center; gap:5px; font-size:11px; color:var(--muted-foreground); }
+.nexa-scope .plan-uc-legend i { width:12px; height:12px; }
+.nexa-scope .plan-uc-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; }
+.nexa-scope .client-workspace :is(.client-plan-grid,.client-metrics,.client-workspace-support,.client-usage-summary,.client-usage-history-metrics,.client-usage-periods,.client-usage-totals,.plan-uc,.plan-uc-col,.plan-uc-tables,.client-calls-summary) { align-items:start; }
+.nexa-scope .client-workspace .plan-uc-col { align-content:start; }
+@media(max-width:900px) { .nexa-scope .plan-uc { grid-template-columns:1fr; } }
+@media(max-width:600px) { .nexa-scope .plan-uc-card dl > div { padding:10px 8px; } .nexa-scope .plan-uc dd { font-size:13px; } .nexa-scope .plan-uc-big { font-size:34px !important; } }
+.nexa-scope .client-workspace .client-overview-stack { display:flex; flex-direction:column; gap:20px; min-width:0; }
+.nexa-scope .client-workspace .client-model-period { display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+.nexa-scope .client-model-period > .client-section-heading { flex-shrink:0; }
+.nexa-scope .client-model-period-list { flex:1; }
+@media(min-width:901px) {
+  .nexa-scope .client-workspace .client-overview-stack:last-child { contain:size; align-self:stretch; }
+  .nexa-scope .client-overview-stack > .client-connect-card { flex-shrink:0; }
+  .nexa-scope .client-overview-stack > .client-model-period { flex:1; }
+}
+@media(max-width:900px) {
+  .nexa-scope .client-workspace .client-model-period { height:280px; }
+  .nexa-scope .client-model-period-head { flex-wrap:wrap; }
+  .nexa-scope .client-model-period-head code { overflow-wrap:anywhere; }
+}
+
+/* Hourly token ceiling */
+.nexa-scope .hourly-limit { gap:10px; }
+.nexa-scope .hourly-limit.is-compact { display:flex; flex-direction:column; gap:8px; margin:4px 0 12px; }
+.nexa-scope .hourly-limit-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.nexa-scope .hourly-limit-head small { font-size:11px; letter-spacing:.12em; color:var(--muted-foreground); font-weight:600; }
+.nexa-scope .hourly-limit-head .plan-uc-tag { display:inline-flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums; }
+.nexa-scope .hourly-limit-head .plan-uc-tag.is-paused { color:var(--destructive); border-color:currentColor; }
+.nexa-scope .hourly-limit-value { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; }
+.nexa-scope .hourly-limit-value em { font-style:normal; font-size:13px; font-weight:400; color:var(--muted-foreground); }
+.nexa-scope .hourly-limit-bar { height:8px; }
+.nexa-scope .hourly-limit-foot { display:flex; justify-content:space-between; font-size:12px; color:var(--muted-foreground); font-variant-numeric:tabular-nums; }
+.nexa-scope .hourly-limit > p { font-size:13px; color:var(--muted-foreground); margin:0; }
+.nexa-scope .client-hourly-row { margin-bottom:16px; }
+
+/* Reference dashboard: shared navigation, light NEXA surfaces and real account data. */
+.nexa-scope .client-workspace-brand { height:55px; padding:8px 18px; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; }
+.nexa-scope .client-workspace-brand > small { margin-left:35px; color:var(--muted-foreground); font-size:11px; }
+.nexa-scope .client-workspace-nav { gap:2px; padding:8px 12px; }
+.nexa-scope .client-workspace-nav :is(button,a) { min-height:39px; height:39px; padding:7px 10px; font-size:13px; }
+.nexa-scope .client-workspace-nav .is-active { border:1px solid color-mix(in oklab,var(--orange) 25%,var(--line)); font-weight:700; }
+.nexa-scope .client-workspace-nav .client-nav-divider { margin-top:0; }
+.nexa-scope .client-workspace-nav .client-nav-divider::before { display:none; }
+.nexa-scope .client-nav-heading { padding:13px 10px 5px; font-size:10px; text-transform:uppercase; font-weight:700; color:var(--muted-foreground); }
+.nexa-scope .client-nav-heading:first-child { padding-top:0; }
+.nexa-scope .client-workspace-quota { background:var(--client-tint); border-color:color-mix(in oklab,var(--orange) 35%,var(--line)); padding:12px; gap:5px; }
+.nexa-scope .client-workspace-quota > strong { font-size:16px; line-height:1.3; overflow-wrap:anywhere; }
+.nexa-scope .client-workspace-quota .client-sidebar-plan-description { font-size:10px; line-height:1.4; }
+.nexa-scope .client-sidebar-plan-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:3px; }
+.nexa-scope .client-workspace-quota .client-sidebar-plan-footer :is(button,a) { width:auto; margin:0; height:25px; padding:0 9px; border-radius:999px; font-size:10px; gap:4px; background:var(--paper); }
+.nexa-scope .client-sidebar-plan-footer svg { width:12px; height:12px; }
+.nexa-scope .client-sidebar-plan-status { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:600; padding:3px 8px; border-radius:999px; color:var(--muted-foreground); background:var(--paper); border:1px solid var(--line); }
+.nexa-scope .client-sidebar-plan-status.is-active { color:var(--success-text); background:color-mix(in oklab,var(--success-text) 10%,var(--paper)); border-color:color-mix(in oklab,var(--success-text) 20%,var(--line)); }
+.nexa-scope .client-sidebar-plan-status i { width:6px; height:6px; border-radius:50%; background:currentColor; }
+.nexa-scope .client-sidebar-plan { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.nexa-scope .client-sidebar-plan > b { font-size:10px; max-width:100px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; border:1px solid var(--line); background:var(--paper); padding:2px 7px; border-radius:999px; }
+.nexa-scope .client-sidebar-help { width:100%; height:auto; padding:8px 10px; justify-content:flex-start; margin-bottom:9px; }
+.nexa-scope .client-sidebar-help > svg { color:var(--orange); }
+.nexa-scope .client-sidebar-help > span { display:flex; flex-direction:column; text-align:left; gap:3px; }
+.nexa-scope .client-sidebar-help strong { font-size:12px; }
+.nexa-scope .client-sidebar-help small { font-size:10px; color:var(--muted-foreground); }
+.nexa-scope .client-workspace-topbar { min-height:52px; padding:8px 22px; }
+.nexa-scope .client-workspace-topbar h1 { font-size:14px; }
+.nexa-scope .client-workspace-topbar > .client-topbar-actions { gap:16px; min-width:500px; justify-content:flex-end; }
+.nexa-scope .client-topbar-actions .lang-toggle { display:inline-flex; align-items:center; gap:4px; padding:4px; border:1px solid var(--line); border-radius:6px; background:var(--background); }
+.nexa-scope .client-topbar-actions .lang-flag { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-width:62px; height:28px; padding:4px 8px; border-radius:4px; color:var(--muted-foreground); }
+.nexa-scope .client-topbar-actions .lang-flag svg { width:18px; height:13px; }
+.nexa-scope .client-topbar-actions .lang-flag::after { font-size:10px; font-weight:700; }
+.nexa-scope .client-topbar-actions .lang-flag:first-child::after { content:'BR'; }
+.nexa-scope .client-topbar-actions .lang-flag:last-child::after { content:'EN'; }
+.nexa-scope .client-topbar-actions .lang-flag.is-active { background:var(--paper); color:var(--foreground); }
+.nexa-scope .client-topbar-user { display:flex; align-items:center; gap:10px; font-size:13px; }
+.nexa-scope .client-topbar-user .client-avatar { width:8px; height:8px; min-width:8px; border:0; border-radius:50%; background:var(--client-dot-green); font-size:0; }
+.nexa-scope .client-topbar-actions .client-topbar-verified { display:inline-flex; flex-direction:row; align-items:center; flex-wrap:nowrap; flex-shrink:0; white-space:nowrap; gap:6px; text-transform:uppercase; font-size:11px; padding:4px 10px; border-radius:999px; border:1px solid var(--orange); background:var(--client-tint); color:var(--orange); }
+.nexa-scope .client-topbar-verified svg { flex-shrink:0; }
+.nexa-scope .client-topbar-actions > button { min-width:128px; height:36px; font-size:13px; }
+@media(max-width:900px) { .nexa-scope .client-workspace-topbar > .client-topbar-actions { min-width:0; gap:10px; } .nexa-scope .client-topbar-actions .client-topbar-verified { display:none; } }
+.nexa-scope .client-workspace .client-dashboard { width:min(1400px,calc(100% - 40px)); padding:24px 0; min-height:calc(100dvh - 52px); gap:28px; }
+.nexa-scope .client-greeting-date { display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted-foreground); margin-bottom:7px; }
+.nexa-scope .client-greeting-date .client-badge { font-size:10px; }
+.nexa-scope .client-workspace .client-reference-greeting h2 { margin:0; font-size:20px; }
+.nexa-scope .client-workspace .client-reference-greeting p { font-size:13px; margin-top:7px; line-height:1.5; }
+.nexa-scope .client-workspace .client-reference-greeting { align-items:flex-start; }
+.nexa-scope .client-greeting-actions { display:flex; gap:7px; flex-wrap:wrap; flex-shrink:0; }
+.nexa-scope .client-workspace .client-greeting-actions > :is(button,a) { min-height:32px; border-radius:5px; font-size:12px; }
+.nexa-scope .client-primary-key { border:1px solid color-mix(in oklab,var(--orange) 42%,var(--line)); border-radius:8px; background:var(--client-tint); overflow:hidden; }
+.nexa-scope .client-primary-key > .client-section-heading { padding:18px 18px 0; align-items:flex-start; }
+.nexa-scope .client-primary-key .client-section-heading h2 { margin:0; }
+.nexa-scope .client-primary-key .client-section-heading p { margin:5px 0 0; }
+.nexa-scope .client-primary-key-fields { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:14px; padding:24px 18px 16px; }
+.nexa-scope .client-primary-key-fields > div { min-width:0; }
+.nexa-scope .client-primary-key-fields label { display:block; font-size:12px; font-weight:600; color:var(--muted-foreground); margin-bottom:7px; }
+.nexa-scope .client-primary-key-input { min-width:0; min-height:42px; display:flex; align-items:center; gap:5px; padding:4px; border:1px solid var(--line); background:var(--paper); border-radius:5px; }
+.nexa-scope .client-primary-key-input code { flex:1; min-width:0; padding:0 6px; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nexa-scope .client-primary-key-input button { flex-shrink:0; height:30px; padding-inline:9px; font-size:11px; border-radius:4px; }
+.nexa-scope .client-primary-key-input button svg { width:13px; }
+.nexa-scope .client-primary-key-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 18px; border-top:1px solid color-mix(in oklab,var(--orange) 20%,var(--line)); background:var(--paper); }
+.nexa-scope .client-primary-key-footer > div { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.nexa-scope .client-primary-key-footer span { font-size:11px; color:var(--muted-foreground); }
+.nexa-scope .client-primary-key-footer code { color:var(--orange); font-size:11px; }
+.nexa-scope .client-primary-key-footer button { padding:0; height:auto; color:var(--orange); font-size:11px; }
+.nexa-scope .client-key-unavailable { font-size:12px; color:var(--muted-foreground); white-space:nowrap; }
+.nexa-scope .client-overview-summary { display:grid; grid-template-columns:1.5fr 1fr .9fr 1fr; border:1px solid var(--line); border-radius:7px; background:var(--paper); }
+.nexa-scope .client-overview-summary > div { padding:18px 16px; min-width:0; border-left:1px solid var(--line); }
+.nexa-scope .client-overview-summary > div:first-child { border-left:0; }
+.nexa-scope .client-overview-summary small { display:block; font:11px/1.5 ui-monospace,monospace; color:var(--muted-foreground); }
+.nexa-scope .client-overview-summary strong { display:block; margin:5px 0; font-size:22px; line-height:1.2; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.nexa-scope .client-overview-summary .business-progress { margin:8px 0; height:5px; }
+.nexa-scope .client-summary-today { display:flex; align-items:center; gap:14px; }
+.nexa-scope .client-summary-today > div { min-width:0; }
+.nexa-scope .client-summary-today strong { color:var(--orange); font-size:30px; }
+.nexa-scope .client-summary-ring { display:grid; place-items:center; flex-shrink:0; width:52px; height:52px; border:5px solid var(--line); border-top-color:var(--orange); border-radius:50%; color:var(--orange); }
+.nexa-scope .client-summary-sparkline { height:26px; margin-top:10px; }
+.nexa-scope .client-summary-plan { display:flex; align-items:center; justify-content:space-between; gap:5px; border-top:1px solid var(--line); margin-top:12px; padding-top:10px; }
+.nexa-scope .client-summary-plan > span { font-size:11px; overflow-wrap:anywhere; }
+.nexa-scope .client-summary-plan button { padding:0; height:auto; color:var(--orange); font-size:11px; }
+.nexa-scope .client-reference-charts { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:16px; align-items:start; }
+.nexa-scope .client-workspace .client-reference-charts > :is(.client-activity-chart,.client-model-period) { padding:18px 16px; height:470px; }
+.nexa-scope .client-reference-charts .client-section-heading { align-items:flex-start; }
+.nexa-scope .client-reference-charts .client-section-heading h2 { margin:0; font-size:14px; }
+.nexa-scope .client-reference-charts .client-section-heading p { font-size:12px; line-height:1.5; margin-top:4px; }
+.nexa-scope .client-reference-charts .client-workspace-range { flex-shrink:0; }
+.nexa-scope .client-reference-charts .client-workspace-range button { padding:0 7px; font-size:11px; }
+.nexa-scope .client-workspace .client-reference-charts .client-chart { height:280px; margin:22px 0 12px; }
+.nexa-scope .client-reference-charts .client-activity-chart > button { padding:0 6px; color:var(--orange); font-size:12px; }
+.nexa-scope .client-reference-charts .client-model-period-list { margin-top:26px; }
+.nexa-scope .client-reference-charts .client-model-period-row { border:0; padding:0 0 14px; gap:6px; }
+.nexa-scope .client-reference-charts .client-model-period-head { flex-wrap:wrap; gap:4px 8px; }
+.nexa-scope .client-reference-charts .client-model-period-head code { font-size:11px; overflow-wrap:anywhere; }
+.nexa-scope .client-reference-charts .client-model-period-head span { font:10px/1.5 ui-monospace,monospace; color:var(--muted-foreground); }
+.nexa-scope .client-reference-charts .client-model-period-row small { font-size:11px; }
+.nexa-scope .client-reference-charts .client-model-period-bar { border:0; background:var(--line); height:5px; }
+.nexa-scope .client-reference-bottom { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+.nexa-scope .client-workspace .client-reference-bottom > .client-panel { min-height:230px; padding:18px 16px; }
+.nexa-scope .client-reference-bottom h2 { margin:0; font-size:14px; }
+.nexa-scope .client-reference-bottom .client-section-heading { margin-bottom:24px; align-items:flex-start; }
+.nexa-scope .client-reference-quota { padding:18px; border:1px dashed var(--line); border-radius:5px; text-align:center; font-size:14px; color:var(--muted-foreground); }
+.nexa-scope .client-reference-quota progress { margin-top:14px; }
+.nexa-scope .client-reference-plan h3 { font-size:20px; margin:0 0 12px; }
+.nexa-scope .client-reference-plan dl { margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-radius:5px; }
+.nexa-scope .client-reference-plan dl > div { padding:10px; border-left:1px solid var(--line); }
+.nexa-scope .client-reference-plan dl > div:first-child { border:0; }
+.nexa-scope .client-reference-plan dt { color:var(--muted-foreground); font:10px/1.4 ui-monospace,monospace; }
+.nexa-scope .client-reference-plan dd { margin:5px 0 0; font:600 12px/1.4 ui-monospace,monospace; }
+.nexa-scope .client-reference-plan-actions { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+.nexa-scope .client-reference-plan-actions button { font-size:11px; }
+.nexa-scope .client-reference-plan-actions button:last-child { color:var(--orange); }
+.nexa-scope .client-reference-shortcuts { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:7px; background:var(--paper); overflow:hidden; }
+.nexa-scope .client-reference-shortcuts > button { height:auto; min-height:64px; padding:12px 16px; border-radius:0; justify-content:flex-start; gap:12px; white-space:normal; text-align:left; }
+.nexa-scope .client-reference-shortcuts > button + button { border-left:1px solid var(--line); }
+.nexa-scope .client-reference-shortcuts > button > span:nth-child(2) { display:flex; flex-direction:column; gap:4px; min-width:0; flex:1; }
+.nexa-scope .client-reference-shortcuts strong { font-size:13px; }
+.nexa-scope .client-reference-shortcuts small { font-size:11px; color:var(--muted-foreground); font-weight:400; }
+.nexa-scope .client-reference-shortcuts svg { color:var(--orange); flex-shrink:0; }
+.nexa-scope .client-shortcut-icon { display:grid; place-items:center; width:32px; height:32px; border-radius:5px; background:var(--client-tint); }
+.nexa-scope .client-workspace .client-savings-card { border-radius:8px; }
+.nexa-scope .client-api-keys { display:grid; gap:16px; }
+.nexa-scope .client-api-keys .client-api-keys-heading { margin:0; align-items:center; gap:16px; }
+.nexa-scope .client-api-keys .client-api-keys-heading h2 { font-size:20px; margin:0; }
+.nexa-scope .client-api-keys-heading p { margin:6px 0 0; font-size:13px; color:var(--muted-foreground); }
+.nexa-scope .client-api-keys-summary { display:grid; grid-template-columns:260px minmax(0,1fr); border:1px solid var(--line); border-radius:7px; background:var(--paper); }
+.nexa-scope .client-api-keys-summary > div { padding:20px; min-width:0; }
+.nexa-scope .client-api-keys-summary small { font-size:11px; font-weight:600; color:var(--muted-foreground); }
+.nexa-scope .client-api-key-count { border-right:1px solid var(--line); }
+.nexa-scope .client-api-key-count strong { display:block; font:600 28px/1.2 ui-monospace,monospace; margin:16px 0 10px; }
+.nexa-scope .client-api-key-count-line { height:3px; width:42px; background:var(--orange); border-radius:2px; }
+.nexa-scope .client-api-keys-summary p { margin:8px 0 0; font-size:12px; line-height:1.5; color:var(--muted-foreground); }
+.nexa-scope .client-api-base .client-api-credential { margin-top:14px; }
+.nexa-scope .client-api-base p code { color:var(--orange); overflow-wrap:anywhere; }
+.nexa-scope .client-api-credential { display:flex; align-items:center; gap:8px; min-width:0; }
+.nexa-scope .client-api-credential > code { flex:1; min-width:0; border:1px solid var(--line); background:var(--background); color:var(--orange); padding:10px 12px; border-radius:5px; font-size:12px; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nexa-scope .client-api-credential > button { height:38px; flex-shrink:0; padding-inline:12px; border-radius:5px; font-size:12px; }
+.nexa-scope .client-api-credential > button svg { width:14px; height:14px; }
+.nexa-scope .client-api-key-cards { display:grid; gap:12px; }
+.nexa-scope .client-api-key-card { padding:18px; border:1px solid var(--line); border-radius:7px; background:var(--paper); min-width:0; }
+.nexa-scope .client-api-key-title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.nexa-scope .client-api-key-title > div { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.nexa-scope .client-api-key-title h3 { font-size:15px; margin:0; }
+.nexa-scope .client-api-key-state { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:3px 9px; font-size:11px; color:var(--muted-foreground); }
+.nexa-scope .client-api-key-state > span { width:6px; height:6px; border-radius:50%; background:var(--client-dot-green); }
+.nexa-scope .client-api-primary-badge { color:var(--orange); background:var(--client-tint); border:1px solid var(--line); padding:3px 9px; border-radius:999px; font:600 10px/1.4 ui-monospace,monospace; }
+.nexa-scope .client-api-key-dates { display:flex; flex-wrap:wrap; gap:8px 20px; font:11px/1.5 ui-monospace,monospace; color:var(--muted-foreground); margin:12px 0; }
+.nexa-scope .client-api-key-details { display:flex; align-items:center; justify-content:space-between; gap:16px; border:1px solid var(--line); background:var(--background); border-radius:6px; padding:12px; }
+.nexa-scope .client-api-key-details strong { font-size:13px; }
+.nexa-scope .client-api-key-details p { margin:3px 0 0; font-size:12px; color:var(--muted-foreground); line-height:1.5; }
+.nexa-scope .client-api-key-details > svg { flex-shrink:0; color:var(--orange); }
+.nexa-scope .client-api-security-note { display:flex; align-items:flex-start; gap:10px; padding:16px; border:1px dashed var(--line); border-radius:6px; margin-top:10px; }
+.nexa-scope .client-api-security-note > svg { flex-shrink:0; color:var(--orange); }
+.nexa-scope .client-api-security-note strong { font-size:13px; }
+.nexa-scope .client-api-security-note p { font-size:12px; line-height:1.6; margin:5px 0 0; color:var(--muted-foreground); }
+@media(max-width:600px) {
+  .nexa-scope .client-api-keys .client-api-keys-heading { align-items:flex-start; flex-direction:column; }
+  .nexa-scope .client-api-keys-summary { grid-template-columns:1fr; }
+  .nexa-scope .client-api-key-count { border-right:0; border-bottom:1px solid var(--line); }
+  .nexa-scope .client-api-keys-summary > div { padding:16px; }
+  .nexa-scope .client-api-key-count strong { margin:10px 0; }
+  .nexa-scope .client-api-key-card { padding:14px; }
+  .nexa-scope .client-api-key-title { align-items:flex-start; }
+  .nexa-scope .client-api-credential { flex-wrap:wrap; }
+  .nexa-scope .client-api-credential > code { flex-basis:100%; }
+  .nexa-scope .client-api-credential > button { flex:1; }
+  .nexa-scope .client-api-key-dates { font-size:10px; }
+}
+@media(min-width:901px) {
+  .nexa-scope .client-workspace .client-dashboard { gap:30px; }
+  .nexa-scope .client-workspace .client-reference-greeting h2 { font-size:24px; }
+  .nexa-scope .client-workspace .client-reference-greeting p { font-size:14px; }
+  .nexa-scope .client-workspace .client-greeting-actions > :is(button,a) { min-height:36px; font-size:13px; }
+  .nexa-scope .client-primary-key > .client-section-heading { padding:24px 24px 0; }
+  .nexa-scope .client-primary-key-fields { padding:28px 24px 22px; gap:20px; }
+  .nexa-scope .client-primary-key-input { min-height:52px; }
+  .nexa-scope .client-primary-key-input code { font-size:14px; }
+  .nexa-scope .client-primary-key-input button { height:34px; font-size:12px; padding-inline:11px; }
+  .nexa-scope .client-primary-key-footer { padding:14px 22px; }
+  .nexa-scope .client-primary-key-footer :is(span,code,button) { font-size:12px; }
+  .nexa-scope .client-overview-summary > div { padding:24px 22px; }
+  .nexa-scope .client-overview-summary small { font-size:12px; }
+  .nexa-scope .client-overview-summary strong { font-size:28px; }
+  .nexa-scope .client-summary-today strong { font-size:36px; }
+  .nexa-scope .client-summary-ring { width:58px; height:58px; }
+  .nexa-scope .client-workspace .client-reference-charts > :is(.client-activity-chart,.client-model-period) { padding:24px 22px; height:520px; }
+  .nexa-scope .client-workspace .client-reference-charts .client-chart { height:320px; }
+  .nexa-scope .client-reference-charts .client-section-heading h2,.nexa-scope .client-reference-bottom h2 { font-size:17px; }
+  .nexa-scope .client-reference-charts .client-section-heading p { font-size:13px; }
+  .nexa-scope .client-reference-charts .client-workspace-range button { height:31px; font-size:12px; padding-inline:9px; }
+  .nexa-scope .client-reference-charts .client-model-period-head code { font-size:13px; }
+  .nexa-scope .client-reference-charts .client-model-period-head span,.nexa-scope .client-reference-charts .client-model-period-row small { font-size:12px; }
+  .nexa-scope .client-workspace .client-reference-bottom > .client-panel { min-height:265px; padding:24px 22px; }
+  .nexa-scope .client-reference-plan h3 { font-size:23px; }
+  .nexa-scope .client-reference-plan dl > div { padding:14px; }
+  .nexa-scope .client-reference-plan dt { font-size:11px; }
+  .nexa-scope .client-reference-plan dd { font-size:14px; }
+  .nexa-scope .client-reference-plan-actions button { font-size:12px; }
+  .nexa-scope .client-reference-shortcuts > button { min-height:82px; padding:18px 22px; }
+  .nexa-scope .client-reference-shortcuts strong { font-size:14px; }
+  .nexa-scope .client-reference-shortcuts small { font-size:12px; }
+  .nexa-scope .client-shortcut-icon { width:38px; height:38px; }
+}
+@media(max-width:1200px) { .nexa-scope .client-reference-greeting { flex-wrap:wrap; }.nexa-scope .client-summary-ring { display:none; }.nexa-scope .client-summary-today strong { font-size:26px; }.nexa-scope .client-reference-charts .client-section-heading { flex-wrap:wrap; } }
+@media(max-width:900px) { .nexa-scope .client-workspace .client-dashboard { width:calc(100% - 36px); padding:22px 0; }.nexa-scope .client-topbar-verified { display:none; }.nexa-scope .client-primary-key-fields { grid-template-columns:1fr; }.nexa-scope .client-primary-key-footer { flex-wrap:wrap; }.nexa-scope .client-overview-summary { grid-template-columns:1fr 1fr; }.nexa-scope .client-overview-summary > div:nth-child(3) { border-left:0; }.nexa-scope .client-overview-summary > div:nth-child(n+3) { border-top:1px solid var(--line); }.nexa-scope .client-reference-charts { grid-template-columns:1.4fr 1fr; }.nexa-scope .client-reference-bottom { grid-template-columns:1fr; } }
+@media(max-width:600px) { .nexa-scope .client-topbar-user,.nexa-scope .client-topbar-actions > :first-child { display:none; }.nexa-scope .client-workspace-topbar { padding:10px 14px; }.nexa-scope .client-topbar-actions > :is(button,a) { font-size:11px; padding-inline:8px; }.nexa-scope .client-workspace .client-reference-greeting { gap:16px; }.nexa-scope .client-greeting-actions { width:100%; }.nexa-scope .client-greeting-actions > button { flex:1; }.nexa-scope .client-primary-key > .client-section-heading { padding:16px 12px 0; }.nexa-scope .client-primary-key-fields { padding:20px 12px 14px; }.nexa-scope .client-primary-key-input { flex-wrap:wrap; }.nexa-scope .client-primary-key-input code { flex-basis:100%; padding:7px 6px; }.nexa-scope .client-primary-key-input button { flex:1; }.nexa-scope .client-primary-key-footer { padding:12px; }.nexa-scope .client-primary-key-footer > div { gap:8px; }.nexa-scope .client-overview-summary > div { padding:16px 12px; }.nexa-scope .client-summary-today strong { font-size:22px; }.nexa-scope .client-overview-summary strong { font-size:20px; }.nexa-scope .client-overview-summary small { font-size:10px; }.nexa-scope .client-reference-charts { grid-template-columns:1fr; }.nexa-scope .client-workspace .client-reference-charts > .client-activity-chart { height:380px; }.nexa-scope .client-workspace .client-reference-charts > .client-model-period { height:420px; }.nexa-scope .client-workspace .client-reference-charts .client-chart { height:240px; }.nexa-scope .client-reference-shortcuts { grid-template-columns:1fr; }.nexa-scope .client-reference-shortcuts > button + button { border-left:0; border-top:1px solid var(--line); }.nexa-scope .client-reference-plan h3 { font-size:18px; } }
+
+.nexa-scope .client-billing-reference { display:grid; gap:24px; }
+.nexa-scope .client-billing-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-radius:8px; background:var(--paper); margin:0; }
+.nexa-scope .client-billing-summary > div { padding:18px 20px; min-width:0; }
+.nexa-scope .client-billing-summary > div + div { border-left:1px solid var(--line); }
+.nexa-scope .client-billing-summary dt { text-transform:uppercase; font-size:11px; font-weight:600; color:var(--muted-foreground); }
+.nexa-scope .client-billing-summary dd { margin:6px 0 0; font:700 22px/1.4 ui-monospace,monospace; overflow-wrap:anywhere; }
+.nexa-scope .client-billing-history-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+.nexa-scope .client-billing-history-heading h3 { font-size:15px; font-weight:700; }
+.nexa-scope .client-billing-filters { display:flex; padding:3px; border:1px solid var(--line); border-radius:6px; gap:2px; }
+.nexa-scope .client-billing-filters button { height:28px; padding:0 10px; font-size:12px; color:var(--muted-foreground); border-radius:4px; }
+.nexa-scope .client-billing-filters button.is-active { background:var(--client-tint); color:var(--orange); }
+.nexa-scope .client-billing-table-wrap { overflow-x:auto; }
+.nexa-scope .client-billing-table { width:100%; border-collapse:collapse; text-align:left; }
+.nexa-scope .client-billing-table th { font-size:10px; font-weight:600; text-transform:uppercase; color:var(--muted-foreground); padding:0 6px 12px; }
+.nexa-scope .client-billing-table td { border-top:1px solid var(--line); padding:14px 6px; font-size:12px; }
+.nexa-scope .client-billing-table th:first-child { width:100px; }
+.nexa-scope .client-billing-table td:first-child { color:var(--muted-foreground); font:11px ui-monospace,monospace; white-space:nowrap; }
+.nexa-scope .client-billing-table td:nth-child(2) { width:56%; }
+.nexa-scope .client-billing-table td strong { display:block; font-size:13px; }
+.nexa-scope .client-billing-table td small { display:block; margin-top:4px; color:var(--muted-foreground); font:10px ui-monospace,monospace; }
+.nexa-scope .client-billing-table :is(th,td):nth-child(4) { text-align:right; white-space:nowrap; }
+.nexa-scope .client-billing-table td:nth-child(4) { font:700 12px ui-monospace,monospace; }
+.nexa-scope .client-billing-table :is(th,td):last-child { padding-left:14px; width:125px; }
+.nexa-scope .client-billing-reference .client-invoice-status { font-size:11px; font-weight:500; white-space:nowrap; }
+.nexa-scope .client-billing-reference .client-invoice-status i { width:6px; height:6px; border-radius:50%; background:currentColor; }
+.nexa-scope .client-billing-reference .client-invoice-status.is-bad { color:var(--destructive); background:color-mix(in oklab,var(--destructive) 10%,var(--paper)); }
+@media(max-width:600px) {
+  .nexa-scope .client-billing-reference { gap:18px; }
+  .nexa-scope .client-billing-summary { grid-template-columns:1fr; }
+  .nexa-scope .client-billing-summary > div { padding:14px 16px; }
+  .nexa-scope .client-billing-summary > div + div { border-left:0; border-top:1px solid var(--line); }
+  .nexa-scope .client-billing-summary dd { font-size:20px; }
+  .nexa-scope .client-billing-history-heading { flex-wrap:wrap; gap:12px; }
+  .nexa-scope .client-billing-table { min-width:620px; }
+}
+
+.nexa-scope .client-account-reference { width:min(780px,100%); gap:16px; }
+.nexa-scope .client-account-group-label { text-transform:uppercase; font:11px ui-monospace,monospace; color:var(--muted-foreground); margin:4px 0 -6px; }
+.nexa-scope .client-account-tags { display:flex; flex-wrap:wrap; gap:7px; margin:22px 0 18px; }
+.nexa-scope .client-account-tags > span { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:4px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted-foreground); }
+.nexa-scope .client-account-tags > span:first-child { font:11px ui-monospace,monospace; }
+.nexa-scope .client-account-tags > .is-verified { color:var(--success-text); background:color-mix(in oklab,var(--success-text) 10%,var(--paper)); }
+.nexa-scope .client-account-tags i { height:6px; width:6px; border-radius:50%; background:currentColor; }
+.nexa-scope .client-account-reference-rows { margin:18px 0; border-top:1px solid var(--line); }
+.nexa-scope .client-account-reference-rows > div { display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); }
+.nexa-scope .client-account-reference-rows dt { display:flex; align-items:center; gap:6px; color:var(--muted-foreground); font-size:13px; }
+.nexa-scope .client-account-reference-rows dt svg { width:14px; height:14px; flex-shrink:0; }
+.nexa-scope .client-account-reference-rows dd { margin:0; font-size:16px; font-weight:600; overflow-wrap:anywhere; }
+.nexa-scope .client-account-edit { display:grid; gap:10px; margin-top:20px; }
+.nexa-scope .client-account-edit label { font-size:13px; font-weight:600; }
+.nexa-scope .client-account-edit > div { display:flex; gap:10px; margin-top:8px; }
+.nexa-scope .client-account-connections { display:grid; gap:10px; margin-top:18px; }
+.nexa-scope .client-account-connections > div { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:15px 0; font-size:13px; }
+.nexa-scope .client-account-connections > div > span:first-child { display:flex; align-items:center; gap:10px; font-size:15px; }
+.nexa-scope .client-account-connections svg { width:18px; height:18px; }
+@media(max-width:600px) { .nexa-scope .client-account-reference-rows > div { grid-template-columns:85px minmax(0,1fr); gap:10px; }.nexa-scope .client-account-reference-rows dd { font-size:14px; }.nexa-scope .client-account-edit > div { flex-wrap:wrap; } }
+
+/* Tokens Pro: foto do login com véu escuro e texto branco */
+.nexa-scope .lg-aside::before { background: linear-gradient(90deg, oklch(0 0 0 / 0.55), oklch(0 0 0 / 0.25)); }
+.nexa-scope .lg-aside > p { color: #fff; text-shadow: 0 2px 14px oklch(0 0 0 / 0.6); }

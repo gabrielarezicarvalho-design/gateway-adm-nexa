@@ -13,9 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as MinhaChaveRouteImport } from './routes/minha-chave'
 import { Route as NexaCloudRouteImport } from './routes/nexa-cloud'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as ReembolsoRouteImport } from './routes/reembolso'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
@@ -43,6 +46,16 @@ const DocsRoute = DocsRouteImport.update({
   path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EntrarRoute = EntrarRouteImport.update({
+  id: '/entrar',
+  path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinhaChaveRoute = MinhaChaveRouteImport.update({
+  id: '/minha-chave',
+  path: '/minha-chave',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NexaCloudRoute = NexaCloudRouteImport.update({
   id: '/nexa-cloud',
   path: '/nexa-cloud',
@@ -56,6 +69,11 @@ const PlanosRoute = PlanosRouteImport.update({
 const ReembolsoRoute = ReembolsoRouteImport.update({
   id: '/reembolso',
   path: '/reembolso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatusRoute = StatusRouteImport.update({
@@ -99,9 +117,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/docs': typeof DocsRoute
+  '/entrar': typeof EntrarRoute
+  '/minha-chave': typeof MinhaChaveRoute
   '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
   '/reembolso': typeof ReembolsoRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/status': typeof StatusRoute
   '/termos': typeof TermosRoute
   '/chat': typeof AuthenticatedChatRoute
@@ -114,9 +135,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/docs': typeof DocsRoute
+  '/entrar': typeof EntrarRoute
+  '/minha-chave': typeof MinhaChaveRoute
   '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
   '/reembolso': typeof ReembolsoRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/status': typeof StatusRoute
   '/termos': typeof TermosRoute
   '/chat': typeof AuthenticatedChatRoute
@@ -131,9 +155,12 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/docs': typeof DocsRoute
+  '/entrar': typeof EntrarRoute
+  '/minha-chave': typeof MinhaChaveRoute
   '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
   '/reembolso': typeof ReembolsoRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/status': typeof StatusRoute
   '/termos': typeof TermosRoute
   '/_authenticated/chat': typeof AuthenticatedChatRoute
@@ -148,9 +175,12 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/docs'
+    | '/entrar'
+    | '/minha-chave'
     | '/nexa-cloud'
     | '/planos'
     | '/reembolso'
+    | '/reset-password'
     | '/status'
     | '/termos'
     | '/chat'
@@ -163,9 +193,12 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/docs'
+    | '/entrar'
+    | '/minha-chave'
     | '/nexa-cloud'
     | '/planos'
     | '/reembolso'
+    | '/reset-password'
     | '/status'
     | '/termos'
     | '/chat'
@@ -179,9 +212,12 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/docs'
+    | '/entrar'
+    | '/minha-chave'
     | '/nexa-cloud'
     | '/planos'
     | '/reembolso'
+    | '/reset-password'
     | '/status'
     | '/termos'
     | '/_authenticated/chat'
@@ -196,9 +232,12 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   DocsRoute: typeof DocsRoute
+  EntrarRoute: typeof EntrarRoute
+  MinhaChaveRoute: typeof MinhaChaveRoute
   NexaCloudRoute: typeof NexaCloudRoute
   PlanosRoute: typeof PlanosRoute
   ReembolsoRoute: typeof ReembolsoRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   StatusRoute: typeof StatusRoute
   TermosRoute: typeof TermosRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -235,6 +274,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/entrar': {
+      id: '/entrar'
+      path: '/entrar'
+      fullPath: '/entrar'
+      preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minha-chave': {
+      id: '/minha-chave'
+      path: '/minha-chave'
+      fullPath: '/minha-chave'
+      preLoaderRoute: typeof MinhaChaveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nexa-cloud': {
       id: '/nexa-cloud'
       path: '/nexa-cloud'
@@ -254,6 +307,13 @@ declare module '@tanstack/react-router' {
       path: '/reembolso'
       fullPath: '/reembolso'
       preLoaderRoute: typeof ReembolsoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/status': {
@@ -328,9 +388,12 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   DocsRoute: DocsRoute,
+  EntrarRoute: EntrarRoute,
+  MinhaChaveRoute: MinhaChaveRoute,
   NexaCloudRoute: NexaCloudRoute,
   PlanosRoute: PlanosRoute,
   ReembolsoRoute: ReembolsoRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   StatusRoute: StatusRoute,
   TermosRoute: TermosRoute,
   ApiChatRoute: ApiChatRoute,

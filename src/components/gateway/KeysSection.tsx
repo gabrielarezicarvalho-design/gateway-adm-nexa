@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Copy, KeyRound, RotateCcw, Ban, Trash2, Plus } from "lucide-react";
+import { Copy, KeyRound, RotateCcw, Ban, Trash2, Plus, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { createApiKey, resetApiKey, updateKeyLimit } from "@/lib/gateway.functions";
 import { GATEWAY_BASE_URL, GATEWAY_ORIGIN } from "@/lib/gateway-config";
@@ -98,6 +98,8 @@ export function KeysSection() {
   const [name, setName] = useState("");
   const [planCode, setPlanCode] = useState<KeyPlanCode | "">("");
   const [editingPlan, setEditingPlan] = useState<string | null>(null);
+  const [clientFor, setClientFor] = useState<string | null>(null);
+  const [clientEmail, setClientEmail] = useState("");
   const planKey = keys.find((key) => key.id === editingPlan);
   const [scopes, setScopes] = useState<string[]>(["chat", "models"]);
   const [rate, setRate] = useState(60);
@@ -164,10 +166,12 @@ export function KeysSection() {
                 {k.expires_at && ` · expira ${new Date(k.expires_at).toLocaleDateString("pt-BR")}`}
                 {` · ${keyPlanDailyLimit(k.plan_code) !== null ? `${keyPlanDailyLimit(k.plan_code)?.toLocaleString("pt-BR")} tokens/dia · renova à meia-noite de Brasília` : k.token_limit === null ? "sem limite de tokens" : `${k.token_limit.toLocaleString("pt-BR")} tokens de limite`}`}
               </span>
+              {k.client_email && <span className="block truncate text-xs text-muted-foreground">Cliente: {k.client_email}</span>}
               <span className="mt-1 block text-xs text-primary">Ver estatísticas →</span>
             </button>
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="outline" onClick={() => setEditingPlan(k.id)}>Plano</Button>
+              <Button size="sm" variant="outline" onClick={() => { setClientFor(k.id); setClientEmail(k.client_email ?? ""); }}><UserRound /> Cliente</Button>
               {k.plan_code === "tokens" && <Button size="sm" variant="outline" onClick={() => { setEditingLimit(k.id); setLimit(k.token_limit === null ? "" : String(k.token_limit)); }}>Limite de tokens</Button>}
               <Button size="sm" variant="outline" onClick={() => setConfirm({ type: "reset", id: k.id, name: k.name })}><RotateCcw /> Resetar</Button>
               {k.status === "active" && (
@@ -181,6 +185,19 @@ export function KeysSection() {
 
       {statisticsKey && <KeyStatisticsDialog key={statisticsKey.id} apiKey={statisticsKey} onClose={() => setStatisticsId(null)} />}
       {planKey && <KeyPlanDialog key={planKey.id} apiKey={planKey} onClose={() => setEditingPlan(null)} />}
+      <Dialog open={clientFor !== null} onOpenChange={(value) => { if (!value) setClientFor(null); }}>
+        <DialogContent><DialogHeader><DialogTitle>E-mail do cliente</DialogTitle><DialogDescription>O cliente que entrar em "Entrar" com este e-mail confirmado verá esta chave no painel dele. Em branco desliga a chave de qualquer cliente.</DialogDescription></DialogHeader>
+          <Input aria-label="E-mail do cliente" type="email" maxLength={254} value={clientEmail} onChange={(event) => setClientEmail(event.target.value)} placeholder="cliente@exemplo.com" />
+          <DialogFooter><Button onClick={async () => {
+            if (!clientFor) return;
+            const value = clientEmail.trim().toLowerCase();
+            if (value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) { toast.error("E-mail inválido."); return; }
+            const { error } = await supabase.from("api_keys").update({ client_email: value || null }).eq("id", clientFor);
+            if (error) { toast.error("Não foi possível salvar o e-mail."); return; }
+            setClientFor(null); refresh(); toast.success(value ? "Chave ligada ao cliente" : "Chave desligada do cliente");
+          }}>Salvar</Button></DialogFooter>
+        </DialogContent>
+      </Dialog>
       <Dialog open={editingLimit !== null} onOpenChange={(value) => { if (!value) setEditingLimit(null); }}>
         <DialogContent><DialogHeader><DialogTitle>Limite de tokens da chave</DialogTitle><DialogDescription>Limite total acumulado. Em branco mantém a chave sem limite. A última resposta e chamadas já em andamento podem ultrapassar o saldo; novas chamadas são bloqueadas quando ele esgota.</DialogDescription></DialogHeader><Input aria-label="Limite total de tokens" type="number" min={0} step={1} value={limit} onChange={(event) => setLimit(event.target.value)} placeholder="Sem limite" /><TokenPresets value={limit} onPick={setLimit} /><DialogFooter><Button onClick={async () => { if (!editingLimit) return; try { await saveLimit({ data: { id: editingLimit, tokenLimit: limit.trim() ? Number(limit) : null } }); setEditingLimit(null); refresh(); toast.success("Limite salvo"); } catch { toast.error("Não foi possível salvar o limite."); } }}>Salvar limite</Button></DialogFooter></DialogContent>
       </Dialog>

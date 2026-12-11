@@ -191,6 +191,7 @@ export type Database = {
       api_keys: {
         Row: {
           allowed_models: string[]
+          client_email: string | null
           created_at: string
           expires_at: string | null
           id: string
@@ -211,6 +212,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           allowed_models?: string[]
+          client_email?: string | null
           created_at?: string
           expires_at?: string | null
           id?: string
@@ -230,6 +232,7 @@ export type Database = {
         }
         Update: {
           allowed_models?: string[]
+          client_email?: string | null
           created_at?: string
           expires_at?: string | null
           id?: string
