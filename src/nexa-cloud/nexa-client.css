@@ -1207,3 +1207,18 @@
 .nexa-scope .cu-today { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
 @media (max-width:1200px) { .nexa-scope .cu-top { grid-template-columns:repeat(3,minmax(0,1fr)); } .nexa-scope .cu-stats { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 @media (max-width:860px) { .nexa-scope .cu-grid, .nexa-scope .cu-three, .nexa-scope .cu-today { grid-template-columns:1fr; } .nexa-scope .cu-top, .nexa-scope .cu-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .nexa-scope .cu-triple { grid-template-columns:1fr; } .nexa-scope .cu-triple > div + div { border-left:0; border-top:1px solid var(--line); } }
+
+/* Model cards in the reference layout */
+.nexa-scope .client-models-featured { background:color-mix(in oklab,var(--orange) 9%,var(--paper)); border-color:color-mix(in oklab,var(--orange) 45%,var(--line)); }
+.nexa-scope .client-models-badge { justify-self:start; padding:6px 10px; border:1px solid color-mix(in oklab,var(--orange) 40%,var(--line)); border-radius:4px; background:color-mix(in oklab,var(--orange) 8%,transparent); font-size:13px; }
+.nexa-scope .client-models-symbol { width:48px; height:48px; background:color-mix(in oklab,var(--paper) 70%,#000); }
+.nexa-scope .client-models-symbol img { width:28px; height:28px; object-fit:contain; }
+.nexa-scope .client-models-symbol img.is-gpt { filter:brightness(0) invert(1); }
+.nexa-scope .client-models-facts { gap:10px; border:0; }
+.nexa-scope .client-models-facts > div, .nexa-scope .client-models-facts > div + div { padding:16px; border:1px solid var(--line); border-radius:4px; background:color-mix(in oklab,var(--paper) 80%,#000); }
+.nexa-scope .client-models-facts strong { font-size:24px; font-weight:700; color:var(--orange); }
+.nexa-scope .client-models-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+.nexa-scope .client-models-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.nexa-scope .client-models-ref { flex-shrink:0; padding:6px 10px; font-size:12px; color:var(--orange); border:1px solid color-mix(in oklab,var(--orange) 40%,var(--line)); border-radius:4px; background:color-mix(in oklab,var(--orange) 10%,transparent); }
+.nexa-scope .client-models-tags span { padding:4px 8px; border:1px solid var(--line); border-radius:4px; color:var(--foreground); font-size:12px; }
+@media (max-width:480px){ .nexa-scope .client-models-actions { grid-template-columns:1fr; } .nexa-scope .client-models-card-head { flex-wrap:wrap; } }
