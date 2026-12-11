@@ -29,8 +29,8 @@ export function AccessSection() {
       {keys.length === 0 && <Empty text="Crie uma chave para configurar acessos." />}
       {keys.map((k) => (
         <div key={k.id} className="terminal-card space-y-4 p-4">
-          <div className="flex items-center justify-between">
-            <span className="font-medium">{k.name}</span>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+            <span className="min-w-0 break-words font-medium">{k.name}</span>
             <span className="font-mono text-xs text-muted-foreground">{k.key_prefix}…</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -61,7 +61,7 @@ export function AccessSection() {
                   const on = k.allowed_models.includes(m);
                   return (
                     <button key={m} onClick={() => update(k.id, { allowed_models: on ? k.allowed_models.filter((x) => x !== m) : [...k.allowed_models, m] })}>
-                      <Badge variant={on ? "default" : "outline"} className="font-mono">{m}</Badge>
+                      <Badge variant={on ? "default" : "outline"} className="max-w-full whitespace-normal break-all font-mono">{m}</Badge>
                     </button>
                   );
                 })}

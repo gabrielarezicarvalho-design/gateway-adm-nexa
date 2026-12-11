@@ -139,7 +139,7 @@ export function KeysSection() {
 
   return (
     <section className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-display text-xl font-semibold">Chaves de API</h2>
           <p className="text-sm text-muted-foreground">Crie, resete e revogue as chaves do seu gateway.</p>
@@ -154,7 +154,7 @@ export function KeysSection() {
             <KeyRound className="hidden size-5 text-primary md:block" />
             <button type="button" aria-label={`Ver estatísticas de ${k.name}`} onClick={() => setStatisticsId(k.id)} className="min-w-0 flex-1 cursor-pointer rounded-md text-left transition-colors hover:bg-muted/30 focus-visible:outline-2 focus-visible:outline-ring">
               <span className="flex flex-wrap items-center gap-2">
-                <span className="font-medium">{k.name}</span>
+                <span className="min-w-0 break-words font-medium">{k.name}</span>
                 <Badge variant={k.status === "active" ? "default" : "destructive"}>{k.status === "active" ? "ativa" : "revogada"}</Badge>
                 <Badge variant="outline">{keyPlanLabel(k.plan_code)}</Badge>
               </span>
@@ -199,7 +199,7 @@ export function KeysSection() {
                 </label>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-2"><Label>Limite (req/min)</Label><Input type="number" min={1} value={rate} onChange={(e) => setRate(Number(e.target.value))} /></div>
               <div className="space-y-2"><Label>Expira em</Label><Input type="date" value={expires} onChange={(e) => setExpires(e.target.value)} /></div>
             </div>

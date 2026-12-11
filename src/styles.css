@@ -164,6 +164,19 @@
   color: var(--primary-foreground); background-color: var(--primary); border-color: var(--primary);
 }
 
+/* Keep administrative content contained; wide tables scroll inside their frame. */
+.panel-mobile main > section,
+.panel-mobile .terminal-card { min-width: 0; }
+@media (max-width: 639px) {
+  .panel-mobile input,
+  .panel-mobile textarea,
+  [role="dialog"] input,
+  [role="dialog"] textarea { font-size: 16px; }
+  .panel-mobile button[data-slot="button"] { min-height: 40px; }
+  .panel-mobile .terminal-card > p { overflow-wrap: anywhere; }
+  [role="dialog"] { overscroll-behavior: contain; }
+}
+
 @keyframes client-panel-enter {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }

@@ -42,7 +42,8 @@ export function CombosSection() {
   function move(list: ComboMember[], i: number, d: number) {
     const next = [...list];
     const [item] = next.splice(i, 1);
-    next.splice(i + d, 0, item!);
+    if (!item) return next;
+    next.splice(i + d, 0, item);
     return next;
   }
   async function save() {
@@ -66,11 +67,11 @@ export function CombosSection() {
     <ol className="space-y-1">
       {list.map((m, i) => (
         <li key={`${m.connection_id}|${m.model}`} className="flex items-center gap-2 rounded bg-muted/40 px-2 py-1 font-mono text-xs">
-          <span className="w-5 text-muted-foreground">{i + 1}.</span>
+          <span className="w-5 shrink-0 text-muted-foreground">{i + 1}.</span>
           <span className="min-w-0 flex-1 truncate">{m.model} <span className="text-muted-foreground">· {connName(m.connection_id)}</span></span>
-          <Button size="icon" variant="ghost" className="size-7" aria-label="Subir" disabled={i === 0} onClick={() => onChange(move(list, i, -1))}><ArrowUp /></Button>
-          <Button size="icon" variant="ghost" className="size-7" aria-label="Descer" disabled={i === list.length - 1} onClick={() => onChange(move(list, i, 1))}><ArrowDown /></Button>
-          <Button size="icon" variant="ghost" className="size-7" aria-label="Tirar do combo" onClick={() => onChange(list.filter((_, j) => j !== i))}><X /></Button>
+          <Button size="icon" variant="ghost" className="size-9 shrink-0 sm:size-7" aria-label="Subir" disabled={i === 0} onClick={() => onChange(move(list, i, -1))}><ArrowUp /></Button>
+          <Button size="icon" variant="ghost" className="size-9 shrink-0 sm:size-7" aria-label="Descer" disabled={i === list.length - 1} onClick={() => onChange(move(list, i, 1))}><ArrowDown /></Button>
+          <Button size="icon" variant="ghost" className="size-9 shrink-0 sm:size-7" aria-label="Tirar do combo" onClick={() => onChange(list.filter((_, j) => j !== i))}><X /></Button>
         </li>
       ))}
     </ol>
@@ -81,7 +82,7 @@ export function CombosSection() {
       {conns.filter((c) => c.models.length > 0).map((c) => (
         <div key={c.id} className="rounded border p-2">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="text-xs font-medium">{c.name} <span className="text-muted-foreground">({c.models.length})</span></span>
+            <span className="min-w-0 break-words text-xs font-medium">{c.name} <span className="text-muted-foreground">({c.models.length})</span></span>
             <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => onAll(c.id, c.models)}>Todos</Button>
           </div>
           <ul className="grid gap-1 sm:grid-cols-2">
@@ -90,7 +91,7 @@ export function CombosSection() {
               return (
                 <li key={m}>
                   <button type="button" onClick={() => onToggle(c.id, m)} aria-pressed={on}
-                    className={`w-full truncate rounded px-2 py-1 text-left font-mono text-xs ${on ? "bg-primary/15 text-primary" : "bg-muted/40 text-muted-foreground"}`}>
+                    className={`min-h-10 w-full truncate rounded px-2 py-2 text-left font-mono text-xs ${on ? "bg-primary/15 text-primary" : "bg-muted/40 text-muted-foreground"}`}>
                     {m}
                   </button>
                 </li>
@@ -119,8 +120,8 @@ export function CombosSection() {
         const list = comboMembers(c.members);
         return (
           <div key={c.id} className="terminal-card space-y-3 p-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono font-medium">{c.name} <span className="text-xs text-muted-foreground">({list.length} modelos)</span></span>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+              <span className="min-w-0 break-all font-mono font-medium">{c.name} <span className="text-xs text-muted-foreground">({list.length} modelos)</span></span>
               <div className="flex items-center gap-2">
                 <Switch checked={c.enabled} onCheckedChange={(v) => update(c.id, { enabled: v })} aria-label="Ativar combo" />
                 <Button size="icon" variant="ghost" aria-label="Apagar combo" onClick={() => remove(c.id)}><Trash2 /></Button>

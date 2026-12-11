@@ -52,7 +52,7 @@ export function ClientConfig() {
           const active = target === t.id;
           return (
             <button key={t.id} type="button" role="tab" aria-selected={active} onClick={() => setTarget(t.id)}
-              className={cn("flex min-w-0 items-center gap-3 rounded-lg border p-3 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+              className={cn("flex min-w-0 items-center gap-2 rounded-lg border p-2 text-left text-xs sm:gap-3 sm:p-3 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring",
                 active ? "border-primary bg-primary/10 text-foreground" : "bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground")}>
               <span className={cn("grid size-9 shrink-0 place-items-center rounded-md", active ? "bg-primary text-primary-foreground" : "bg-muted")}><Icon className="size-4" /></span>
               <span className="min-w-0 truncate font-medium">{t.label}</span>
@@ -61,13 +61,13 @@ export function ClientConfig() {
         })}
       </div>
 
-      <div className="overflow-hidden rounded-xl border bg-card">
+      <div className="min-w-0 overflow-hidden rounded-lg border bg-card">
         <div className="flex flex-wrap items-center gap-2 border-b p-4">
           <Select value={model} onValueChange={setSelection} disabled={!models.length}>
             <SelectTrigger aria-label="Modelo do cliente" className="w-full min-w-0 md:w-64"><SelectValue placeholder="Nenhum combo disponível" /></SelectTrigger>
             <SelectContent>{models.map((id) => <SelectItem key={id} value={id}>{id}</SelectItem>)}</SelectContent>
           </Select>
-          <div className="flex w-full flex-wrap gap-2 md:ml-auto md:w-auto">
+          <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:flex-wrap md:ml-auto md:w-auto">
             <Button variant="outline" disabled={!model} onClick={() => copy(script)}><Copy /> Copiar comandos</Button>
             <Button disabled={!model} onClick={() => copy(setupTutorial(target, GATEWAY_BASE_URL, model), "Tutorial copiado para enviar ao cliente")}><Send /> Copiar tutorial</Button>
           </div>

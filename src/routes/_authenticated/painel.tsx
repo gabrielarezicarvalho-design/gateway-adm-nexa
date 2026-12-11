@@ -16,6 +16,7 @@ import { PasswordChange } from "@/components/gateway/PasswordChange";
 import { TokenUsageCard } from "@/components/gateway/TokenUsageCard";
 import { AccountActivityCard } from "@/components/gateway/AccountActivityCard";
 import { PanelChat } from "@/components/gateway/PanelChat";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -66,31 +67,31 @@ function Painel() {
   ];
 
   return (
-    <div className="grid-bg min-h-screen">
+    <div className="panel-mobile grid-bg min-h-screen min-w-0">
       <header className="sticky top-0 z-10 border-b bg-background/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <span className="font-display text-lg font-bold">Tokens<span className="text-primary">/</span>Gateway</span>
-          <div className="flex items-center gap-3">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-3 sm:flex sm:justify-between sm:px-4">
+          <span className="min-w-0 truncate font-display text-base font-bold sm:text-lg">Tokens<span className="text-primary">/</span>Gateway</span>
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <span className="hidden font-mono text-xs text-muted-foreground sm:inline">{user.email}</span>
             <PasswordChange />
             <Button size="sm" variant="ghost" onClick={logout}><LogOut /> Sair</Button>
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
+      <main className="mx-auto min-w-0 max-w-6xl space-y-5 px-3 py-4 sm:space-y-6 sm:px-4 sm:py-6">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {stats.map((s) => (
-            <div key={s.label} className="terminal-card px-4 pb-4 pt-10">
-              <p className="font-mono text-5xl font-bold text-primary">{s.value}</p>
+            <div key={s.label} className="terminal-card min-w-0 px-4 pb-4 pt-6 sm:pt-10">
+              <p className="break-words font-mono text-3xl font-bold text-primary sm:text-5xl">{s.value}</p>
               <p className="text-xs text-muted-foreground">{s.label}</p>
             </div>
           ))}
-          <TokenUsageCard userId={user.id} />
+          <div className="col-span-2 min-w-0 md:col-span-1"><TokenUsageCard userId={user.id} /></div>
         </div>
         <AccountActivityCard userId={user.id} onManage={() => setTab("keys")} />
-        <nav className="-mx-4 flex gap-1 overflow-x-auto px-4">
+        <nav aria-label="Abas do painel" className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-1">
           {TABS.map((t) => (
-            <Button variant="ghost" key={t.id} onClick={() => setTab(t.id)} aria-pressed={tab === t.id} className={`tab-pill ${tab === t.id ? "tab-pill-active" : ""}`}>
+            <Button variant="ghost" key={t.id} onClick={() => setTab(t.id)} aria-pressed={tab === t.id} className={cn("tab-pill h-16 min-w-0 flex-col justify-center gap-1 rounded-md px-1 py-2 text-[11px] sm:h-auto sm:flex-row sm:rounded-full sm:px-3 sm:text-xs", tab === t.id && "tab-pill-active")}>
               <t.icon className="size-4" /> {t.label}
             </Button>
           ))}

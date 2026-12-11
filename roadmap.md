@@ -1,3 +1,7 @@
+# Painel no celular
+- [x] Ajustar navegação, resumos, abas e formulários para telas estreitas, preservando dados e regras.
+- [x] Verificar as nove abas em 320, 390, 768 e 1580 px sem transbordamento; criar e reler uma chave temporária em Chaves, Acessos e Estatísticas. Conferir edição de conexão sem expor credenciais; 20 testes passaram. Conferência com conta de teste, não com a conta do dono; registros e acesso temporários removidos.
+
 # Logs do painel
 - [x] Refinar visual e efeitos ao vivo; capturar fornecedor, cache informado, duração e status reais por tentativa de membro do combo, sem estimar histórico. Separar HTTP recebido do resultado da transmissão.
 - [x] Validar quatro chamadas reais com JSON e SSE, duração/status e releitura no painel; cache ausente preservado como desconhecido. Privacidade entre contas e celular sem transbordamento verificados; dados temporários removidos; 51 testes direcionados passaram.

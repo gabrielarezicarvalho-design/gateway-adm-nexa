@@ -29,12 +29,12 @@ export function ConnectedIps({ keys }: ConnectedIpsProps) {
         : (
           <div className="grid gap-2">
             {ips.map((r) => (
-              <div key={r.id} className="terminal-card grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-3">
+              <div key={r.id} className="terminal-card grid min-w-0 grid-cols-1 items-center gap-2 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-3">
                 <div className="min-w-0">
                   <p className="truncate font-mono text-sm">{r.ip}</p>
                   <p className="truncate text-xs text-muted-foreground">{name(r.api_key_id)} · desde {fmt.format(new Date(r.first_seen_at))}</p>
                 </div>
-                <div className="text-right text-xs text-muted-foreground">
+                <div className="border-t pt-2 text-xs text-muted-foreground sm:border-t-0 sm:pt-0 sm:text-right">
                   <p className="font-mono text-foreground">{r.requests_count} chamadas</p>
                   <p>último uso {fmt.format(new Date(r.last_seen_at))}</p>
                 </div>

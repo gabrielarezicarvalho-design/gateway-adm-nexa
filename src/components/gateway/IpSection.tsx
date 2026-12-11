@@ -46,11 +46,11 @@ export function IpSection() {
       <div className="terminal-card grid gap-2 p-4 md:grid-cols-[1fr_auto_auto_1fr_auto]">
         <Input placeholder="192.168.0.1 ou 10.0.0.0/24" value={ip} onChange={(e) => setIp(e.target.value)} className="font-mono" />
         <Select value={type} onValueChange={setType}>
-          <SelectTrigger className="md:w-32"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-full min-w-0 md:w-32"><SelectValue /></SelectTrigger>
           <SelectContent><SelectItem value="allow">Liberar</SelectItem><SelectItem value="block">Bloquear</SelectItem></SelectContent>
         </Select>
         <Select value={keyId} onValueChange={setKeyId}>
-          <SelectTrigger className="md:w-40"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-full min-w-0 md:w-40"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Todas as chaves</SelectItem>
             {keys.map((k) => <SelectItem key={k.id} value={k.id}>{k.name}</SelectItem>)}
@@ -64,10 +64,10 @@ export function IpSection() {
       {rules.length === 0 && <Empty text="Nenhuma regra de IP." />}
       <div className="grid gap-2">
         {rules.map((r) => (
-          <div key={r.id} className="terminal-card flex items-center gap-3 p-3">
+          <div key={r.id} className="terminal-card flex flex-wrap items-center gap-3 p-3">
             <Badge variant={r.rule_type === "allow" ? "default" : "destructive"}>{r.rule_type === "allow" ? "liberado" : "bloqueado"}</Badge>
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-sm">{r.ip}</p>
+              <p className="break-all font-mono text-sm">{r.ip}</p>
               <p className="truncate text-xs text-muted-foreground">
                 {r.api_key_id ? keys.find((k) => k.id === r.api_key_id)?.name ?? "chave" : "todas as chaves"}{r.note && ` · ${r.note}`}
               </p>

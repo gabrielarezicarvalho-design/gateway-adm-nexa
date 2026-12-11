@@ -81,14 +81,14 @@ export function ChatSession({
       textarea.current?.focus();
   }, [busy, threadId]);
   return (
-    <section className="flex h-[620px] min-w-0 flex-col px-4 pb-5 sm:px-8 md:h-[680px] lg:px-12">
+    <section className="flex h-[75dvh] min-h-[480px] min-w-0 flex-col px-3 pb-3 sm:h-[620px] sm:px-8 sm:pb-5 md:h-[680px] lg:px-12">
       <div className="flex min-h-16 items-center justify-between gap-3 border-b">
       <Select
         value={selected?.value ?? ""}
         onValueChange={setSelection}
         disabled={busy || !options.length}
       >
-        <SelectTrigger aria-label="Modelo" className="h-9 max-w-full border-0 bg-transparent text-sm shadow-none sm:w-auto">
+        <SelectTrigger aria-label="Modelo" className="h-11 w-full min-w-0 max-w-full border-0 bg-transparent text-sm shadow-none sm:w-auto">
           <SelectValue placeholder="Nenhum modelo em uma conexão ativa" />
         </SelectTrigger>
         <SelectContent>
@@ -176,7 +176,7 @@ export function ChatSession({
           ref={textarea}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="min-h-20 px-5 pt-5 text-base"
+          className="min-h-20 px-3 pt-3 text-base sm:px-5 sm:pt-5"
           placeholder="Como posso ajudar você?"
           aria-label="Mensagem de teste"
           autoFocus

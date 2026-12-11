@@ -74,7 +74,7 @@ export function ConnectionsSection() {
 
   return (
     <section className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-display text-xl font-semibold">Conexões</h2>
           <p className="text-sm text-muted-foreground">Servidores que o gateway encaminha as requisições.</p>
@@ -87,11 +87,11 @@ export function ConnectionsSection() {
           <div key={c.id} className="terminal-card flex flex-col gap-3 p-4 md:flex-row md:items-center">
             <Plug className="hidden size-5 text-primary md:block" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2"><span className="font-medium">{c.name}</span><Badge variant={color(c.status)}>{c.status}</Badge></div>
+              <div className="flex min-w-0 flex-wrap items-center gap-2"><span className="break-words font-medium">{c.name}</span><Badge variant={color(c.status)}>{c.status}</Badge></div>
               <p className="truncate font-mono text-xs text-muted-foreground">{c.base_url}</p>
               <p className="text-xs text-muted-foreground">{c.models.length} {usesComboCatalog(c) ? "combos" : "modelos"}{c.last_checked_at && ` · verificado ${new Date(c.last_checked_at).toLocaleString("pt-BR")}`}</p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button size="icon" variant="outline" aria-label={`Editar ${c.name}`} title="Editar conexão" onClick={() => { setEditingId(c.id); setForm({ name: c.name, base_url: c.base_url, api_key: "" }); setOpen(true); }}><Pencil /></Button>
               <Switch checked={c.enabled} aria-label="Ativa" onCheckedChange={async (v) => { await supabase.from("connections").update({ enabled: v }).eq("id", c.id); refresh(); }} />
               <Button size="sm" variant="outline" disabled={busy === c.id} onClick={() => run(c.id)}><RefreshCw className={busy === c.id ? "animate-spin" : ""} /> Testar</Button>
