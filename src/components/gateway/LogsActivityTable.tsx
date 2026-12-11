@@ -10,7 +10,7 @@ export interface LogsActivityTableProps extends ComponentProps<"section"> {
 
 const number = (value: number | null) => value === null ? "—" : value.toLocaleString("pt-BR");
 export function LogsActivityTable({ activity, className, ...props }: LogsActivityTableProps) {
-  return <section className={cn("min-w-0 border-t pt-5", className)} {...props}>
+  return <section className={cn("terminal-card min-w-0 p-4 sm:p-6", className)} {...props}>
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h3 className="text-sm font-semibold">Chamadas recentes</h3>
       <span className="font-mono text-[11px] text-muted-foreground">atualiza a cada 5 s</span>
