@@ -3,6 +3,8 @@ export const EN_AUTH_CHECKOUT: Record<string, string> = {
   // Sign in
   "Entrar": "Sign in",
   "Crie sua conta para receber e acompanhar suas chaves TOKENS PRO.": "Create your account to receive and track your TOKENS PRO keys.",
+  "Criar sua conta para receber e acompanhar": "Create your account to receive and track",
+  "Suas chaves Tokens Pro.": "your TOKENS PRO keys.",
   "Suas chaves, planos e consumo ficam nesta conta.": "Your keys, plans and usage live in this account.",
   "Nome": "Name",
   "E-mail": "Email",

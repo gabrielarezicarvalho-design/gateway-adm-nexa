@@ -64,7 +64,7 @@ export function ClientLogin() {
       <Link to="/nexa-cloud" className="lg-brand"><img src={logo} alt="" width={26} height={26} />TOKENS <em>PRO</em></Link>
       <div className="lg-form">
         <h1>{create ? "Criar conta" : "Bem-vindo de volta"}</h1>
-        <p className="lg-sub">{create ? "Crie sua conta para receber e acompanhar suas chaves Tokens Pro." : "Suas chaves, planos e consumo ficam nesta conta."}</p>
+        <p className="lg-sub">{create ? <>Criar sua conta para receber e acompanhar<br />Suas chaves Tokens Pro.</> : "Suas chaves, planos e consumo ficam nesta conta."}</p>
         <form onSubmit={submit}>
           {create && <label>Nome<input required maxLength={100} autoComplete="name" placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} /></label>}
           <label>E-mail<input type="email" required maxLength={254} autoComplete="email" placeholder="voce@exemplo.com" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
