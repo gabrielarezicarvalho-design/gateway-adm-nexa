@@ -1,13 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TokenPackageCard } from "@/components/gateway/TokenPackageCard";
-import { cn } from "@/lib/utils";
-import {
-  COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, PLAN_TABS, PLANS_CONTACT_URL, TOKEN_PLANS,
-  type MonthlyPlan, type PlanTab, type TokenPlan,
-} from "@/lib/plans";
+import { PlansCatalog } from "@/components/gateway/PlansCatalog";
+import { PLANS_CONTACT_URL } from "@/lib/plans";
 
 export const Route = createFileRoute("/planos")({
   head: () => ({
@@ -24,7 +19,6 @@ export const Route = createFileRoute("/planos")({
 });
 
 function PlansPage() {
-  const [tab, setTab] = useState<PlanTab>("tokens");
   return (
     <main className="grid-bg min-h-screen px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-6xl">
@@ -39,21 +33,7 @@ function PlansPage() {
           </h1>
           <p className="mt-3 text-muted-foreground">Escolha seu acesso. Cada plano inclui os modelos indicados no seu card.</p>
         </header>
-        <div role="tablist" aria-label="Tipos de plano" className="mx-auto mt-8 flex w-fit flex-wrap justify-center gap-1 rounded-full border bg-card p-1">
-          {PLAN_TABS.map((t) => (
-            <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-              className={cn("rounded-full px-5 py-2 font-mono text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring",
-                tab === t.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <div key={tab} className="client-panel-enter mt-8">
-          {tab === "tokens" && <TokenGrid plans={TOKEN_PLANS} unit="de tokens" />}
-          {tab === "combo" && <TokenGrid plans={COMBO_PLANS} unit="de acesso" />}
-          {tab === "mensal" && <MonthlyGrid plans={MONTHLY_PLANS} />}
-          {tab === "gpt" && <MonthlyGrid plans={GPT_PLANS} />}
-        </div>
+        <PlansCatalog />
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs text-muted-foreground">
           Planos mensais Claude e GPT: 30 dias a partir da emissão da chave. Pro, Max, Enterprise e Teams têm a quantidade diária de tokens indicada em cada plano. Combo 5x e 20x: limite diário de tokens, renovado à meia-noite (horário de Brasília).
         </p>
@@ -65,18 +45,3 @@ function PlansPage() {
   );
 }
 
-function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
-  return (
-    <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3 lg:gap-6" : "mx-auto max-w-[584px] sm:gap-6", unit === "de tokens" && "mx-auto max-w-[820px]")}>
-      {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
-    </div>
-  );
-}
-
-function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
-  return (
-    <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-      {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
-    </div>
-  );
-}

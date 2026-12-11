@@ -1,1 +1,2 @@
 - Replica of the former Nexa Cloud homepage, rebranded to Tokens Pro with the shared site logo, served at /nexa-cloud; all CSS is scoped under .nexa-scope with a Tokens Pro theme override at the end of nexa-cloud.css. Buy buttons go to /planos (no PIX/auth copy). Why: identical look without leaking styles or duplicating payments.
+- /nexa-cloud shows our own plan catalog via the shared PlansCatalog and live counters from public aggregate-only getSiteStats. Why: one price source; no private per-key data.
