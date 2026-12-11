@@ -704,6 +704,7 @@ export type Database = {
     Functions: {
       authorize_gateway_request: {
         Args: {
+          p_acquire_slot?: boolean
           p_hash: string
           p_ip?: string
           p_model?: string

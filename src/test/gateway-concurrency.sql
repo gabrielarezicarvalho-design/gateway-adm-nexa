@@ -13,6 +13,8 @@ BEGIN
   INSERT INTO public.api_keys (id, user_id, name, key_hash, key_prefix, scopes, plan_code, rate_limit, max_concurrent)
   VALUES (test_key_id, owner_id, 'TESTE CONCORRENCIA - REMOVER', test_hash, 'sk-nx-test', ARRAY['chat','models'], 'tokens', 15, 5);
 
+  result := public.authorize_gateway_request(test_hash, 'models', 'claude-haiku-5-5', null, true);
+  IF result->>'status' <> '200' OR result ? 'lease_id' AND result->>'lease_id' IS NOT NULL THEN RAISE EXCEPTION 'Catálogo não deveria ocupar vaga: %', result; END IF;
   FOR i IN 1..5 LOOP
     result := public.authorize_gateway_request(test_hash, 'chat', 'claude-haiku-5-5', null, true);
     IF result->>'status' <> '200' THEN RAISE EXCEPTION 'Chamada % deveria passar: %', i, result; END IF;
