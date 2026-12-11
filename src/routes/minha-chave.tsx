@@ -13,6 +13,7 @@ export const Route = createFileRoute("/minha-chave")({
     { property: "og:title", content: "Meu painel — Tokens Pro" },
     { property: "og:description", content: "Suas chaves, planos e consumo de API em um só lugar." },
     { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
     { name: "robots", content: "noindex" },
   ] }),
   component: MinhaChave,

@@ -1059,3 +1059,80 @@
 .nexa-scope .client-workspace-sidebar .client-workspace-quota small,.nexa-scope .client-workspace-sidebar .client-workspace-quota strong { color:var(--sidebar-muted); }
 .nexa-scope .client-workspace-sidebar .client-workspace-quota strong { color:var(--foreground); }
 .nexa-scope .client-workspace-sidebar .client-workspace-profile strong { color:var(--foreground); }
+
+/* Complete client sections: shared dark Tokens Pro tokens, reference composition. */
+.nexa-scope .client-models-page { display:grid; gap:20px; min-width:0; }
+.nexa-scope .client-models-heading,.nexa-scope .client-models-controls,.nexa-scope .client-models-filters { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.nexa-scope .client-models-heading h2 { font-size:24px; margin:8px 0; }
+.nexa-scope .client-models-heading p,.nexa-scope .client-models-unit { font-size:13px; color:var(--muted-foreground); line-height:1.6; }
+.nexa-scope .client-models-eyebrow { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--orange); }
+.nexa-scope .client-models-key,.nexa-scope .client-model-choice { display:grid; gap:8px; font-size:12px; color:var(--muted-foreground); max-width:100%; }
+.nexa-scope .client-models-page select,.nexa-scope .client-model-choice select { background:var(--paper); color:var(--foreground); border:1px solid var(--line); border-radius:6px; min-height:38px; padding:8px 12px; max-width:100%; }
+.nexa-scope .client-models-showcase { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; }
+.nexa-scope :is(.client-models-featured,.client-models-ranking,.client-models-card,.client-models-detail) { background:color-mix(in oklab,var(--paper) 88%,transparent); border:1px solid var(--line); border-radius:8px; padding:22px; min-width:0; }
+.nexa-scope .client-models-featured { display:grid; gap:20px; border-color:color-mix(in oklab,var(--orange) 38%,var(--line)); }
+.nexa-scope .client-models-badge,.nexa-scope .client-models-tags span { display:inline-flex; align-items:center; gap:6px; color:var(--orange); font-size:11px; }
+.nexa-scope .client-models-name { display:flex; gap:12px; align-items:center; min-width:0; }
+.nexa-scope .client-models-name > div { min-width:0; }
+.nexa-scope .client-models-name h3 { font-size:18px; line-height:1.5; overflow-wrap:anywhere; }
+.nexa-scope .client-models-name code,.nexa-scope .client-models-detail code { color:var(--muted-foreground); font-size:12px; overflow-wrap:anywhere; }
+.nexa-scope .client-models-symbol { display:grid; place-items:center; width:42px; height:42px; flex-shrink:0; background:var(--client-tint); color:var(--orange); border:1px solid var(--line); border-radius:8px; }
+.nexa-scope .client-models-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.nexa-scope .client-models-facts > div { display:grid; gap:6px; padding:18px 0; min-width:0; }
+.nexa-scope .client-models-facts > div + div { border-left:1px solid var(--line); padding-left:16px; }
+.nexa-scope .client-models-facts :is(small,span) { color:var(--muted-foreground); font-size:11px; line-height:1.6; }
+.nexa-scope .client-models-facts strong { font-size:17px; }
+.nexa-scope .client-models-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.nexa-scope .client-models-ranking-title { display:flex; align-items:center; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+.nexa-scope .client-models-ranking-title > svg { color:var(--orange); flex-shrink:0; }
+.nexa-scope .client-models-ranking-title h3 { font-size:16px; }
+.nexa-scope .client-models-ranking-title p { color:var(--muted-foreground); font-size:12px; margin-top:5px; }
+.nexa-scope .client-models-rank-row { display:flex; width:100%; height:auto; min-height:64px; gap:10px; text-align:left; justify-content:flex-start; border-bottom:1px solid var(--line); border-radius:0; padding:14px 0; }
+.nexa-scope .client-models-rank-number { color:var(--muted-foreground); width:18px; flex-shrink:0; }
+.nexa-scope .client-models-rank-title { display:grid; gap:4px; flex:1; min-width:0; }
+.nexa-scope .client-models-rank-title strong { font-size:13px; white-space:normal; overflow-wrap:anywhere; }
+.nexa-scope .client-models-rank-title small { color:var(--muted-foreground); font-size:11px; }
+.nexa-scope .client-models-rank-access { font-size:11px; color:var(--orange); }
+.nexa-scope .client-models-search { display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:6px; background:var(--paper); padding:0 10px; flex:1; min-width:0; }
+.nexa-scope .client-models-search input { border:0; box-shadow:none; min-width:0; }
+.nexa-scope .client-models-filters { justify-content:flex-start; }
+.nexa-scope .client-models-filters .is-active { color:var(--orange); background:var(--client-tint); border-color:var(--orange); }
+.nexa-scope .client-models-filters > span { color:var(--muted-foreground); font-size:12px; margin-left:auto; }
+.nexa-scope .client-models-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.nexa-scope .client-models-card { display:grid; gap:18px; }
+.nexa-scope .client-models-card h3 { font-size:16px; }
+.nexa-scope .client-models-tags { display:flex; flex-wrap:wrap; gap:12px; }
+.nexa-scope .client-models-card footer { display:flex; align-items:center; justify-content:space-between; }
+.nexa-scope .client-models-detail { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+.nexa-scope .client-models-detail > div { min-width:0; }
+.nexa-scope .client-models-detail > div:last-child { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.nexa-scope .client-api { display:grid; gap:18px; }
+.nexa-scope .client-api .client-terminal-tabs { flex-wrap:wrap; min-width:0; }
+.nexa-scope .client-api .client-terminal-tabs button { white-space:normal; height:auto; min-height:34px; }
+.nexa-scope .client-setup-instructions { padding:16px 20px; border-bottom:1px solid var(--line); font-size:12px; color:var(--client-terminal-muted); display:grid; gap:7px; }
+.nexa-scope .client-setup-command { display:flex; gap:12px; align-items:center; padding:12px 20px; border-bottom:1px solid var(--line); min-width:0; }
+.nexa-scope .client-setup-command:last-child { border:0; }
+.nexa-scope .client-setup-command > span { flex-shrink:0; width:42px; font-size:11px; color:var(--client-terminal-muted); }
+.nexa-scope .client-setup-command :is(code,pre) { flex:1; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; color:var(--client-terminal-fg); }
+.nexa-scope .client-setup-command > button { flex-shrink:0; color:var(--client-terminal-fg); }
+.nexa-scope .client-plan-models-head { flex-wrap:wrap; }
+.nexa-scope .client-plan-models-head > span { font-size:12px; color:var(--muted-foreground); margin-left:auto; }
+.nexa-scope .client-plan-models-grid button { min-width:0; height:auto; white-space:normal; text-align:left; }
+.nexa-scope .client-plan-models-grid button > span { min-width:0; }
+.nexa-scope .client-plan-models-grid :is(strong,small) { overflow-wrap:anywhere; }
+.nexa-scope .client-plan-hero-keyrow code { overflow-wrap:anywhere; }
+.nexa-scope .client-account-reference .client-panel { width:100%; }
+.nexa-scope .client-account-edit input { background:var(--background); border-color:var(--line); color:var(--foreground); }
+@media(max-width:1100px) { .nexa-scope .client-models-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:760px) {
+  .nexa-scope .client-models-showcase,.nexa-scope .client-models-grid { grid-template-columns:1fr; }
+  .nexa-scope :is(.client-models-featured,.client-models-ranking,.client-models-card,.client-models-detail) { padding:16px; }
+  .nexa-scope .client-models-controls { align-items:stretch; }
+  .nexa-scope .client-models-search { flex-basis:100%; }
+  .nexa-scope .client-models-key { width:100%; }
+  .nexa-scope .client-api .client-terminal-bar { align-items:flex-start; gap:8px; }
+  .nexa-scope .client-api .client-terminal-dots { display:none; }
+  .nexa-scope .client-setup-command { padding:12px; gap:6px; }
+  .nexa-scope .client-setup-command > span { width:34px; }
+  .nexa-scope .client-account-tags { gap:5px; }
+}

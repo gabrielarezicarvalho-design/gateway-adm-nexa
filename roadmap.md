@@ -1,3 +1,7 @@
+# Fidelidade das abas do cliente ao Remix
+- [x] Completar Modelos, Chaves de API, Configuração, Seu plano e Conta com os cartões do Remix, mantendo cores, dados reais e proteção das credenciais. Tarifas não disponíveis permanecem não informadas; compra e recarga vão ao WhatsApp, sem copiar PIX ou reset pago.
+- [x] Conferir as cinco abas autenticadas em 1580, 390 e 320 px sem transbordamento, selecionar modelos por chave, copiar URL e salvar/reler cadastro com conta temporária; 204 testes passaram e os registros de teste foram removidos.
+
 # Limite simultâneo do Nader Habid
 - [x] Aplicar somente à chave do Nader o máximo de 5 chamadas simultâneas, mantendo 15 requisições por minuto e os demais clientes sem limite simultâneo.
 - [x] Liberar a vaga no encerramento ou cancelamento em todos os protocolos públicos; sexta chamada recusada no banco e pelo endereço público da prévia com HTTP 429. Suíte completa: 194 testes. Compatibilidade com a versão publicada verificada; campo editável incluído em Acessos.

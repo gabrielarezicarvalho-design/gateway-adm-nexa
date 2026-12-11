@@ -3,7 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, ArrowUpRight, Braces, Gauge, Info, KeyRound, Layers, Menu, PlugZap, RefreshCw, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Braces, Gauge, Info, KeyRound, Menu, PlugZap, RefreshCw, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { getClientDashboard } from "@/lib/client-dashboard.functions";
@@ -11,7 +11,12 @@ import { fillDays } from "@/lib/client-dashboard";
 import { GATEWAY_BASE_URL } from "@/lib/gateway-config";
 import { LanguageToggle } from "@/nexa-cloud/components/LanguageToggle";
 import { ACCOUNT_SECTIONS, ClientSidebar, SECTIONS } from "./ClientSidebar";
-import { AccountPanel, ApiPanel, brDate, compact, format, KeysPanel, ModelList, STATUS_LABEL, SupportPanel, Sparkline, UsageChart, useCopy } from "./ClientPanels";
+import { brDate, compact, format, ModelList, STATUS_LABEL, SupportPanel, Sparkline, UsageChart, useCopy } from "./ClientPanels";
+import { ClientModelsPanel } from "./ClientModelsPanel";
+import { ClientKeysPanel } from "./ClientKeysPanel";
+import { ClientConfigurationPanel } from "./ClientConfigurationPanel";
+import { ClientPlanPanel } from "./ClientPlanPanel";
+import { ClientAccountPanel } from "./ClientAccountPanel";
 
 const LABELS: Record<string, string> = Object.fromEntries([...SECTIONS, ...ACCOUNT_SECTIONS].map((s) => [s.id, s.label]));
 
@@ -36,7 +41,6 @@ export function ClientDashboard({ user }: { user: User }) {
   const weekTokens = week.reduce((s, d) => s + d.tokens, 0);
   const todayTokens = week.at(-1)?.tokens ?? 0;
   const daysLeft = main?.expiresAt ? Math.max(0, Math.ceil((Date.parse(main.expiresAt) - Date.now()) / 864e5)) : null;
-  const models = [...new Set(active.flatMap((k) => k.models))];
   const today = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "long" });
 
   return <div className="client-page client-workspace">
@@ -86,28 +90,11 @@ export function ClientDashboard({ user }: { user: User }) {
 
             {tab === "uso" && <section className="client-section"><div className="client-section-heading"><div><h2>Histórico de uso</h2><p>Últimos 30 dias · {format(month.reduce((s, d) => s + d.tokens, 0))} tokens</p></div><Button variant="outline" size="sm" onClick={() => void refetch()} disabled={isFetching}><RefreshCw className={isFetching ? "animate-spin" : undefined} />Atualizar</Button></div><UsageChart days={month} height={300} /><h3 style={{ marginTop: 24 }}>Por modelo</h3><ModelList rows={data.modelUsage} /></section>}
 
-            {tab === "modelos" && <section className="client-section"><div className="client-section-heading"><div><h2>Modelos do seu plano</h2><p>Clique para copiar o comando /model.</p></div><Layers size={20} /></div>
-              {models.length ? <div className="client-plan-models-grid">{models.map((m) => <button type="button" key={m} onClick={() => void copy(`/model ${m}`, `m-${m}`)}><span><strong>{m}</strong><small>{copied === `m-${m}` ? "Comando copiado!" : `/model ${m}`}</small></span></button>)}</div> : <div className="client-empty">Nenhum modelo liberado no momento.</div>}</section>}
-
-            {tab === "chaves" && <KeysPanel keys={keys} />}
-            {tab === "api" && <ApiPanel model={models.find((m) => m === "claude-sonnet-5-5") ?? models[0]} />}
-
-            {tab === "plano" && <section className="client-section"><div className="client-section-heading"><div><h2>Seu plano</h2><p>Limites e validade da sua chave</p></div><Button variant="link" asChild><Link to="/planos">Ver planos <ArrowUpRight /></Link></Button></div>
-              <article className="client-plan-reference"><small>Plano atual</small>
-                <div className="client-plan-reference-title"><h3>{main?.planLabel ?? "Sem plano"}</h3><span className="client-badge">{main ? STATUS_LABEL[main.status] : "Sem plano"}</span></div>
-                <dl className="client-plan-reference-facts">
-                  <div><dt>Válido até</dt><dd>{main?.expiresAt ? brDate(main.expiresAt) : "—"}</dd></div>
-                  <div><dt>Dias restantes</dt><dd>{daysLeft != null ? `${daysLeft} ${daysLeft === 1 ? "dia" : "dias"}` : "—"}</dd></div>
-                  <div><dt>{main?.daily ? "Limite diário" : "Tokens do plano"}</dt><dd>{main?.limit != null ? `${compact(main.limit)}${main.daily ? " por dia" : " de tokens"}` : "Uso livre no plano"}</dd></div>
-                  <div><dt>{main?.daily ? "Usado hoje" : "Usado"}</dt><dd>{format(main?.used ?? 0)}</dd></div>
-                </dl>
-                {main?.limit != null && <progress className="business-progress" value={Math.min(main.used, main.limit)} max={main.limit || 1} aria-label="Consumo do plano" />}
-                <div className="client-plan-reference-actions"><Button className="client-primary" asChild><Link to="/planos">Renovar ou trocar de plano</Link></Button><Button variant="outline" onClick={() => select("modelos")}>Ver modelos liberados</Button></div>
-              </article>
-              {main?.daily && <p className="client-info-band"><Info size={15} />O limite diário renova à meia-noite, horário de Brasília.</p>}
-            </section>}
-
-            {tab === "conta" && <AccountPanel name={name} email={data.email} verified={data.verified} onLogout={() => void logout()} />}
+            {tab === "modelos" && <ClientModelsPanel keys={keys} />}
+            {tab === "chaves" && <ClientKeysPanel keys={keys} />}
+            {tab === "api" && <ClientConfigurationPanel keys={keys} />}
+            {tab === "plano" && <ClientPlanPanel keys={keys} refreshing={isFetching} onRefresh={() => void refetch()} />}
+            {tab === "conta" && <ClientAccountPanel user={user} name={name} email={data.email} keyStatus={main ? STATUS_LABEL[main.status] : "Sem chave"} onLogout={() => void logout()} />}
             {tab === "suporte" && <SupportPanel />}
           </>}
         <footer className="client-footer"><span className="client-footer-copy">© 2026 TOKENS PRO. Todos os direitos reservados.</span><nav className="client-footer-nav"><Link to="/termos">Termos de uso</Link><Link to="/reembolso">Reembolso</Link></nav><small className="client-footer-credit">Desenvolvido pela Nexa Pro</small></footer>
