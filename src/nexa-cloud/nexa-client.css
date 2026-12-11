@@ -1223,3 +1223,4 @@
 .nexa-scope .client-models-tags span { padding:4px 8px; border:1px solid var(--line); border-radius:4px; color:var(--foreground); font-size:12px; }
 @media (max-width:480px){ .nexa-scope .client-models-actions { grid-template-columns:1fr; } .nexa-scope .client-models-card-head { flex-wrap:wrap; } }
 .nexa-scope .client-section > .client-plan-consumption-heading { margin:8px 0 -4px; }
+.nexa-scope .client-plan-consumption, .nexa-scope .client-plan-consumption { min-height:0; padding-bottom:20px; }
