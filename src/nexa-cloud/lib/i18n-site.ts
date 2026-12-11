@@ -146,6 +146,8 @@ export const EN_SITE: Record<string, string> = {
  "Configure Assistente de código": "Set up code assistant",
  "Configure Assistente de IA": "Set up AI assistant",
  "Copiar": "Copy",
+ "Mostrar": "Show",
+ "Ocultar": "Hide",
  "Configuração do OpenAI Codex CLI/app com a Responses API da TOKENS PRO.": "Setting up the OpenAI Codex CLI/app with the TOKENS PRO Responses API.",
  "Garantia de 3 dias": "3-day guarantee",
  "Você tem 3 dias de garantia, contados a partir da compra, se tiver usado menos de 50% dos tokens. Dentro dessas condições, seu dinheiro volta inteiro, sem pergunta.": "You have a 3-day guarantee, counted from the purchase, if you have used less than 50% of the tokens. Under these conditions, you get your money back in full, no questions asked.",

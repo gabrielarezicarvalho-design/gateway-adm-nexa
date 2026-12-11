@@ -912,9 +912,10 @@
 .nexa-scope .client-api-base .client-api-credential { margin-top:14px; }
 .nexa-scope .client-api-base p code { color:var(--orange); overflow-wrap:anywhere; }
 .nexa-scope .client-api-credential { display:flex; align-items:center; gap:8px; min-width:0; }
-.nexa-scope .client-api-credential > code { flex:1; min-width:0; border:1px solid var(--line); background:var(--background); color:var(--orange); padding:10px 12px; border-radius:5px; font-size:12px; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.nexa-scope .client-api-credential > button { height:38px; flex-shrink:0; padding-inline:12px; border-radius:5px; font-size:12px; }
+.nexa-scope .client-api-credential > code { flex:1; min-width:0; border:1px solid var(--line); background:var(--background); color:var(--orange); padding:7px 12px; border-radius:5px; font-size:12px; line-height:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nexa-scope .client-api-credential > button { height:32px; flex-shrink:0; padding-inline:12px; border-radius:5px; font-size:12px; }
 .nexa-scope .client-api-credential > button svg { width:14px; height:14px; }
+.nexa-scope .client-api-key-partial { margin:8px 0 0; font-size:11px; line-height:1.5; color:var(--muted-foreground); }
 .nexa-scope .client-api-key-cards { display:grid; gap:12px; }
 .nexa-scope .client-api-key-card { padding:18px; border:1px solid var(--line); border-radius:7px; background:var(--paper); min-width:0; }
 .nexa-scope .client-api-key-title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
