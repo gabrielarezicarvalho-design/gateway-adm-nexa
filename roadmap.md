@@ -8,6 +8,7 @@
 - [ ] Publicar a captura dos Logs para as novas chamadas no domínio dos clientes; depende de publicação.
 - [x] Substituir Apelidos por Logs com mapa de conexões, fornecedores e tabela no tema do site, usando apenas dados existentes.
 - [x] Verificar abertura autenticada com 37 registros reais, atualização manual, computador e celular sem transbordamento; 3 testes passaram e build OK. Campos sem histórico permanecem indisponíveis.
+- [x] Tirar o scroll horizontal de dentro do card Ao vivo no celular: mapa em coluna única que cabe na largura do card até 767 px, mapa original com o hub ao centro a partir de 768 px. Medido sem scroll interno em 320, 390, 480, 768 e 1580 px; 7 testes de registro passaram e build OK. Dados fictícios removidos.
 
 # Aplicação real dos planos
 - [x] Conferir e aplicar Max na chave indicada, sem trocar a credencial ou apagar consumo.
