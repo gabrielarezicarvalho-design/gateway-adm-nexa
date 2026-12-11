@@ -198,6 +198,7 @@ export type Database = {
           key_hash: string
           key_prefix: string
           last_used_at: string | null
+          max_concurrent: number | null
           name: string
           plan_code: string
           rate_limit: number
@@ -217,6 +218,7 @@ export type Database = {
           key_hash: string
           key_prefix: string
           last_used_at?: string | null
+          max_concurrent?: number | null
           name: string
           plan_code?: string
           rate_limit?: number
@@ -235,6 +237,7 @@ export type Database = {
           key_hash?: string
           key_prefix?: string
           last_used_at?: string | null
+          max_concurrent?: number | null
           name?: string
           plan_code?: string
           rate_limit?: number
@@ -375,6 +378,39 @@ export type Database = {
             foreignKeyName: "gateway_rate_windows_api_key_id_fkey"
             columns: ["api_key_id"]
             isOneToOne: true
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gateway_request_leases: {
+        Row: {
+          api_key_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          api_key_id: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          api_key_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gateway_request_leases_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
             referencedRelation: "api_keys"
             referencedColumns: ["id"]
           },
@@ -711,6 +747,10 @@ export type Database = {
           p_total: number
           p_user_id: string
         }
+        Returns: undefined
+      }
+      release_gateway_request_slot: {
+        Args: { p_key_id: string; p_lease_id: string }
         Returns: undefined
       }
     }

@@ -11,6 +11,23 @@ import { keyBalanceSchema } from "./key-balance";
 import { modelsForKeyPlan } from "./key-plans";
 import { observeRequestLog, requestMetrics } from "./request-log";
 import { startRequestLog, finishRequestLog } from "./request-log.server";
+import { releaseRequestSlot } from "./request-slot.server";
+
+function releaseBodyOnCancel(body: ReadableStream<Uint8Array>, release: () => Promise<void>) {
+  const reader = body.getReader();
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const chunk = await reader.read();
+        if (chunk.done) controller.close();
+        else controller.enqueue(chunk.value);
+      } catch (error) { controller.error(error); }
+    },
+    async cancel(reason) {
+      try { await reader.cancel(reason); } finally { await release(); }
+    },
+  });
+}
 
 export const gatewayHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -55,10 +72,10 @@ export async function handleGateway(request: Request, path: string) {
   // Only the hosting edge's canonical header is trusted; never x-forwarded-for.
   const ip = request.headers.get("cf-connecting-ip");
   const { data, error } = await publicDb.rpc("authorize_gateway_request", {
-    p_hash: hash, p_scope: op.scope, ...(body?.model ? { p_model: body.model } : {}), ...(ip ? { p_ip: ip } : {}),
+    p_hash: hash, p_scope: op.scope, p_acquire_slot: true, ...(body?.model ? { p_model: body.model } : {}), ...(ip ? { p_ip: ip } : {}),
   });
   if (error || !data || typeof data !== "object" || Array.isArray(data)) return fail("Gateway indisponível.", 503);
-  const auth = data as { status?: number; message?: string; id?: string; user_id?: string; allowed_models?: string[]; balance?: unknown };
+  const auth = data as { status?: number; message?: string; id?: string; user_id?: string; allowed_models?: string[]; balance?: unknown; lease_id?: string };
   if (auth.status !== 200 || !auth.user_id) return fail(auth.message ?? "Acesso não autorizado.", auth.status ?? 401);
   const ownerId = auth.user_id;
   if (path === "v1/usage") {
@@ -69,6 +86,13 @@ export async function handleGateway(request: Request, path: string) {
   // Privileged access starts only after the credential and all key policies passed.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   if (!auth.id) return fail("Gateway indisponível.", 503);
+  const leaseId = typeof auth.lease_id === "string" ? auth.lease_id : null;
+  let slotReleased = false;
+  const releaseSlot = async () => {
+    if (slotReleased) return;
+    slotReleased = true;
+    await releaseRequestSlot(leaseId, auth.id ?? null);
+  };
   // Record which IP used the key; failures must never block the client request.
   if (ip) {
     const { error: ipError } = await supabaseAdmin.rpc("record_api_key_ip", { p_key_id: auth.id, p_user_id: ownerId, p_ip: ip });
@@ -76,21 +100,21 @@ export async function handleGateway(request: Request, path: string) {
   }
   const { data: keyPlan, error: keyPlanError } = await supabaseAdmin.from("api_keys")
     .select("plan_code,name").eq("id", auth.id).eq("user_id", ownerId).single();
-  if (keyPlanError || !keyPlan) return fail("Gateway indisponível.", 503);
+  if (keyPlanError || !keyPlan) { await releaseSlot(); return fail("Gateway indisponível.", 503); }
   const { data: connections, error: connError } = await supabaseAdmin.from("connections")
     .select("id, name, base_url, api_key, models").eq("user_id", auth.user_id).eq("enabled", true).order("created_at");
   const { data: combos, error: comboError } = await supabaseAdmin.from("model_combos")
     .select("id, name, enabled, members, rotate").eq("user_id", auth.user_id).eq("enabled", true);
-  if (connError || comboError) return fail("Gateway indisponível.", 503);
+  if (connError || comboError) { await releaseSlot(); return fail("Gateway indisponível.", 503); }
   const permitted = modelsForKeyPlan(keyPlan.plan_code, combos ?? []);
   const planCombos = (combos ?? []).filter((combo) => permitted.includes(combo.name));
   if (op.scope === "models") return Response.json(clientModelCatalog(planCombos, auth.allowed_models ?? []), { headers: gatewayHeaders });
-  if (!body) return fail("Requisição inválida.", 400);
-  if (!permitted.includes(body.model)) return fail("Modelo não incluído no plano desta chave.", 403);
+  if (!body) { await releaseSlot(); return fail("Requisição inválida.", 400); }
+  if (!permitted.includes(body.model)) { await releaseSlot(); return fail("Modelo não incluído no plano desta chave.", 403); }
   const combo = clientCombo(planCombos, body.model);
-  if (!combo) return fail("Use um combo disponível para esta chave.", 404);
+  if (!combo) { await releaseSlot(); return fail("Use um combo disponível para esta chave.", 404); }
   let targets = comboTargets(combo, connections ?? []);
-  if (!targets.length) return fail("O combo não tem modelos ativos.", 404);
+  if (!targets.length) { await releaseSlot(); return fail("O combo não tem modelos ativos.", 404); }
   // previous_response_id is stored by one provider only, so those continuations keep the saved order.
   const continuesStoredResponse = !!body && typeof (body as { previous_response_id?: unknown }).previous_response_id === "string";
   if (combo.rotate && targets.length > 1 && !continuesStoredResponse) {
@@ -130,7 +154,7 @@ export async function handleGateway(request: Request, path: string) {
     catch (e) {
       clearTimeout(timer);
       await finish(request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502);
-      if (request.signal.aborted) return fail("Requisição interrompida.", 499);
+      if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); }
       if (slow.signal.aborted) { console.warn("combo fallback", { combo: combo?.name, model, reason: "timeout" }); lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
       console.error("gateway upstream fetch failed", e instanceof Error ? e.message : e);
       lastFail = fail("Não foi possível conectar ao provedor.", 502); continue;
@@ -156,11 +180,12 @@ export async function handleGateway(request: Request, path: string) {
       try {
         let text: string;
         try { text = await upstream.text(); }
-        catch { clearTimeout(timer); await finish(request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502); if (request.signal.aborted) return fail("Requisição interrompida.", 499); lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
+        catch { clearTimeout(timer); await finish(request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502); if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); } lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
         clearTimeout(timer);
         const message = parseAnthropicMessage(text);
         await finish(upstream.status, requestMetrics(message));
         await recordTokenUsage(ownerId, extractTokenUsage(message), auth.id, combo.name);
+        await releaseSlot();
         return Response.json(message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
       } catch {
         await finish(502);
@@ -170,10 +195,14 @@ export async function handleGateway(request: Request, path: string) {
       }
     }
     const isOpenAIStream = op.upstream === "/chat/completions" && upstream.body && (upstream.headers.get("content-type") ?? "").includes("event-stream");
-    const logged = upstream.body ? observeRequestLog(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), finish, upstream.status) : null;
-    if (!logged) await finish(upstream.status);
+    const logged = upstream.body ? observeRequestLog(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), async (status, metrics) => {
+      try { await finish(status, metrics); } finally { await releaseSlot(); }
+    }, upstream.status) : null;
+    if (!logged) { await finish(upstream.status); await releaseSlot(); }
     const tracked = logged && path !== "v1/messages/count_tokens" ? observeTokenUsage(logged, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, auth.id, combo.name)) : logged;
-    return new Response(isOpenAIStream && tracked ? keepOpenAIChunks(tracked) : tracked, { status: upstream.status, headers: responseHeaders });
+    const responseBody = isOpenAIStream && tracked ? keepOpenAIChunks(tracked) : tracked;
+    return new Response(leaseId && responseBody ? releaseBodyOnCancel(responseBody, releaseSlot) : responseBody, { status: upstream.status, headers: responseHeaders });
   }
+  await releaseSlot();
   return lastFail;
 }

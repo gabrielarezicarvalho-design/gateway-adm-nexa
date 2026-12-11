@@ -48,6 +48,13 @@ export function AccessSection() {
               Limite req/min
               <Input type="number" min={1} defaultValue={k.rate_limit} className="h-8 w-24" onBlur={(e) => Number(e.target.value) !== k.rate_limit && update(k.id, { rate_limit: Number(e.target.value) })} />
             </label>
+            <label className="flex items-center justify-between gap-2 rounded-md bg-muted/40 px-3 py-2 text-sm">
+              Máx. simultâneas
+              <Input aria-label={`Máximo de chamadas simultâneas de ${k.name}`} type="number" min={1} placeholder="Sem limite" defaultValue={k.max_concurrent ?? ""} className="h-8 w-24" onBlur={(e) => {
+                const next = e.target.value.trim() === "" ? null : Number(e.target.value);
+                if (next !== k.max_concurrent) update(k.id, { max_concurrent: next });
+              }} />
+            </label>
           </div>
           <div>
             <p className="mb-2 text-sm text-muted-foreground">

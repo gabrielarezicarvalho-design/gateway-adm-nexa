@@ -1,3 +1,7 @@
+# Limite simultâneo do Nader Habid
+- [x] Aplicar somente à chave do Nader o máximo de 5 chamadas simultâneas, mantendo 15 requisições por minuto e os demais clientes sem limite simultâneo.
+- [ ] Liberar a vaga no encerramento ou cancelamento em todos os protocolos públicos, testar a sexta chamada e verificar o campo no painel.
+
 # Painel no celular
 - [x] Ajustar navegação, resumos, abas e formulários para telas estreitas, preservando dados e regras.
 - [x] Verificar as nove abas em 320, 390, 768 e 1580 px sem transbordamento; criar e reler uma chave temporária em Chaves, Acessos e Estatísticas. Conferir edição de conexão sem expor credenciais; 20 testes passaram. Conferência com conta de teste, não com a conta do dono; registros e acesso temporários removidos.
