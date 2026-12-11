@@ -1250,4 +1250,5 @@
 .client-model-option { display:flex; align-items:center; gap:10px; }
 .client-model-option .client-models-symbol { display:grid; place-items:center; flex-shrink:0; background:color-mix(in oklab,var(--muted) 80%,#000); border:1px solid var(--border); width:24px; height:24px; min-width:24px; border-radius:6px; }
 .client-model-option .client-models-symbol img { width:15px; height:15px; }
+.client-model-option .client-models-symbol img.is-gpt { filter:brightness(0) invert(1); }
 .client-model-option .client-models-symbol svg { width:13px; height:13px; }
