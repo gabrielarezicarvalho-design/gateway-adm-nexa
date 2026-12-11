@@ -1113,12 +1113,23 @@
 .nexa-scope .client-api { display:grid; gap:18px; }
 .nexa-scope .client-api .client-terminal-tabs { flex-wrap:wrap; min-width:0; }
 .nexa-scope .client-api .client-terminal-tabs button { white-space:normal; height:auto; min-height:34px; }
-.nexa-scope .client-setup-instructions { padding:16px 20px; border-bottom:1px solid var(--line); font-size:12px; color:var(--client-terminal-muted); display:grid; gap:7px; }
-.nexa-scope .client-setup-command { display:flex; gap:12px; align-items:center; padding:12px 20px; border-bottom:1px solid var(--line); min-width:0; }
-.nexa-scope .client-setup-command:last-child { border:0; }
-.nexa-scope .client-setup-command > span { flex-shrink:0; width:42px; font-size:11px; color:var(--client-terminal-muted); }
-.nexa-scope .client-setup-command :is(code,pre) { flex:1; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; color:var(--client-terminal-fg); }
-.nexa-scope .client-setup-command > button { flex-shrink:0; color:var(--client-terminal-fg); }
+.nexa-scope .client-setup-instructions { margin:0; padding:14px 18px; border-bottom:1px solid var(--line); font-size:12px; color:var(--client-terminal-muted); display:grid; gap:8px; list-style:none; }
+.nexa-scope .client-setup-instructions li { display:flex; gap:9px; align-items:flex-start; }
+.nexa-scope .client-setup-instructions li > span { flex-shrink:0; display:grid; place-items:center; width:17px; height:17px; margin-top:1px; border-radius:50%; background:color-mix(in oklab, var(--client-terminal-fg) 10%, transparent); color:var(--client-terminal-fg); font-size:10px; font-weight:700; }
+.nexa-scope .client-setup-commands { padding:8px 10px 12px; }
+.nexa-scope .client-setup-commands-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:2px 8px 8px; }
+.nexa-scope .client-setup-commands-head > span { font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--client-terminal-muted); }
+.nexa-scope .client-setup-command { display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border-radius:9px; min-width:0; }
+.nexa-scope .client-setup-command + .client-setup-command { margin-top:2px; }
+.nexa-scope .client-setup-command:hover { background:color-mix(in oklab, var(--client-terminal-fg) 6%, transparent); }
+.nexa-scope .client-setup-step { flex-shrink:0; display:grid; place-items:center; width:20px; height:20px; margin-top:1px; border-radius:50%; border:1px solid color-mix(in oklab, var(--client-terminal-fg) 20%, transparent); color:var(--client-terminal-muted); font-size:10px; font-weight:700; }
+.nexa-scope .client-setup-prompt { flex-shrink:0; margin-top:1px; color:var(--client-terminal-ok); font-size:12px; font-weight:700; user-select:none; }
+.nexa-scope .client-setup-command :is(code,pre) { flex:1; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; line-height:1.6; color:var(--client-terminal-fg); }
+.nexa-scope .client-setup-key { background:color-mix(in oklab, var(--client-terminal-accent) 20%, transparent); color:var(--client-terminal-accent); border-radius:4px; padding:0 4px; }
+.nexa-scope .client-setup-command > button { flex-shrink:0; color:var(--client-terminal-muted); }
+.nexa-scope .client-setup-command > button:hover { color:var(--client-terminal-fg); }
+.nexa-scope .client-setup-command.is-file { margin:14px 18px 16px; padding:12px 14px; align-items:center; border:1px solid color-mix(in oklab, var(--client-terminal-fg) 12%, transparent); border-radius:10px; background:color-mix(in oklab, var(--client-terminal-fg) 4%, transparent); }
+.nexa-scope .client-setup-command.is-file :is(code,pre) { font-size:12px; line-height:1.7; }
 .nexa-scope .client-plan-models-head { flex-wrap:wrap; }
 .nexa-scope .client-plan-models-head > span { font-size:12px; color:var(--muted-foreground); margin-left:auto; }
 .nexa-scope .client-plan-models-grid button { min-width:0; height:auto; white-space:normal; text-align:left; }
@@ -1136,8 +1147,9 @@
   .nexa-scope .client-models-key { width:100%; }
   .nexa-scope .client-api .client-terminal-bar { align-items:flex-start; gap:8px; }
   .nexa-scope .client-api .client-terminal-dots { display:none; }
-  .nexa-scope .client-setup-command { padding:12px; gap:6px; }
-  .nexa-scope .client-setup-command > span { width:34px; }
+  .nexa-scope .client-setup-commands { padding:6px 6px 10px; }
+  .nexa-scope .client-setup-command { padding:9px 8px; gap:7px; }
+  .nexa-scope .client-setup-command.is-file { margin:12px 12px 14px; padding:10px 12px; }
   .nexa-scope .client-account-tags { gap:5px; }
 }
 

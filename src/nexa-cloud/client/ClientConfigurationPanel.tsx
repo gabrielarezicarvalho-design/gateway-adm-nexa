@@ -4,12 +4,17 @@ import { BookOpen, Check, Copy, KeyRound, PlugZap, Rocket, Terminal } from "luci
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { GATEWAY_BASE_URL, OPENAI_BASE_URL } from "@/lib/gateway-config";
-import { SETUP_TARGETS, setupScript, setupSteps, type SetupTarget } from "@/lib/client-setup";
+import { KEY_PLACEHOLDER, SETUP_TARGETS, setupScript, setupSteps, type SetupTarget } from "@/lib/client-setup";
 import type { ClientKey } from "@/lib/client-dashboard";
 import { keyModels } from "./catalog";
 import { useCopy } from "./ClientPanels";
 
 export interface ClientConfigurationPanelProps { keys: ClientKey[] }
+
+function CommandText({ line }: { line: string }) {
+  const parts = line.split(KEY_PLACEHOLDER);
+  return <>{parts.flatMap((part, index) => index === 0 ? [part] : [<mark className="client-setup-key" key={`key-${index}`}>{KEY_PLACEHOLDER}</mark>, part])}</>;
+}
 
 export function ClientConfigurationPanel({ keys }: ClientConfigurationPanelProps) {
   const [keyId, setKeyId] = useState("");
@@ -32,8 +37,8 @@ export function ClientConfigurationPanel({ keys }: ClientConfigurationPanelProps
     {keys.length > 1 && <label className="client-model-choice">Chave<select aria-label="Chave da configuração" value={key?.id ?? ""} onChange={(e) => { setKeyId(e.target.value); setModelId(""); }}>{keys.map((item) => <option key={item.id} value={item.id}>{item.planLabel} · {item.name}</option>)}</select></label>}
     <label className="client-model-choice">Modelo<select aria-label="Modelo da configuração" value={model ?? ""} disabled={!models.length} onChange={(e) => setModelId(e.target.value)}>{models.length ? models.map((id) => <option key={id} value={id}>{id}</option>) : <option value="">Nenhum modelo liberado</option>}</select></label>
     <div className="client-api-terminal"><div className="client-terminal-bar"><span className="client-terminal-dots" aria-hidden="true"><i /><i /><i /></span><div className="client-terminal-tabs" role="tablist" aria-label="Ambiente da configuração">{SETUP_TARGETS.map((target) => <Button key={target.id} variant="ghost" role="tab" aria-selected={shell === target.id} className={cn(shell === target.id && "is-active")} onClick={() => setShell(target.id)}>{target.label}</Button>)}</div></div>
-      <div className="client-setup-instructions">{setupSteps(shell).map((step) => <p key={step}>{step}</p>)}</div>
-      {script ? shell === "vscode" ? <div className="client-setup-command"><pre>{script}</pre><Button variant="outline" size="sm" onClick={() => void copy(script, "settings")}>{copied === "settings" ? <Check /> : <Copy />}Copiar settings.json</Button></div> : <div className="client-setup-commands">{script.split("\n").map((line, index) => <div className="client-setup-command" key={line}><span>Cmd {index + 1}</span><code>{line}</code><Button variant="ghost" size="icon-sm" aria-label={`Copiar comando ${index + 1}`} title={`Copiar comando ${index + 1}`} onClick={() => void copy(line, line)}>{copied === line ? <Check /> : <Copy />}</Button></div>)}</div> : <div className="client-empty">Os comandos estarão disponíveis quando sua chave tiver modelos liberados.</div>}
+      <ol className="client-setup-instructions">{setupSteps(shell).map((step, index) => <li key={step}><span>{index + 1}</span>{step}</li>)}</ol>
+      {script ? shell === "vscode" ? <div className="client-setup-command is-file"><pre>{script}</pre><Button variant="outline" size="sm" onClick={() => void copy(script, "settings")}>{copied === "settings" ? <Check /> : <Copy />}Copiar settings.json</Button></div> : <div className="client-setup-commands"><div className="client-setup-commands-head"><span>Cole um comando por vez</span><Button className="client-terminal-copy" variant="ghost" size="sm" onClick={() => void copy(script, "all")}>{copied === "all" ? <Check /> : <Copy />}Copiar tudo</Button></div>{script.split("\n").map((line, index) => <div className="client-setup-command" key={line}><span className="client-setup-step">{index + 1}</span><span className="client-setup-prompt" aria-hidden="true">{shell === "cmd" ? "C:\\>" : shell === "powershell" ? "PS>" : "$"}</span><code><CommandText line={line} /></code><Button variant="ghost" size="icon-sm" aria-label={`Copiar comando ${index + 1}`} title={`Copiar comando ${index + 1}`} onClick={() => void copy(line, line)}>{copied === line ? <Check /> : <Copy />}</Button></div>)}</div> : <div className="client-empty">Os comandos estarão disponíveis quando sua chave tiver modelos liberados.</div>}
     </div><div className="client-api-footer"><span>{model ? <>Modelo selecionado: <code>{model}</code></> : "Nenhum modelo disponível."}</span><Button variant="link" size="sm" asChild><Link to="/docs"><BookOpen />Ver documentação completa</Link></Button></div>
   </div></section>;
 }
