@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Layers, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Layers, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,7 @@ export function CombosSection() {
   const { data: conns = [] } = useQuery(connectionsQuery);
   const [name, setName] = useState("");
   const [members, setMembers] = useState<ComboMember[]>([]);
+  const [editing, setEditing] = useState<string | null>(null);
   const connName = (id: string) => conns.find((c) => c.id === id)?.name ?? "conexão removida";
   const refresh = () => qc.invalidateQueries({ queryKey: ["model-combos"] });
 
@@ -75,6 +76,32 @@ export function CombosSection() {
     </ol>
   );
 
+  const ModelPicker = ({ isOn, onToggle, onAll }: { isOn: (c: string, m: string) => boolean; onToggle: (c: string, m: string) => void; onAll: (c: string, models: string[]) => void }) => (
+    <div className="space-y-3">
+      {conns.filter((c) => c.models.length > 0).map((c) => (
+        <div key={c.id} className="rounded border p-2">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="text-xs font-medium">{c.name} <span className="text-muted-foreground">({c.models.length})</span></span>
+            <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => onAll(c.id, c.models)}>Todos</Button>
+          </div>
+          <ul className="grid gap-1 sm:grid-cols-2">
+            {orderModelDisplay(c.models, (model) => model).map((m) => {
+              const on = isOn(c.id, m);
+              return (
+                <li key={m}>
+                  <button type="button" onClick={() => onToggle(c.id, m)} aria-pressed={on}
+                    className={`w-full truncate rounded px-2 py-1 text-left font-mono text-xs ${on ? "bg-primary/15 text-primary" : "bg-muted/40 text-muted-foreground"}`}>
+                    {m}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <section className="space-y-4">
       <div>
@@ -83,29 +110,7 @@ export function CombosSection() {
       </div>
       <div className="terminal-card space-y-3 p-4">
         <Input placeholder="Nome do combo (ex.: claude-auto)" value={name} onChange={(e) => setName(e.target.value)} className="font-mono" />
-        <div className="space-y-3">
-          {conns.filter((c) => c.models.length > 0).map((c) => (
-            <div key={c.id} className="rounded border p-2">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="text-xs font-medium">{c.name} <span className="text-muted-foreground">({c.models.length})</span></span>
-                <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => addAll(c.id, c.models)}>Todos</Button>
-              </div>
-              <ul className="grid gap-1 sm:grid-cols-2">
-                {orderModelDisplay(c.models, (model) => model).map((m) => {
-                  const on = has(c.id, m);
-                  return (
-                    <li key={m}>
-                      <button type="button" onClick={() => toggle(c.id, m)} aria-pressed={on}
-                        className={`w-full truncate rounded px-2 py-1 text-left font-mono text-xs ${on ? "bg-primary/15 text-primary" : "bg-muted/40 text-muted-foreground"}`}>
-                        {m}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <ModelPicker isOn={has} onToggle={toggle} onAll={addAll} />
         <MemberList list={members} onChange={setMembers} />
         <Button onClick={save}><Layers /> Criar combo</Button>
       </div>
@@ -122,6 +127,23 @@ export function CombosSection() {
               </div>
             </div>
             <MemberList list={list} onChange={(l) => update(c.id, { members: l })} />
+            <Button size="sm" variant="outline" onClick={() => setEditing(editing === c.id ? null : c.id)}>
+              <Plus /> {editing === c.id ? "Fechar" : "Adicionar modelos"}
+            </Button>
+            {editing === c.id && (
+              <ModelPicker
+                isOn={(cid, m) => list.some((x) => x.connection_id === cid && x.model === m)}
+                onToggle={(cid, m) => {
+                  const inList = list.some((x) => x.connection_id === cid && x.model === m);
+                  if (inList && list.length <= 2) { toast.error("O combo precisa de pelo menos 2 modelos."); return; }
+                  update(c.id, { members: inList ? list.filter((x) => !(x.connection_id === cid && x.model === m)) : [...list, { connection_id: cid, model: m }] });
+                }}
+                onAll={(cid, models) => {
+                  const fresh = models.filter((m) => !list.some((x) => x.connection_id === cid && x.model === m)).map((m) => ({ connection_id: cid, model: m }));
+                  if (fresh.length) update(c.id, { members: [...list, ...fresh] });
+                }}
+              />
+            )}
           </div>
         );
       })}
