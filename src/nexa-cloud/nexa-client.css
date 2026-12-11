@@ -1222,3 +1222,4 @@
 .nexa-scope .client-models-ref { flex-shrink:0; padding:6px 10px; font-size:12px; color:var(--orange); border:1px solid color-mix(in oklab,var(--orange) 40%,var(--line)); border-radius:4px; background:color-mix(in oklab,var(--orange) 10%,transparent); }
 .nexa-scope .client-models-tags span { padding:4px 8px; border:1px solid var(--line); border-radius:4px; color:var(--foreground); font-size:12px; }
 @media (max-width:480px){ .nexa-scope .client-models-actions { grid-template-columns:1fr; } .nexa-scope .client-models-card-head { flex-wrap:wrap; } }
+.nexa-scope .client-section > .client-plan-consumption-heading { margin:8px 0 -4px; }
