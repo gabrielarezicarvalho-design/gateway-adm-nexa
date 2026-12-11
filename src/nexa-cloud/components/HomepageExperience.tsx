@@ -95,7 +95,7 @@ export function GatewayAccessExplained() {
       <p>{t('A TOKENS PRO conecta você aos modelos de IA por API. Você escolhe um pacote de tokens ou acesso por período e usa sua chave nas ferramentas compatíveis, sem contratar uma assinatura separada para cada ferramenta.')}</p>
     </header>
     <div className="gateway-access-flow" aria-label={t('Dos modelos ao seu projeto')}>
-      <div className="gateway-access-node"><span className="gateway-access-icon gateway-access-icon--pair"><img src={greetingLogo} alt="" width={23} height={23} /><img src={gptIcon.url} alt="" width={23} height={23} /></span><h3>{t('Provedores')}</h3><p>{t('Anthropic · OpenAI')}</p></div>
+      <div className="gateway-access-node"><span className="gateway-access-icon gateway-access-icon--pair"><img src={greetingLogo} alt="" width={23} height={23} /><img src={gptIcon.url} alt="" width={23} height={23} className="gpt-logo-white" /></span><h3>{t('Provedores')}</h3><p>{t('Anthropic · OpenAI')}</p></div>
       <span className="gateway-access-arrow" aria-hidden="true"><ChevronRight strokeWidth={1.5} /></span>
       <div className="gateway-access-node"><span className="gateway-access-icon gateway-access-brand"><img src={logo.url} alt="" width={32} height={32} /></span><h3>TOKENS PRO</h3><p>{t('volume · créditos · cotas')}</p></div>
       <span className="gateway-access-arrow" aria-hidden="true"><ChevronRight strokeWidth={1.5} /></span>

@@ -2047,3 +2047,4 @@
 
 /* Tokens Pro: testimonial cards */
 .nexa-scope .whatsapp-testimonial { background: oklch(0.2 0.02 160 / 0.85); border: 1px solid oklch(0.84 0.2 150 / 0.25); border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px -15px oklch(0 0 0 / 0.6); }
+.nexa-scope .gpt-logo-white { filter: brightness(0) invert(1); }
