@@ -239,3 +239,7 @@
 /* Tokens Pro: cores de estado e textos claros sobre o fundo escuro */
 .nexa-scope { --client-dot-green: oklch(0.78 0.19 150); --client-dot-amber: oklch(0.8 0.15 80); --client-danger: oklch(0.65 0.22 25); }
 .nexa-scope .status-card, .nexa-scope .docs-card { background: oklch(0.21 0.028 160 / 0.72); border-color: oklch(0.84 0.2 150 / 0.28); backdrop-filter: blur(10px); }
+/* Tokens Pro: chamada final do Status em cinza com textos brancos */
+.nexa-scope .status-cta { background: oklch(0.32 0.01 160); color: #fff; }
+.nexa-scope .status-cta h2, .nexa-scope .status-cta p { color: #fff; }
+.nexa-scope .status-cta .status-actions a:not(.gateway-button) { color: #fff; border-color: oklch(1 0 0 / 0.4); background: transparent; }
