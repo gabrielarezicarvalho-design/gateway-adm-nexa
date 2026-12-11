@@ -384,7 +384,7 @@ export function NexaCloudHome() {
   </div>
   <p className="footer-cnpj">CNPJ - 65.146.817/0001-18</p>
   <p className="footer-legal-nota">{t("Não somos a Anthropic, nem parceiros, revendedores oficiais ou patrocinados por ela.")}</p>
-  <div className="wide footer-bottom"><p>{t("© 2026 TOKENS PRO. Todos os direitos reservados.")}</p><span className="footer-pill">Desenvolvido pela Tokens Pro</span></div></footer>
+  <div className="wide footer-bottom"><p>{t("© 2026 TOKENS PRO. Todos os direitos reservados.")}</p><span className="footer-pill">Desenvolvido pela Nexa Pro</span></div></footer>
   <div className="wa-bar">
     <a className="wa-link" href="https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
       <span className="wa-icon" aria-hidden="true">
