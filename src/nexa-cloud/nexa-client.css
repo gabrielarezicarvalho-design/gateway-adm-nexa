@@ -1245,3 +1245,9 @@
 .nexa-scope .client-plan-models-grid .client-models-symbol { width:40px; height:40px; border-radius:6px; }
 .nexa-scope .client-plan-models-grid .client-models-symbol img { width:24px; height:24px; }
 .nexa-scope .client-plan-models-grid .client-models-symbol svg { width:20px; height:20px; }
+.nexa-scope .client-model-select { height:42px; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:0 12px; font-family:ui-monospace,monospace; font-size:13px; }
+.nexa-scope .client-model-select:hover { border-color:color-mix(in oklab,var(--primary) 50%,var(--line)); }
+.client-model-option { display:flex; align-items:center; gap:10px; }
+.client-model-option .client-models-symbol { display:grid; place-items:center; flex-shrink:0; background:color-mix(in oklab,var(--muted) 80%,#000); border:1px solid var(--border); width:24px; height:24px; min-width:24px; border-radius:6px; }
+.client-model-option .client-models-symbol img { width:15px; height:15px; }
+.client-model-option .client-models-symbol svg { width:13px; height:13px; }
