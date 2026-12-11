@@ -2056,3 +2056,7 @@
 .nexa-scope .oc-form input::placeholder { color: var(--muted-foreground); }
 .nexa-scope .oc-form input:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
 .nexa-scope .oc-nota { display: block; margin-top: 10px; color: var(--muted-foreground); font-size: 12px; }
+
+/* Tokens Pro: perguntas dentro de um card semitransparente */
+.nexa-scope .gateway-home .faq .faq-card { background: oklch(0.21 0.028 160 / 0.72); border: 1px solid oklch(0.84 0.2 150 / 0.28); border-radius: 18px; padding: 8px 24px; backdrop-filter: blur(10px); box-shadow: 0 14px 38px -18px oklch(0 0 0 / 0.65); }
+.nexa-scope .gateway-home .faq .faq-card details:last-child { border-bottom: 0; }
