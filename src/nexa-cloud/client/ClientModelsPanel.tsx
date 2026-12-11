@@ -7,19 +7,13 @@ import type { ClientKey } from "@/lib/client-dashboard";
 import { keyModels, modelFamily, modelTitle } from "./catalog";
 import { useCopy } from "./ClientPanels";
 import { brl, modelPrice, usd } from "./model-prices";
-import gptIcon from "../assets/gpt-icon.png.asset.json";
-import claudeLogo from "../assets/claude-greeting-logo.svg";
+import { ModelLogo } from "./ModelLogo";
 
 export interface ClientModelsPanelProps { keys: ClientKey[] }
 
 function ModelFacts({ id }: { id: string }) {
   const price = modelPrice(id);
   return <div className="client-models-facts">{([["ENTRADA", "entrada", price?.input], ["SAÍDA", "saída", price?.output]] as const).map(([label, side, value]) => <div key={label}><small>{label}</small><strong>{value == null ? "Incluso" : brl(value)}</strong><span>{value == null ? "Descontado do seu plano" : usd(value)}</span><span>por 1.000.000 tokens de {side}</span></div>)}</div>;
-}
-
-function ModelLogo({ id }: { id: string }) {
-  const family = modelFamily(id);
-  return <span className="client-models-symbol">{family === "gpt" ? <img src={gptIcon.url} alt="" className="is-gpt" /> : family === "claude" ? <img src={claudeLogo} alt="" /> : <Layers />}</span>;
 }
 
 export function ClientModelsPanel({ keys }: ClientModelsPanelProps) {

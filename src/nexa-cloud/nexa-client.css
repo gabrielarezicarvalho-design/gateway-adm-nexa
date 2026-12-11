@@ -1224,3 +1224,9 @@
 @media (max-width:480px){ .nexa-scope .client-models-actions { grid-template-columns:1fr; } .nexa-scope .client-models-card-head { flex-wrap:wrap; } }
 .nexa-scope .client-section > .client-plan-consumption-heading { margin:8px 0 -4px; }
 .nexa-scope .client-plan-consumption, .nexa-scope .client-plan-consumption { min-height:0; padding-bottom:20px; }
+
+/* Modelos do seu plano: ícone do modelo e conteúdo alinhado à esquerda */
+.nexa-scope .client-plan-models-grid button { justify-content:flex-start; }
+.nexa-scope .client-plan-models-grid .client-models-symbol { width:40px; height:40px; border-radius:6px; }
+.nexa-scope .client-plan-models-grid .client-models-symbol img { width:24px; height:24px; }
+.nexa-scope .client-plan-models-grid .client-models-symbol svg { width:20px; height:20px; }
