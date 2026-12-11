@@ -12,8 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as NexaCloudRouteImport } from './routes/nexa-cloud'
 import { Route as PlanosRouteImport } from './routes/planos'
+import { Route as ReembolsoRouteImport } from './routes/reembolso'
+import { Route as StatusRouteImport } from './routes/status'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -34,6 +38,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NexaCloudRoute = NexaCloudRouteImport.update({
   id: '/nexa-cloud',
   path: '/nexa-cloud',
@@ -42,6 +51,21 @@ const NexaCloudRoute = NexaCloudRouteImport.update({
 const PlanosRoute = PlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReembolsoRoute = ReembolsoRouteImport.update({
+  id: '/reembolso',
+  path: '/reembolso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedChatRoute = AuthenticatedChatRouteImport.update({
@@ -74,8 +98,12 @@ const ApiPublicSplatRoute = ApiPublicSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/docs': typeof DocsRoute
   '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
+  '/reembolso': typeof ReembolsoRoute
+  '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/chat': typeof AuthenticatedChatRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/api/chat': typeof ApiChatRoute
@@ -85,8 +113,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/docs': typeof DocsRoute
   '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
+  '/reembolso': typeof ReembolsoRoute
+  '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/chat': typeof AuthenticatedChatRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/api/chat': typeof ApiChatRoute
@@ -98,8 +130,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/docs': typeof DocsRoute
   '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
+  '/reembolso': typeof ReembolsoRoute
+  '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/_authenticated/chat': typeof AuthenticatedChatRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/api/chat': typeof ApiChatRoute
@@ -111,8 +147,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/docs'
     | '/nexa-cloud'
     | '/planos'
+    | '/reembolso'
+    | '/status'
+    | '/termos'
     | '/chat'
     | '/painel'
     | '/api/chat'
@@ -122,8 +162,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/docs'
     | '/nexa-cloud'
     | '/planos'
+    | '/reembolso'
+    | '/status'
+    | '/termos'
     | '/chat'
     | '/painel'
     | '/api/chat'
@@ -134,8 +178,12 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/docs'
     | '/nexa-cloud'
     | '/planos'
+    | '/reembolso'
+    | '/status'
+    | '/termos'
     | '/_authenticated/chat'
     | '/_authenticated/painel'
     | '/api/chat'
@@ -147,8 +195,12 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DocsRoute: typeof DocsRoute
   NexaCloudRoute: typeof NexaCloudRoute
   PlanosRoute: typeof PlanosRoute
+  ReembolsoRoute: typeof ReembolsoRoute
+  StatusRoute: typeof StatusRoute
+  TermosRoute: typeof TermosRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiPublicSplatRoute: typeof ApiPublicSplatRoute
 }
@@ -176,6 +228,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nexa-cloud': {
       id: '/nexa-cloud'
       path: '/nexa-cloud'
@@ -188,6 +247,27 @@ declare module '@tanstack/react-router' {
       path: '/planos'
       fullPath: '/planos'
       preLoaderRoute: typeof PlanosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reembolso': {
+      id: '/reembolso'
+      path: '/reembolso'
+      fullPath: '/reembolso'
+      preLoaderRoute: typeof ReembolsoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/chat': {
@@ -247,8 +327,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DocsRoute: DocsRoute,
   NexaCloudRoute: NexaCloudRoute,
   PlanosRoute: PlanosRoute,
+  ReembolsoRoute: ReembolsoRoute,
+  StatusRoute: StatusRoute,
+  TermosRoute: TermosRoute,
   ApiChatRoute: ApiChatRoute,
   ApiPublicSplatRoute: ApiPublicSplatRoute,
 }

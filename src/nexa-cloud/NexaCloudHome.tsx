@@ -378,9 +378,9 @@ export function NexaCloudHome() {
         <a href="https://www.youtube.com/watch?v=7DyTxYUXCrw" target="_blank" rel="noopener noreferrer" aria-label="Tutorial no YouTube"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z" /></svg></a>
       </div>
     </div>
-    <div className="footer-col footer-support"><h4>{t("SUPORTE")}</h4><a href="https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" />{t("WhatsApp (grupo de suporte)")}</a><a href="mailto:suporte@nexapro.site"><Mail size={15} aria-hidden="true" />suporte@nexapro.site</a><Link to="/"><Activity size={15} aria-hidden="true" />{t("Status dos serviços")}</Link></div>
-    <div className="footer-col"><h4>{t("LINKS")}</h4><a href="#essencial" onClick={irPara("essencial")}>{t("Planos")}</a><a href="#faq">FAQ</a><Link to="/">{t("Docs")}</Link></div>
-    <div className="footer-col"><h4>LEGAL</h4><Link to="/">{t("Reembolso")}</Link><Link to="/">{t("Termos")}</Link><Link to="/">{t("Status")}</Link></div>
+    <div className="footer-col footer-support"><h4>{t("SUPORTE")}</h4><a href="https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" />{t("WhatsApp (grupo de suporte)")}</a><a href="mailto:suporte@nexapro.site"><Mail size={15} aria-hidden="true" />suporte@nexapro.site</a><Link to="/status"><Activity size={15} aria-hidden="true" />{t("Status dos serviços")}</Link></div>
+    <div className="footer-col"><h4>{t("LINKS")}</h4><a href="#essencial" onClick={irPara("essencial")}>{t("Planos")}</a><a href="#faq">FAQ</a><Link to="/docs">{t("Docs")}</Link></div>
+    <div className="footer-col"><h4>LEGAL</h4><Link to="/reembolso">{t("Reembolso")}</Link><Link to="/termos">{t("Termos")}</Link><Link to="/status">{t("Status")}</Link></div>
   </div>
   <p className="footer-cnpj">CNPJ - 65.146.817/0001-18</p>
   <p className="footer-legal-nota">{t("Não somos a Anthropic, nem parceiros, revendedores oficiais ou patrocinados por ela.")}</p>
@@ -404,7 +404,7 @@ export function NexaCloudHome() {
   
   {cookies && (
     <div className="login-cookies cookies-fixada">
-      <p><b>{t("Cookies & privacidade.")}</b> {t("Usamos cookies essenciais (sessão) e, com seu aceite, cookies de análise para entender o uso e melhorar a plataforma. Você escolhe. Saiba mais na")} <Link to="/">{t("Política de Privacidade")}</Link>.</p>
+      <p><b>{t("Cookies & privacidade.")}</b> {t("Usamos cookies essenciais (sessão) e, com seu aceite, cookies de análise para entender o uso e melhorar a plataforma. Você escolhe. Saiba mais na")} <Link to="/status" hash="privacidade">{t("Política de Privacidade")}</Link>.</p>
       <div>
         <Button type="button" className="cookies-essenciais" onClick={() => chooseCookies(false)}>{t("SÓ ESSENCIAIS")}</Button>
         <Button type="button" className="cookies-aceitar" onClick={() => chooseCookies(true)}>{t("ACEITAR")}</Button>
