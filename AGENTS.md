@@ -56,3 +56,5 @@ use the editor.
 - Public plan catalog is static data in `src/lib/plans.ts`; monthly and GPT cards share the typed dailyTokenLimit presentation field, and `/planos` only renders the catalog; token packages derive from TOKEN_PACKAGE_SIZES shared with the panel key shortcuts. Why: prices must match the sister site and stay separate from gateway logic.
 - Keys persist a validated plan_code; key-plans defines exact plan combo entitlements, and the gateway intersects them with enabled owner combos after credential authorization for both discovery and every inference protocol. Legacy Tokens keys retain existing balances and access; daily plans use per-key Brasília counters; unknown plans fail closed. Why: a client must not list or call another plan's models, even through direct API calls.
 
+
+- The Nexa Cloud replica lives at /nexa-cloud as static presentation (src/components/nexa-cloud); plans link to /planos instead of copying the sister site payment flow. Why: no PIX/auth duplication.

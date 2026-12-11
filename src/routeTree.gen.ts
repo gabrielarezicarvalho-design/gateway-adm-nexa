@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as NexaCloudRouteImport } from './routes/nexa-cloud'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
@@ -31,6 +32,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NexaCloudRoute = NexaCloudRouteImport.update({
+  id: '/nexa-cloud',
+  path: '/nexa-cloud',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlanosRoute = PlanosRouteImport.update({
@@ -68,6 +74,7 @@ const ApiPublicSplatRoute = ApiPublicSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
   '/chat': typeof AuthenticatedChatRoute
   '/painel': typeof AuthenticatedPainelRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
   '/chat': typeof AuthenticatedChatRoute
   '/painel': typeof AuthenticatedPainelRoute
@@ -90,6 +98,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/nexa-cloud': typeof NexaCloudRoute
   '/planos': typeof PlanosRoute
   '/_authenticated/chat': typeof AuthenticatedChatRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
@@ -102,6 +111,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/nexa-cloud'
     | '/planos'
     | '/chat'
     | '/painel'
@@ -112,6 +122,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/nexa-cloud'
     | '/planos'
     | '/chat'
     | '/painel'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/nexa-cloud'
     | '/planos'
     | '/_authenticated/chat'
     | '/_authenticated/painel'
@@ -135,6 +147,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  NexaCloudRoute: typeof NexaCloudRoute
   PlanosRoute: typeof PlanosRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiPublicSplatRoute: typeof ApiPublicSplatRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nexa-cloud': {
+      id: '/nexa-cloud'
+      path: '/nexa-cloud'
+      fullPath: '/nexa-cloud'
+      preLoaderRoute: typeof NexaCloudRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/planos': {
@@ -227,6 +247,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  NexaCloudRoute: NexaCloudRoute,
   PlanosRoute: PlanosRoute,
   ApiChatRoute: ApiChatRoute,
   ApiPublicSplatRoute: ApiPublicSplatRoute,

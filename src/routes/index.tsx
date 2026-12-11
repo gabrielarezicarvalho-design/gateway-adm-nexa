@@ -32,6 +32,9 @@ function Index() {
         <Button asChild size="lg" variant="outline" className="font-mono">
           <Link to="/planos">&gt; planos</Link>
         </Button>
+        <Button asChild size="lg" variant="outline" className="font-mono">
+          <Link to="/nexa-cloud">&gt; nexa cloud</Link>
+        </Button>
       </div>
       <ClientAccessCard />
     </main>
