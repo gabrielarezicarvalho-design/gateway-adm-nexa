@@ -18,11 +18,13 @@ import { ClientKeysPanel } from "./ClientKeysPanel";
 import { ClientConfigurationPanel } from "./ClientConfigurationPanel";
 import { ClientPlanPanel } from "./ClientPlanPanel";
 import { ClientAccountPanel } from "./ClientAccountPanel";
+import { useLang } from "@/nexa-cloud/lib/i18n";
 
 const LABELS: Record<string, string> = Object.fromEntries([...SECTIONS, ...ACCOUNT_SECTIONS].map((s) => [s.id, s.label]));
 
 /** Painel do cliente (/minha-chave), igual ao Nexa Cloud, com dados reais das chaves ligadas ao e-mail. */
 export function ClientDashboard({ user }: { user: User }) {
+  const { lang, t } = useLang();
   const qc = useQueryClient();
   const fetchDashboard = useServerFn(getClientDashboard);
   const { data, error, isPending, refetch, isFetching } = useQuery({ queryKey: ["client-dashboard", user.id], queryFn: () => fetchDashboard(), refetchInterval: 15000 });
@@ -42,7 +44,7 @@ export function ClientDashboard({ user }: { user: User }) {
   const weekTokens = week.reduce((s, d) => s + d.tokens, 0);
   const todayTokens = week.at(-1)?.tokens ?? 0;
   const daysLeft = main?.expiresAt ? Math.max(0, Math.ceil((Date.parse(main.expiresAt) - Date.now()) / 864e5)) : null;
-  const today = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "long" });
+  const today = new Date().toLocaleDateString(lang === "en" ? "en-US" : "pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "long" });
 
   return <div className="client-page client-workspace">
     {menuOpen && <Button variant="ghost" className="client-workspace-overlay" aria-label="Fechar menu" onClick={() => setMenuOpen(false)} />}
@@ -65,7 +67,7 @@ export function ClientDashboard({ user }: { user: User }) {
               <section className="client-primary-key" aria-labelledby="primary-key-title">
                 <div className="client-section-heading"><div><h2 id="primary-key-title">Chave principal</h2><p>Chave e URL base para os formatos Anthropic e OpenAI.</p></div><span className={main?.status === "active" ? "client-badge" : "client-key-unavailable"}>{main ? STATUS_LABEL[main.status] : "Sem chave"}</span></div>
                 <div className="client-primary-key-fields">
-                  <div><label>Chave da API</label><div className="client-primary-key-input"><code>{main ? `${main.keyPrefix}••••••••••••••••` : "Sua chave aparecerá aqui depois da compra"}</code></div></div>
+                  <div><label>Chave da API</label><div className="client-primary-key-input"><code>{main ? `${main.keyPrefix}••••••••••••••••` : t("Sua chave aparecerá aqui depois da compra")}</code></div></div>
                   <div><label>URL base</label><div className="client-primary-key-input"><code>{GATEWAY_BASE_URL}</code><Button variant="outline" size="sm" onClick={() => void copy(GATEWAY_BASE_URL, "base")}>{copied === "base" ? "Copiada" : "Copiar URL"}</Button></div></div>
                 </div>
                 <div className="client-primary-key-footer"><div><span>Anthropic <code>/v1/messages</code></span><span>OpenAI <code>/v1/chat/completions</code></span></div><div><Button variant="link" size="sm" onClick={() => select("chaves")}>Gerenciar chaves</Button><Button variant="link" size="sm" onClick={() => select("api")}>Configurar suas ferramentas <ArrowRight /></Button></div></div>

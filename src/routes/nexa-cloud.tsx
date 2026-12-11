@@ -11,6 +11,7 @@ export const Route = createFileRoute("/nexa-cloud")({
       { property: "og:title", content: "Nexa Cloud — Gateway de IA para seu projeto" },
       { property: "og:description", content: "Escolha o plano, pague no PIX e receba sua chave para usar o Claude Code." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: NexaCloudPage,

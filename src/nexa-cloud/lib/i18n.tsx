@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 import { EN_SITE } from "./i18n-site";
 import { EN_AUTH_CHECKOUT } from "./i18n-auth-checkout";
+import { EN_EXTRA } from "./i18n-extra";
+import { translateDynamic } from "./i18n-patterns";
 
 export type Lang = "pt" | "en";
 
@@ -350,7 +352,12 @@ const EN_BASE: Record<string, string> = {
   "Instabilidade no fornecedor de IA: as respostas podem falhar ou demorar. Já estamos acompanhando e tudo volta ao normal automaticamente.": "AI provider instability: responses may fail or be delayed. We're monitoring it and everything returns to normal automatically.",
 };
 
-const EN_STATIC: Record<string, string> = { ...EN_AUTH_CHECKOUT, ...EN_SITE, ...EN_BASE };
+const EN_STATIC: Record<string, string> = { ...EN_AUTH_CHECKOUT, ...EN_SITE, ...EN_BASE, ...EN_EXTRA };
+// Source copy uses both spellings of the brand across the public pages.
+for (const [source, english] of Object.entries(EN_STATIC)) {
+  const titleCase = source.replaceAll("TOKENS PRO", "Tokens Pro");
+  if (!(titleCase in EN_STATIC)) EN_STATIC[titleCase] = english;
+}
 
 // Texts with numbers inside (counts, status history lines).
 const MONTHS: Record<string, string> = { jan: "Jan", fev: "Feb", mar: "Mar", abr: "Apr", mai: "May", jun: "Jun", jul: "Jul", ago: "Aug", set: "Sep", out: "Oct", nov: "Nov", dez: "Dec" };
@@ -374,14 +381,14 @@ const EN = new Proxy(EN_STATIC, {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
     for (const [re, fn] of PATTERNS) { const m = key.match(re); if (m) return fn(...m); }
-    return undefined;
+    return translateDynamic(key);
   },
 });
 
 const SKIP = "script,style,textarea,code,pre,[data-no-translate],[contenteditable=true]";
 const originals = new WeakMap<Node, string>();
 const attrOriginals = new WeakMap<Element, Record<string, string>>();
-const ATTRS = ["placeholder", "title", "aria-label"];
+const ATTRS = ["placeholder", "title", "aria-label", "alt"];
 
 function translateNode(node: Node, en: boolean) {
   if (node.nodeType === Node.TEXT_NODE) {
@@ -420,13 +427,12 @@ function usePageTranslation(lang: Lang) {
   useEffect(() => {
     const en = lang === "en";
     translateNode(document.body, en);
-    if (!en) return;
     const obs = new MutationObserver((list) => {
       obs.disconnect();
       for (const m of list) {
-        if (m.type === "characterData") translateNode(m.target, true);
-        else if (m.type === "attributes") translateNode(m.target, true);
-        else m.addedNodes.forEach((n) => translateNode(n, true));
+        if (m.type === "characterData") translateNode(m.target, en);
+        else if (m.type === "attributes") translateNode(m.target, en);
+        else m.addedNodes.forEach((n) => translateNode(n, en));
       }
       obs.observe(document.body, opts);
     });

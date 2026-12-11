@@ -2,22 +2,25 @@ import { useMemo, useState } from "react";
 import { Activity, CalendarDays, Clock, Database, Flame, KeyRound, Layers, MessageSquare, Star, Sun, Trophy, Zap } from "lucide-react";
 import type { ClientDashboardData } from "@/lib/client-dashboard";
 import { fillDays } from "@/lib/client-dashboard";
+import { useLang } from "@/nexa-cloud/lib/i18n";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("pt-BR");
 const compact = (n: number) => n >= 1e6 ? `${(n / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mi` : n >= 1e3 ? `${(n / 1e3).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil` : fmt(n);
 const brDay = (iso: string) => new Date(Date.parse(iso) - 3 * 3600_000).toISOString().slice(0, 10);
-const dayLabel = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "numeric", month: "short" });
 const PERIODS = [{ id: 1, label: "Hoje" }, { id: 7, label: "7 dias" }, { id: 30, label: "30 dias" }] as const;
 const level = (v: number, max: number) => v <= 0 || max <= 0 ? 0 : Math.min(4, Math.ceil((v / max) * 4));
 
 export function ClientUsagePanel({ data }: { data: ClientDashboardData }) {
+  const { lang } = useLang();
+  const locale = lang === "en" ? "en-US" : "pt-BR";
+  const dayLabel = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "short" });
   const [period, setPeriod] = useState<1 | 7 | 30>(30);
   const [onlyErrors, setOnlyErrors] = useState(false);
   const m = useMemo(() => {
     const month = fillDays(data.daily, 30);
     const reqByDay = new Map<string, number>();
     for (const c of data.calls) { const d = brDay(c.at); reqByDay.set(d, (reqByDay.get(d) ?? 0) + 1); }
-    const today = month[29]!.day;
+    const today = month.at(-1)?.day ?? brDay(new Date().toISOString());
     const sum = (n: number) => month.slice(-n).reduce((s, d) => s + d.tokens, 0);
     const reqs = (n: number) => month.slice(-n).reduce((s, d) => s + (reqByDay.get(d.day) ?? 0), 0);
     return { month, reqByDay, today, sum, reqs };
@@ -27,7 +30,7 @@ export function ClientUsagePanel({ data }: { data: ClientDashboardData }) {
   const pTokens = m.sum(period), pReqs = m.reqs(period);
   const active = days.filter((d) => d.tokens > 0 || (m.reqByDay.get(d.day) ?? 0) > 0);
   let best = 0, run = 0; for (const d of days) { run = d.tokens > 0 ? run + 1 : 0; best = Math.max(best, run); }
-  let cur = 0; for (let i = m.month.length - 1; i >= 0 && m.month[i]!.tokens > 0; i--) cur++;
+  let cur = 0; for (let i = m.month.length - 1; i >= 0 && (m.month[i]?.tokens ?? 0) > 0; i--) cur++;
   const top = days.reduce((a, d) => d.tokens > a.tokens ? d : a, { day: "", tokens: 0 });
   const since = new Date(Date.now() - period * 864e5).toISOString();
   const pCalls = data.calls.filter((c) => c.at >= since);
@@ -38,11 +41,11 @@ export function ClientUsagePanel({ data }: { data: ClientDashboardData }) {
   const activeKeys = data.keys.filter((k) => k.status === "active");
   const max30 = Math.max(...m.month.map((d) => d.tokens), 0);
   const last12 = m.month.slice(-12), max12 = Math.max(...last12.map((d) => d.tokens), 0);
-  const todayTokens = m.month[29]!.tokens, week = m.sum(7);
+  const todayTokens = m.month.at(-1)?.tokens ?? 0, week = m.sum(7);
   const weekMax = Math.max(...m.month.slice(-7).map((d) => d.tokens), 0);
   const todayCalls = data.calls.filter((c) => brDay(c.at) === m.today);
   const timed = todayCalls.filter((c) => c.ms != null);
-  const avgMs = timed.length ? timed.reduce((s, c) => s + c.ms!, 0) / timed.length : null;
+  const avgMs = timed.length ? timed.reduce((s, c) => s + (c.ms ?? 0), 0) / timed.length : null;
   const cacheCalls = data.calls.filter((c) => c.cache > 0), cacheTokens = cacheCalls.reduce((s, c) => s + c.cache, 0);
   const main = activeKeys[0] ?? data.keys[0];
   const remaining = main?.limit == null ? null : Math.max(0, main.limit - main.used);
@@ -78,7 +81,7 @@ export function ClientUsagePanel({ data }: { data: ClientDashboardData }) {
         ].map(([Icon, t, v, s]) => { const I = Icon as typeof Zap; return <div key={t as string}><span><I size={14} />{t as string}</span><strong>{v as string}</strong><small>{s as string}</small></div>; })}
       </div>
       <div className="cu-heat">{m.month.map((d) => <i key={d.day} data-l={level(d.tokens, max30)} title={`${dayLabel(d.day)} · ${fmt(d.tokens)} tokens`} />)}</div>
-      <div className="cu-foot"><div><small>{dayLabel(m.month[0]!.day)} — {dayLabel(m.today)} · Brasília</small><small>Histórico diário disponível: últimos 30 dias.</small></div><Legend /></div>
+      <div className="cu-foot"><div><small>{dayLabel(m.month[0]?.day ?? m.today)} — {dayLabel(m.today)} · Brasília</small><small>Histórico diário disponível: últimos 30 dias.</small></div><Legend /></div>
     </section>
 
     <div className="cu-grid">
@@ -97,7 +100,7 @@ export function ClientUsagePanel({ data }: { data: ClientDashboardData }) {
           <small className="cu-note">{remaining != null && avgDay > 0 ? <>Dura cerca de <b>{fmt(remaining / avgDay)} dias</b> no seu ritmo atual</> : main?.daily ? "Franquia renovada à meia-noite de Brasília" : "Sem consumo médio para estimar a duração"}</small>
           <div className="cu-pair"><div><h5>MÉDIA POR DIA</h5><b>{fmt(avgDay)}</b></div><div><h5>DIAS COM USO</h5><b>{m.month.filter((d) => d.tokens > 0).length} <small>/ 30</small></b></div></div>
           <div className="cu-week"><div className="cu-head"><h5>ATIVIDADE</h5><small>4 semanas</small></div>
-            <div className="cu-wgrid">{["S", "T", "Q", "Q", "S", "S", "D"].map((l, i) => <span key={i}>{l}</span>)}{weeks.flat().map((d) => <i key={d.day} data-l={level(d.tokens, max30)} title={dayLabel(d.day)} />)}</div><Legend /></div>
+            <div className="cu-wgrid">{(lang === "en" ? ["M", "T", "W", "T", "F", "S", "S"] : ["S", "T", "Q", "Q", "S", "S", "D"]).map((l, i) => <span key={i}>{l}</span>)}{weeks.flat().map((d) => <i key={d.day} data-l={level(d.tokens, max30)} title={dayLabel(d.day)} />)}</div><Legend /></div>
           <small className="cu-note">{main ? `Plano: ${main.planLabel}. O saldo só zera quando os tokens acabam; a validade da chave continua igual.` : "Nenhuma chave ligada à sua conta."}</small></section>
         <section className="cu-card"><h4>POR DIA</h4><table className="cu-table"><thead><tr><th>DIA</th><th>TOKENS</th><th>PEDIDOS</th></tr></thead><tbody>
           {m.month.filter((d) => d.tokens > 0).reverse().map((d) => <tr key={d.day}><td>{dayLabel(d.day)}</td><td>{fmt(d.tokens)}</td><td>{fmt(m.reqByDay.get(d.day) ?? 0)}</td></tr>)}
@@ -115,7 +118,7 @@ export function ClientUsagePanel({ data }: { data: ClientDashboardData }) {
     <section className="cu-card"><div className="cu-head"><div><h3>// Chamadas</h3><p className="cu-sub">Cada chamada à API, com status, tempo, tokens e modelo.</p></div><label className="cu-check"><input type="checkbox" checked={onlyErrors} onChange={(e) => setOnlyErrors(e.target.checked)} />Só erros</label></div>
       <small className="cu-note">Últimas {fmt(shown.length)} chamadas</small>
       <div className="cu-scroll"><table className="cu-table cu-calls"><thead><tr><th>CONCLUÍDA EM</th><th>ENTRADA</th><th>CACHE</th><th>SAÍDA</th><th>TEMPO</th><th>MODELO</th><th>STATUS</th></tr></thead><tbody>
-        {shown.map((c, i) => { const ok = c.status != null && c.status >= 200 && c.status < 300; return <tr key={i}><td>{new Date(c.at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</td><td>{c.input ? fmt(c.input) : "—"}</td><td>{c.cache ? fmt(c.cache) : "—"}</td><td>{c.output ? fmt(c.output) : "—"}</td><td>{c.ms != null ? `${(c.ms / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} s` : "—"}</td><td><code>{c.model}</code></td><td><span className={c.status == null ? "cu-st is-wait" : ok ? "cu-st" : "cu-st is-err"}>{c.status == null ? "Em andamento" : ok ? "Sucesso" : `Erro ${c.status}`}</span></td></tr>; })}
+        {shown.map((c, i) => { const ok = c.status != null && c.status >= 200 && c.status < 300; return <tr key={i}><td>{new Date(c.at).toLocaleString(locale, { timeZone: "America/Sao_Paulo" })}</td><td>{c.input ? fmt(c.input) : "—"}</td><td>{c.cache ? fmt(c.cache) : "—"}</td><td>{c.output ? fmt(c.output) : "—"}</td><td>{c.ms != null ? `${(c.ms / 1000).toLocaleString(locale, { maximumFractionDigits: 2 })} s` : "—"}</td><td><code>{c.model}</code></td><td><span className={c.status == null ? "cu-st is-wait" : ok ? "cu-st" : "cu-st is-err"}>{c.status == null ? "Em andamento" : ok ? "Sucesso" : `Erro ${c.status}`}</span></td></tr>; })}
         {!shown.length && <tr><td colSpan={7}>Nenhuma chamada registrada</td></tr>}</tbody></table></div></section>
 
     <section className="cu-card"><h3>Por período</h3><p className="cu-sub">Tokens contados em cada intervalo</p>

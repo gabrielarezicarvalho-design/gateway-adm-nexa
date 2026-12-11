@@ -128,3 +128,7 @@
 - [x] Preencher o círculo somente ao atingir 5.000.000.000 tokens no dia (meta confirmada por Gabriel).
 - [x] Testar captura atômica com dados fictícios revertidos, virada do dia e leitura na conta do dono; 126 testes passaram.
 - [ ] Observar incremento no painel com uma nova resposta real do fornecedor: aguarda nova chamada; não houve consumo novo durante a conferência.
+
+# Tradução completa das páginas do cliente
+- [x] Completar inglês em Minha Chave, Nexa Cloud, Docs, Status, Reembolso, Termos e Entrar, incluindo estados e textos dinâmicos.
+- [x] Conferir alternância de idioma, navegação, abas autenticadas e persistência sem alterar dados dos clientes. Conta temporária real e cards preenchidos com respostas fictícias isoladas; 27 testes passaram.

@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowUpRight, FileText, ShieldCheck, Wallet } from "lucide-r
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import iconAsset from "@/assets/nexa_cloud_logo.png.asset.json";
+import { LanguageProvider } from "@/nexa-cloud/lib/i18n";
+import { LanguageToggle } from "./LanguageToggle";
 
 export const SUPPORT_WHATSAPP = "https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2";
 
@@ -11,7 +13,7 @@ export function Brand() {
 }
 
 export function BackButton() {
-  return <Button asChild className="gateway-button"><Link to="/nexa-cloud"><ArrowLeft size={15} />Voltar ao site</Link></Button>;
+  return <><LanguageToggle /><Button asChild className="gateway-button"><Link to="/nexa-cloud"><ArrowLeft size={15} />Voltar ao site</Link></Button></>;
 }
 
 export function PagesFooter({ top = false }: { top?: boolean }) {
@@ -42,5 +44,5 @@ export function LegalPage({ title, description, children }: { title: string; des
 
 /** Envolve cada página no escopo de estilos do Tokens Pro. */
 export function NexaScope({ children }: { children: ReactNode }) {
-  return <div className="nexa-scope min-h-screen">{children}</div>;
+  return <div className="nexa-scope min-h-screen"><LanguageProvider>{children}</LanguageProvider></div>;
 }

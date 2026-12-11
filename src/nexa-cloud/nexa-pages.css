@@ -235,6 +235,14 @@
   .nexa-scope .docs-table{display:block;overflow-x:auto;}
 }
 
+/* The language control and translated navigation must fit narrow screens. */
+@media (max-width:600px){
+  .nexa-scope :is(.docs-header,.status-header,.legal-header){height:auto;min-height:62px;}
+  .nexa-scope :is(.docs-header,.status-header,.legal-header) .header-inner{flex-wrap:wrap;gap:12px;padding-block:12px;}
+  .nexa-scope :is(.docs-header,.status-header,.legal-header) nav{flex-wrap:wrap;gap:8px;max-width:100%;margin-left:auto;}
+  .nexa-scope :is(.docs-header,.status-header,.legal-header) .gateway-button{font-size:12px;padding-inline:10px;}
+}
+
 
 /* Tokens Pro: cores de estado e textos claros sobre o fundo escuro */
 .nexa-scope { --client-dot-green: oklch(0.78 0.19 150); --client-dot-amber: oklch(0.8 0.15 80); --client-danger: oklch(0.65 0.22 25); }
