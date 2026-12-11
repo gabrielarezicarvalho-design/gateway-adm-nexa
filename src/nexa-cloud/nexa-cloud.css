@@ -2044,3 +2044,6 @@
 .nexa-scope .login-cookies p b { color: oklch(0.84 0.2 150); }
 .nexa-scope .cookies-essenciais { background: transparent; color: oklch(0.95 0.01 160); border-color: oklch(0.84 0.2 150 / 0.5); }
 .nexa-scope .cookies-aceitar { color: #000; }
+
+/* Tokens Pro: testimonial cards */
+.nexa-scope .whatsapp-testimonial { background: oklch(0.2 0.02 160 / 0.85); border: 1px solid oklch(0.84 0.2 150 / 0.25); border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px -15px oklch(0 0 0 / 0.6); }
