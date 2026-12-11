@@ -6,7 +6,7 @@ import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
 import { LanguageToggle } from "@/nexa-cloud/components/LanguageToggle";
 import logoAsset from "@/assets/nexa_cloud_logo.png.asset.json";
-import loginArtwork from "@/nexa-cloud/assets/ai-tokens-login.webp.asset.json";
+import loginArtwork from "@/nexa-cloud/assets/ai-tokens-login-dark.webp.asset.json";
 
 const logo = logoAsset.url;
 
