@@ -18,6 +18,7 @@ import claudeEyesOpen from "@/nexa-cloud/assets/claude-eyes-open.svg.asset.json"
 import { useLang } from "@/nexa-cloud/lib/i18n";
 import { LanguageToggle } from "@/nexa-cloud/components/LanguageToggle";
 import { ANALYTICS_CONSENT_KEY, setAnalyticsConsent } from '@/nexa-cloud/lib/site-analytics';
+import { useClientUser } from '@/nexa-cloud/client/useClientUser';
 
 const icon = iconAsset.url;
 const COMANDOS: Record<"win" | "unix", string> = {
@@ -202,11 +203,10 @@ function useCurta() {
   return curta;
 }
 
-function Header({ onPlanos }: { onPlanos: (m: "essencial" | "ilimitado") => (e: { preventDefault: () => void }) => void }) {
-  const user = null;
+function Header({ onPlanos, signedIn }: { onPlanos: (m: "essencial" | "ilimitado") => (e: { preventDefault: () => void }) => void; signedIn: boolean }) {
   const curta = useCurta();
   const { t } = useLang();
-  return <header className="site-header"><div className="wide header-inner"><a className="brand" href="/nexa-cloud"><img src={icon} alt="" /> <b>TOKENS <em>PRO</em></b></a><nav><LanguageToggle />{user ? <Link className="wa-account header-account" to="/minha-chave">{curta ? t("PAINEL") : t("MEU PAINEL")}</Link> : <Link className="wa-account header-account" to="/entrar">{t("ENTRAR")}</Link>}<a className="dark-button" href="#essencial" onClick={onPlanos("essencial")}>{curta ? t("PLANOS") : t("VER PLANOS")}</a></nav></div></header>;
+  return <header className="site-header"><div className="wide header-inner"><a className="brand" href="/nexa-cloud"><img src={icon} alt="" /> <b>TOKENS <em>PRO</em></b></a><nav><LanguageToggle />{signedIn ? <Link className="wa-account header-account" to="/minha-chave">{t("PAINEL")}</Link> : <Link className="wa-account header-account" to="/entrar">{t("ENTRAR")}</Link>}<a className="dark-button" href="#essencial" onClick={onPlanos("essencial")}>{curta ? t("PLANOS") : t("VER PLANOS")}</a></nav></div></header>;
 }
 
 function ClaudeWalker() {
@@ -341,15 +341,15 @@ const faqs: [string, string][] = [
 
 export function NexaCloudHome() {
   const { t } = useLang();
+  const { user } = useClientUser();
   const [cookies, setCookies] = useState(true);
   useEffect(() => { setCookies(localStorage.getItem(ANALYTICS_CONSENT_KEY) === null); }, []);
   const chooseCookies = (accepted: boolean) => { setAnalyticsConsent(accepted); setCookies(false); };
-  const user = null;
   const irPara = (m: "essencial" | "ilimitado") => (e: { preventDefault: () => void }) => {
     e.preventDefault();
     setTimeout(() => document.getElementById(m)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   };
-  return <div className="nexus-page gateway-home"><Header onPlanos={irPara} /><main>
+  return <div className="nexus-page gateway-home"><Header onPlanos={irPara} signedIn={!!user} /><main>
     <section className="gateway-hero"><img className="gateway-hero-photo" src={workspace} alt="Estação de trabalho com computador para desenvolver projetos" width={1920} height={1024} fetchPriority="high" /><div className="wide gateway-hero-inner"><div className="gateway-hero-copy"><p className="eyebrow">{t("SEU PRÓXIMO PASSO PASSA AQUI.")}</p><h1>TOKENS PRO<span>{t("Gateway de IA.")}</span></h1><p className="lead">{t("Seu código. Suas ideias. Uma conexão que você controla. Claude Code e OpenCode, com a sua chave TOKENS PRO.")}</p><div className="gateway-hero-actions"><Button asChild className="gateway-button"><a href="#essencial" onClick={irPara("essencial")}>{t("Escolher meu plano")} <ArrowRight /></a></Button><Button asChild variant="outline" className="gateway-secondary"><Link to="/entrar"><User size={14} />{t("Já tenho chave")}</Link></Button></div><div className="gateway-hero-notes"><span><Check size={12} /> {t("Entrega após o PIX")}</span><span><ShieldCheck size={12} /> {t("Acesso individual")}</span></div></div><GatewayTerminal /></div></section>
     <div className="gateway-compatibility"><div className="wide"><small>{t("Uma conexão. O seu ambiente de trabalho.")}</small><div><span><Sparkles />Claude</span><span><Terminal />Claude Code</span><span><Code2 />OpenCode</span><span><Monitor />VS Code</span></div></div></div>
     <GatewayBenefits /><GatewayEnvironments />
@@ -396,7 +396,7 @@ export function NexaCloudHome() {
     </a>
     <div className="wa-bar-acoes">
       {user
-        ? <Link className="wa-account" to="/minha-chave"><span className="wa-account-label">{t("MEU PAINEL")}</span></Link>
+        ? <Link className="wa-account" to="/minha-chave"><span className="wa-account-label">{t("PAINEL")}</span></Link>
         : <Link className="wa-account" to="/entrar"><span className="wa-account-label">{t("ENTRAR")}</span></Link>}
       <a className="dark-button" href="#essencial" onClick={irPara("essencial")}>{t("VER PLANOS")}</a>
     </div>
