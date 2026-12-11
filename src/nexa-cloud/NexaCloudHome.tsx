@@ -10,7 +10,7 @@ import { ClaudeCodeInstaller } from "@/nexa-cloud/components/ClaudeCodeInstaller
 import { Check, Clock, Mail, MessageSquare, Monitor, Sparkles, Terminal, User, Wallet } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import iconAsset from "@/nexa-cloud/assets/cluster-cripto-verde.png.asset.json";
+import iconAsset from "@/nexa-cloud/assets/logo-chevron-verde.png.asset.json";
 import claudeMascote from "@/nexa-cloud/assets/claude-mascote.gif.asset.json";
 import claudeEyesClosed from "@/nexa-cloud/assets/claude-eyes-closed.svg.asset.json";
 import claudeEyesOpen from "@/nexa-cloud/assets/claude-eyes-open.svg.asset.json";
