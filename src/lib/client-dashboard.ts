@@ -18,6 +18,7 @@ export type ClientKey = {
 };
 export type ClientUsageDay = { day: string; tokens: number };
 export type ClientModelUsage = { model: string; tokens: number; requests: number };
+export type ClientCall = { at: string; input: number; output: number; cache: number; ms: number | null; model: string; status: number | null; state: string };
 export type ClientDashboardData = {
   email: string;
   verified: boolean;
@@ -25,6 +26,7 @@ export type ClientDashboardData = {
   keys: ClientKey[];
   daily: ClientUsageDay[];
   modelUsage: ClientModelUsage[];
+  calls: ClientCall[];
 };
 
 /** A key is usable only when active, not expired and not out of balance. */

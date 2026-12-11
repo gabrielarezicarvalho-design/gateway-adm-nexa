@@ -1,3 +1,4 @@
+import { ClientUsagePanel } from "./ClientUsagePanel";
 import { useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { Link } from "@tanstack/react-router";
@@ -88,7 +89,7 @@ export function ClientDashboard({ user }: { user: User }) {
               </div>
             </>}
 
-            {tab === "uso" && <section className="client-section"><div className="client-section-heading"><div><h2>Histórico de uso</h2><p>Últimos 30 dias · {format(month.reduce((s, d) => s + d.tokens, 0))} tokens</p></div><Button variant="outline" size="sm" onClick={() => void refetch()} disabled={isFetching}><RefreshCw className={isFetching ? "animate-spin" : undefined} />Atualizar</Button></div><UsageChart days={month} height={300} /><h3 style={{ marginTop: 24 }}>Por modelo</h3><ModelList rows={data.modelUsage} /></section>}
+            {tab === "uso" && <ClientUsagePanel data={data} />}
 
             {tab === "modelos" && <ClientModelsPanel keys={keys} />}
             {tab === "chaves" && <ClientKeysPanel keys={keys} />}

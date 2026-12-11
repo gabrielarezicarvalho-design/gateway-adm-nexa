@@ -18,7 +18,7 @@ export const getClientDashboard = createServerFn({ method: "GET" })
     const verified = !!user.email_confirmed_at;
     const meta = user.user_metadata ?? {};
     const name = String(meta["display_name"] || meta["full_name"] || meta["name"] || email.split("@")[0] || "cliente");
-    const empty: ClientDashboardData = { email, verified, name, keys: [], daily: [], modelUsage: [] };
+    const empty: ClientDashboardData = { email, verified, name, keys: [], daily: [], modelUsage: [], calls: [] };
     if (!email || !verified) return empty;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -32,11 +32,14 @@ export const getClientDashboard = createServerFn({ method: "GET" })
     const owners = [...new Set(keys.map((k) => k.user_id))];
     const since = new Date(Date.now() - 31 * 864e5).toISOString().slice(0, 10);
     const today = new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
-    const [totals, daily, models, combos] = await Promise.all([
+    const [totals, daily, models, combos, logs] = await Promise.all([
       supabaseAdmin.from("api_key_usage").select("api_key_id,total_tokens,messages_count").in("api_key_id", ids),
       supabaseAdmin.from("api_key_usage_daily").select("api_key_id,usage_date,total_tokens").in("api_key_id", ids).gte("usage_date", since),
       supabaseAdmin.from("api_key_model_usage").select("api_key_id,model,total_tokens,messages_count").in("api_key_id", ids),
       supabaseAdmin.from("model_combos").select("user_id,name,enabled").in("user_id", owners),
+      supabaseAdmin.from("gateway_request_logs").select("created_at,input_tokens,output_tokens,cache_read_tokens,duration_ms,model,http_status,state,endpoint")
+        .in("api_key_id", ids).is("deleted_at", null).gte("created_at", new Date(Date.now() - 30 * 864e5).toISOString())
+        .not("endpoint", "ilike", "%count_tokens%").order("created_at", { ascending: false }).limit(2000),
     ]);
 
     const result: ClientKey[] = keys.map((k) => {
@@ -66,5 +69,6 @@ export const getClientDashboard = createServerFn({ method: "GET" })
       email, verified, name, keys: result,
       daily: [...dayMap].map(([day, tokens]) => ({ day, tokens })),
       modelUsage: [...modelMap].map(([model, v]) => ({ model, ...v })).sort((a, b) => b.tokens - a.tokens),
+      calls: (logs.data ?? []).map((r) => ({ at: r.created_at, input: Number(r.input_tokens ?? 0), output: Number(r.output_tokens ?? 0), cache: Number(r.cache_read_tokens ?? 0), ms: r.duration_ms, model: r.model, status: r.http_status, state: r.state })),
     };
   });
