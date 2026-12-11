@@ -9,7 +9,7 @@ import { ClaudeCodeInstaller } from "@/nexa-cloud/components/ClaudeCodeInstaller
 import { Check, Clock, Mail, MessageSquare, Monitor, Sparkles, Terminal, User, Wallet } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import iconAsset from "./assets/nexus/nexa-logo.png.asset.json";
+import iconAsset from "@/assets/nexa_cloud_logo.png.asset.json";
 import claudeMascote from "@/nexa-cloud/assets/claude-mascote.gif.asset.json";
 import claudeEyesClosed from "@/nexa-cloud/assets/claude-eyes-closed.svg.asset.json";
 import claudeEyesOpen from "@/nexa-cloud/assets/claude-eyes-open.svg.asset.json";
@@ -34,7 +34,7 @@ cd "C:\\CAMINHO\\DO\\PROJETO"
   "provider": {
     "nexa": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "NEXA API",
+      "name": "TOKENS PRO API",
       "options": {
         "baseURL": "https://tokenspro.site/api/public/v1",
         "apiKey": "{env:NEXA_API_KEY}"
@@ -49,12 +49,12 @@ cd "C:\\CAMINHO\\DO\\PROJETO"
 }
 
 5. Abra o OpenCode com: opencode
-6. Dentro dele, rode /models e selecione NEXA API → claude-sonnet-5-5
+6. Dentro dele, rode /models e selecione TOKENS PRO API → claude-sonnet-5-5
 
 OU PREFERE O CLAUDE CODE (terminal oficial)? Sem opencode.json:
 1. Entre na pasta do projeto:
 cd "C:\\CAMINHO\\DO\\PROJETO"
-2. No PowerShell, aponte para a ponte da NEXA:
+2. No PowerShell, aponte para a ponte da TOKENS PRO:
 $env:ANTHROPIC_BASE_URL = "https://tokenspro.site/api/public"
 3. Defina sua chave:
 $env:ANTHROPIC_AUTH_TOKEN = "SUA_CHAVE_AQUI"
@@ -75,7 +75,7 @@ cd ~/CAMINHO/DO/PROJETO
   "provider": {
     "nexa": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "NEXA API",
+      "name": "TOKENS PRO API",
       "options": {
         "baseURL": "https://tokenspro.site/api/public/v1",
         "apiKey": "{env:NEXA_API_KEY}"
@@ -90,12 +90,12 @@ cd ~/CAMINHO/DO/PROJETO
 }
 
 5. Abra o OpenCode com: opencode
-6. Dentro dele, rode /models e selecione NEXA API → claude-sonnet-5-5
+6. Dentro dele, rode /models e selecione TOKENS PRO API → claude-sonnet-5-5
 
 OU PREFERE O CLAUDE CODE (terminal oficial)? Sem opencode.json:
 1. Entre na pasta do projeto:
 cd ~/CAMINHO/DO/PROJETO
-2. No Terminal, aponte para a ponte da NEXA:
+2. No Terminal, aponte para a ponte da TOKENS PRO:
 export ANTHROPIC_BASE_URL="https://tokenspro.site/api/public"
 3. Defina sua chave:
 export ANTHROPIC_AUTH_TOKEN="SUA_CHAVE_AQUI"
@@ -104,7 +104,7 @@ export ANTHROPIC_AUTH_TOKEN="SUA_CHAVE_AQUI"
 };
 
 function JsonConfig() {
-  return <pre>{"{"}{"\n"}  "$schema": "https://opencode.ai/config.json",{"\n"}  "provider": {"{"}{"\n"}    "nexa": {"{"}{"\n"}      "npm": "@ai-sdk/openai-compatible",{"\n"}      "name": "NEXA API",{"\n"}      "options": {"{"}{"\n"}        "baseURL": "https://tokenspro.site/api/public/v1",{"\n"}        "apiKey": "{`{`}env:NEXA_API_KEY{"}"}"{"\n"}      {"}"},{"\n"}      "models": {"{"}{"\n"}        "claude-sonnet-5-5": {"{"}{"\n"}          "name": "claude-sonnet-5-5"{"\n"}        {"}"}{"\n"}      {"}"}{"\n"}    {"}"}{"\n"}  {"}"}{"\n"}{"}"}</pre>;
+  return <pre>{"{"}{"\n"}  "$schema": "https://opencode.ai/config.json",{"\n"}  "provider": {"{"}{"\n"}    "nexa": {"{"}{"\n"}      "npm": "@ai-sdk/openai-compatible",{"\n"}      "name": "TOKENS PRO API",{"\n"}      "options": {"{"}{"\n"}        "baseURL": "https://tokenspro.site/api/public/v1",{"\n"}        "apiKey": "{`{`}env:NEXA_API_KEY{"}"}"{"\n"}      {"}"},{"\n"}      "models": {"{"}{"\n"}        "claude-sonnet-5-5": {"{"}{"\n"}          "name": "claude-sonnet-5-5"{"\n"}        {"}"}{"\n"}      {"}"}{"\n"}    {"}"}{"\n"}  {"}"}{"\n"}{"}"}</pre>;
 }
 
 function CopiarComandos({ so }: { so: "win" | "unix" }) {
@@ -140,7 +140,7 @@ function PassosWin() {
     <p>{t("4. Crie o arquivo de configuração — não cole o JSON direto no PowerShell. Execute")} <b>notepad .\opencode.json</b> {t("e cole no Bloco de Notas:")}</p>
     <JsonConfig />
     <p>{t("Salve o arquivo e feche o Bloco de Notas.")}</p>
-    <p>{t("5. Abra o OpenCode com")} <b>opencode</b>. {t("6. Dentro dele, rode")} <b>/models</b> {t("e selecione")} <b>NEXA API → claude-sonnet-5-5</b>. {t("Pronto, é só usar.")}</p>
+    <p>{t("5. Abra o OpenCode com")} <b>opencode</b>. {t("6. Dentro dele, rode")} <b>/models</b> {t("e selecione")} <b>TOKENS PRO API → claude-sonnet-5-5</b>. {t("Pronto, é só usar.")}</p>
     <hr />
     <p><b>{t("Ou use o Claude Code")}</b>{t(", o terminal oficial da Anthropic — sem opencode.json. No PowerShell, na pasta do projeto:")}</p>
     <pre>$env:ANTHROPIC_BASE_URL = "https://tokenspro.site/api/public"</pre>
@@ -161,7 +161,7 @@ function PassosUnix() {
     <pre>cd ~/CAMINHO/DO/PROJETO</pre>
     <p>{t("4. Crie o arquivo de configuração com um editor de texto. No Terminal, rode")} <b>nano opencode.json</b>{t(", cole o conteúdo abaixo, salve com")} <b>Ctrl+O</b> {t("e feche com")} <b>Ctrl+X</b>:</p>
     <JsonConfig />
-    <p>{t("5. Abra o OpenCode com")} <b>opencode</b>. {t("6. Dentro dele, rode")} <b>/models</b> {t("e selecione")} <b>NEXA API → claude-sonnet-5-5</b>. {t("Pronto, é só usar.")}</p>
+    <p>{t("5. Abra o OpenCode com")} <b>opencode</b>. {t("6. Dentro dele, rode")} <b>/models</b> {t("e selecione")} <b>TOKENS PRO API → claude-sonnet-5-5</b>. {t("Pronto, é só usar.")}</p>
     <hr />
     <p><b>{t("Ou use o Claude Code")}</b>{t(", o terminal oficial da Anthropic — sem opencode.json. No Terminal, na pasta do projeto:")}</p>
     <pre>export ANTHROPIC_BASE_URL="https://tokenspro.site/api/public"</pre>
@@ -204,7 +204,7 @@ function Header({ onPlanos }: { onPlanos: (m: "essencial" | "ilimitado") => (e: 
   const user = null;
   const curta = useCurta();
   const { t } = useLang();
-  return <header className="site-header"><div className="wide header-inner"><a className="brand" href="/nexa-cloud"><img src={icon} alt="" /> <b>NEXA <em>CLOUD</em></b></a><nav><LanguageToggle />{user ? <Link className="wa-account header-account" to="/">{curta ? t("PAINEL") : t("MEU PAINEL")}</Link> : <Link className="wa-account header-account" to="/">{t("ENTRAR")}</Link>}<a className="dark-button" href="#essencial" onClick={onPlanos("essencial")}>{curta ? t("PLANOS") : t("VER PLANOS")}</a></nav></div></header>;
+  return <header className="site-header"><div className="wide header-inner"><a className="brand" href="/nexa-cloud"><img src={icon} alt="" /> <b>TOKENS <em>PRO</em></b></a><nav><LanguageToggle />{user ? <Link className="wa-account header-account" to="/">{curta ? t("PAINEL") : t("MEU PAINEL")}</Link> : <Link className="wa-account header-account" to="/">{t("ENTRAR")}</Link>}<a className="dark-button" href="#essencial" onClick={onPlanos("essencial")}>{curta ? t("PLANOS") : t("VER PLANOS")}</a></nav></div></header>;
 }
 
 function ClaudeWalker() {
@@ -328,10 +328,10 @@ const faqs: [string, string][] = [
   ["Funciona com o meu projeto do Lovable?", "Sim. O Claude Code trabalha no repositório do projeto no seu computador e envia as alterações normalmente."],
   ["Preciso saber programar?", "Não. Você pode dar os comandos em português, explicando o que quer mudar no projeto."],
   ["Tem limite de tokens?", "No Essencial, o limite é o pacote comprado e não há prazo. No ilimitado, não há conta de tokens durante o período."],
-  ["É o Claude Code oficial mesmo ou é um clone?", "É o Claude Code oficial da Anthropic, instalado pelo instalador oficial. A NEXA fornece o acesso por API."],
+  ["É o Claude Code oficial mesmo ou é um clone?", "É o Claude Code oficial da Anthropic, instalado pelo instalador oficial. A TOKENS PRO fornece o acesso por API."],
   ["Quais modelos eu consigo usar?", "Opus 5.5, Opus 5, Fable 5.2, Fable 5.1, Sonnet 5.5 e Haiku 5.5."],
   ["Quando meu período começa e o que acontece quando acaba?", "O período começa na emissão da chave e não pausa. Ao terminar, a chave deixa de autenticar."],
-  ["Meu código passa por vocês?", "As chamadas passam pela ponte da NEXA, que autentica a chave e repassa ao provedor."],
+  ["Meu código passa por vocês?", "As chamadas passam pela ponte da TOKENS PRO, que autentica a chave e repassa ao provedor."],
   ["Posso usar a chave em mais de um computador?", "A chave é individual e pode ser usada por uma pessoa."],
   ["Como eu pago e quando recebo a chave?", "Você pode pagar por PIX ou transferência Revolut em euro. A chave chega no e-mail assim que o pagamento é aprovado."],
   ["E se der problema?", "Fale com o suporte. Se a chave não chegar ou não autenticar, a equipe resolve ou orienta o reembolso."],
@@ -348,27 +348,27 @@ export function NexaCloudHome() {
     setTimeout(() => document.getElementById(m)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   };
   return <div className="nexus-page gateway-home"><Header onPlanos={irPara} /><main>
-    <section className="gateway-hero"><img className="gateway-hero-photo" src={workspace} alt="Estação de trabalho com computador para desenvolver projetos" width={1920} height={1024} fetchPriority="high" /><div className="wide gateway-hero-inner"><div className="gateway-hero-copy"><p className="eyebrow">{t("SEU PRÓXIMO PASSO PASSA AQUI.")}</p><h1>NEXA CLOUD<span>{t("Gateway de IA.")}</span></h1><p className="lead">{t("Seu código. Suas ideias. Uma conexão que você controla. Claude Code e OpenCode, com a sua chave NEXA.")}</p><div className="gateway-hero-actions"><Button asChild className="gateway-button"><a href="#essencial" onClick={irPara("essencial")}>{t("Escolher meu plano")} <ArrowRight /></a></Button><Button asChild variant="outline" className="gateway-secondary"><Link to="/"><User size={14} />{t("Já tenho chave")}</Link></Button></div><div className="gateway-hero-notes"><span><Check size={12} /> {t("Entrega após o PIX")}</span><span><ShieldCheck size={12} /> {t("Acesso individual")}</span></div></div><GatewayTerminal /></div></section>
+    <section className="gateway-hero"><img className="gateway-hero-photo" src={workspace} alt="Estação de trabalho com computador para desenvolver projetos" width={1920} height={1024} fetchPriority="high" /><div className="wide gateway-hero-inner"><div className="gateway-hero-copy"><p className="eyebrow">{t("SEU PRÓXIMO PASSO PASSA AQUI.")}</p><h1>TOKENS PRO<span>{t("Gateway de IA.")}</span></h1><p className="lead">{t("Seu código. Suas ideias. Uma conexão que você controla. Claude Code e OpenCode, com a sua chave TOKENS PRO.")}</p><div className="gateway-hero-actions"><Button asChild className="gateway-button"><a href="#essencial" onClick={irPara("essencial")}>{t("Escolher meu plano")} <ArrowRight /></a></Button><Button asChild variant="outline" className="gateway-secondary"><Link to="/"><User size={14} />{t("Já tenho chave")}</Link></Button></div><div className="gateway-hero-notes"><span><Check size={12} /> {t("Entrega após o PIX")}</span><span><ShieldCheck size={12} /> {t("Acesso individual")}</span></div></div><GatewayTerminal /></div></section>
     <div className="gateway-compatibility"><div className="wide"><small>{t("Uma conexão. O seu ambiente de trabalho.")}</small><div><span><Sparkles />Claude</span><span><Terminal />Claude Code</span><span><Code2 />OpenCode</span><span><Monitor />VS Code</span></div></div></div>
     <GatewayBenefits /><GatewayEnvironments />
     <section className="wide pricing-section" id="essencial"><div className="section-heading"><p className="eyebrow">{t("UM PLANO PARA CADA PRÓXIMO PASSO.")}</p><h2>{t("Qual é o tamanho da sua")}<br />{t("próxima ideia?")}</h2><p>{t("Escolha seu acesso. Os modelos estão incluídos em todos os planos.")}</p></div><SitePlans /><p className="pricing-nota">{t("Planos mensais Claude e GPT: 30 dias a partir da emissão da chave. Pro, Max e Enterprise pausam por 1 hora ao atingir o limite de tokens e depois liberam tudo de novo; Teams não tem limite. Combo 5x e 20x: limite diário de tokens, renovado à meia-noite (horário de Brasília).")}</p><p className="pricing-contact"><Clock size={14} aria-hidden="true" /><span>{t("Quer testar primeiro?")}</span><a href="https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">{t("Fale com a equipe")}</a></p></section>
-    <section className="guarantee-section"><hr className="guarantee-divider" /><div className="wide"><div className="pricing-guarantee"><img className="guarantee-seal-img" src={seloGarantia.url} alt="Selo de garantia de 7 dias NEXA" width={110} height={110} loading="lazy" /><div><h3><ShieldCheck size={16} aria-hidden="true" />{t("3 dias de garantia se usar menos de 50% dos tokens")}</h3><p>{t("Não curtiu? Seu dinheiro volta inteiro, sem pergunta. Sem fidelidade: não renova sozinho. Pagamento por PIX. Cartão de crédito em breve.")}</p></div></div></div></section>
+    <section className="guarantee-section"><hr className="guarantee-divider" /><div className="wide"><div className="pricing-guarantee"><img className="guarantee-seal-img" src={seloGarantia.url} alt="Selo de garantia de 7 dias TOKENS PRO" width={110} height={110} loading="lazy" /><div><h3><ShieldCheck size={16} aria-hidden="true" />{t("3 dias de garantia se usar menos de 50% dos tokens")}</h3><p>{t("Não curtiu? Seu dinheiro volta inteiro, sem pergunta. Sem fidelidade: não renova sozinho. Pagamento por PIX. Cartão de crédito em breve.")}</p></div></div></div></section>
     <GatewayCompare />
     <section className="gateway-band gateway-setup" id="configuracao"><div className="wide"><div className="gateway-centered-heading"><p className="eyebrow">{t("DA SUA CHAVE AO SEU PROJETO.")}</p><h2>{t("Seu próximo projeto")}<br /><em>{t("começa com uma conexão.")}</em></h2></div><GatewayConfiguration /><div className="gateway-assistance"><ClaudeCodeInstaller /></div><details className="cc-det"><summary>{t("Ver os comandos")}<span className="sinal" aria-hidden="true" /></summary><div className="cc-det-corpo"><PassosConexao /></div></details></div></section>
-    <section className="gateway-band gateway-tutorial" id="video"><div className="wide"><div className="gateway-centered-heading"><p className="eyebrow">{t("VEJA A CONEXÃO ACONTECER.")}</p><h2>Claude Code + NEXA CLOUD</h2><p>{t("Do pedido em português à edição do seu projeto.")}</p></div><div className="video-frame"><iframe src="https://www.youtube.com/embed/7DyTxYUXCrw?si=bkaUsgyF--yleLIe" title="Tutorial NEXA CLOUD" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen loading="lazy" /></div><div className="gateway-video-notes"><span><Monitor />{t("Prepare seu ambiente")}</span><span><Terminal />{t("Conecte o Claude Code")}</span><span><Zap />{t("Comece seu projeto")}</span></div></div></section>
+    <section className="gateway-band gateway-tutorial" id="video"><div className="wide"><div className="gateway-centered-heading"><p className="eyebrow">{t("VEJA A CONEXÃO ACONTECER.")}</p><h2>Claude Code + TOKENS PRO</h2><p>{t("Do pedido em português à edição do seu projeto.")}</p></div><div className="video-frame"><iframe src="https://www.youtube.com/embed/7DyTxYUXCrw?si=bkaUsgyF--yleLIe" title="Tutorial TOKENS PRO" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen loading="lazy" /></div><div className="gateway-video-notes"><span><Monitor />{t("Prepare seu ambiente")}</span><span><Terminal />{t("Conecte o Claude Code")}</span><span><Zap />{t("Comece seu projeto")}</span></div></div></section>
     <GatewayConnectedTools />
-    <section className="gateway-band"><div className="wide"><p className="eyebrow">{t("O CAMINHO É MAIS SIMPLES.")}</p><h2>{t("Começar pode")}<br />{t("ser simples assim.")}</h2><div className="gateway-steps">{[{title:'Escolha seu plano',text:'Tokens ou período, no ritmo do seu projeto.'},{title:'Faça seu pagamento',text:'Pague pelo PIX e aguarde a aprovação.'},{title:'Copie sua chave',text:'Seu acesso fica disponível no painel NEXA.'},{title:'Abra as possibilidades',text:'Configure seu ambiente e comece a criar.'}].map((step,i)=><article key={step.title}><strong>0{i+1}</strong><h3>{t(step.title)}</h3><p>{t(step.text)}</p></article>)}</div></div></section>
+    <section className="gateway-band"><div className="wide"><p className="eyebrow">{t("O CAMINHO É MAIS SIMPLES.")}</p><h2>{t("Começar pode")}<br />{t("ser simples assim.")}</h2><div className="gateway-steps">{[{title:'Escolha seu plano',text:'Tokens ou período, no ritmo do seu projeto.'},{title:'Faça seu pagamento',text:'Pague pelo PIX e aguarde a aprovação.'},{title:'Copie sua chave',text:'Seu acesso fica disponível no painel TOKENS PRO.'},{title:'Abra as possibilidades',text:'Configure seu ambiente e comece a criar.'}].map((step,i)=><article key={step.title}><strong>0{i+1}</strong><h3>{t(step.title)}</h3><p>{t(step.text)}</p></article>)}</div></div></section>
     
     <GatewayAccessExplained />
     <WhatsAppTestimonials />
     <section className="wide faq" id="faq"><div><p className="eyebrow">{t("ANTES DE COMEÇAR.")}</p><h2>{t("Ainda ficou")}<br />{t("alguma dúvida?")}</h2><a className="gateway-text-link" href="https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">{t("Fale com a gente")} <ArrowRight size={14} /></a></div><div>{faqs.map(([q,a])=><details key={q}><summary>{t(q)}<span>+</span></summary><p>{t(a)}</p></details>)}</div></section>
     <section className="wide gateway-disclosure"><details><summary>{t("Antes de comprar: informações importantes")}</summary><p className="eyebrow">{t("LEIA ANTES DE PAGAR")}</p><ul><li><b>{t("Não somos a Anthropic, nem parceiros ou revendedores oficiais.")}</b> {t("Você compra acesso por API: a chave sk-nx-… autentica chamadas de API, e só isso.")}</li><li>{t("A chave não loga no claude.ai, no app de celular nem no Claude Desktop, e não vira plano Pro ou Max. Claude in Chrome e os connectors de Gmail, Drive e Notion não entram. MCP funciona normalmente, local e remoto.")}</li><li><b>{t("É no computador.")}</b> {t("O Claude Code é um programa de terminal e trabalha na pasta do projeto na sua máquina. No celular não roda.")}</li><li>{t("Seu código passa pela nossa ponte, que autentica a chave e repassa a chamada ao provedor. Se o seu projeto tem regra que proíbe isso, é motivo para não comprar aqui.")}</li><li>{t("Uma chave, uma pessoa: dividir suspende o acesso. Ritmo de até 100 milhões de tokens por hora no ilimitado e 80 milhões no Essencial. No ilimitado o relógio começa na emissão e não pausa; o Essencial vale até os tokens acabarem.")}</li></ul></details></section>
-    <section className="final-cta"><div className="wide final-cta-head"><p className="eyebrow">{t("A IDEIA É SUA. A CONEXÃO É NEXA.")}</p></div><div className="wide final-cta-card"><h2>{t("O próximo projeto é seu.")}<br /><em>{t("A conexão é NEXA CLOUD.")}</em></h2><p>{t("Uma chave para conectar seu próximo passo.")}</p><Button asChild className="gateway-button"><a href="#essencial" onClick={irPara('essencial')}>{t("Ver os planos")} <ArrowRight /></a></Button></div></section>
+    <section className="final-cta"><div className="wide final-cta-head"><p className="eyebrow">{t("A IDEIA É SUA. A CONEXÃO É TOKENS PRO.")}</p></div><div className="wide final-cta-card"><h2>{t("O próximo projeto é seu.")}<br /><em>{t("A conexão é TOKENS PRO.")}</em></h2><p>{t("Uma chave para conectar seu próximo passo.")}</p><Button asChild className="gateway-button"><a href="#essencial" onClick={irPara('essencial')}>{t("Ver os planos")} <ArrowRight /></a></Button></div></section>
     <section className="gateway-last-cta"><div className="wide"><p className="eyebrow">{t("PRONTO PARA COMEÇAR?")}</p><h2>{t("Agora, dê a ela")} <em>{t("espaço para")}<br />{t("acontecer.")}</em></h2><div className="gateway-hero-actions"><Button asChild className="gateway-button"><a href="#essencial" onClick={irPara('essencial')}>{t("Escolher meu plano")} <ArrowRight /></a></Button><Button asChild variant="outline" className="gateway-secondary"><a href="https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"><MessageSquare />{t("Falar no WhatsApp")}</a></Button></div></div></section>
   </main>
   <footer className="site-footer"><div className="wide footer-grid">
     <div className="footer-brand">
-      <a className="footer-logo" href="/nexa-cloud"><img src={icon} alt="Nexa Cloud" /><span><b>Nexa</b> <em>Cloud</em></span></a>
+      <a className="footer-logo" href="/nexa-cloud"><img src={icon} alt="Tokens Pro" /><span><b>Tokens</b> <em>Pro</em></span></a>
       <p>{t("O Claude Code destrava o seu projeto do Lovable, com acesso por API e atendimento em português.")}</p>
       <div className="footer-social">
         <a href="https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Grupo no WhatsApp"><svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.79 5.73-12.79 12.79 0 2.25.59 4.45 1.71 6.39L3.2 28.8l6.59-1.73a12.76 12.76 0 0 0 6.21 1.59h.01c7.06 0 12.79-5.73 12.79-12.79 0-3.42-1.33-6.63-3.74-9.04a12.7 12.7 0 0 0-9.06-3.63Zm0 23.44h-.01a10.62 10.62 0 0 1-5.4-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.6 10.6 0 0 1-1.63-5.67c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.5 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.63-10.63 10.63Zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.42 4.79.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37Z" /></svg></a>
@@ -381,7 +381,7 @@ export function NexaCloudHome() {
   </div>
   <p className="footer-cnpj">CNPJ - 65.146.817/0001-18</p>
   <p className="footer-legal-nota">{t("Não somos a Anthropic, nem parceiros, revendedores oficiais ou patrocinados por ela.")}</p>
-  <div className="wide footer-bottom"><p>{t("© 2026 NEXA CLOUD. Todos os direitos reservados.")}</p><span className="footer-pill">Desenvolvido pela Nexa Pro</span></div></footer>
+  <div className="wide footer-bottom"><p>{t("© 2026 TOKENS PRO. Todos os direitos reservados.")}</p><span className="footer-pill">Desenvolvido pela Tokens Pro</span></div></footer>
   <div className="wa-bar">
     <a className="wa-link" href="https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
       <span className="wa-icon" aria-hidden="true">

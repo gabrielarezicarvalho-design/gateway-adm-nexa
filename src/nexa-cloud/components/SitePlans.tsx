@@ -61,7 +61,7 @@ function PlanCard({ plan, onBuy, byPeriod, family }: { plan: Plan; onBuy: (plan:
   const familyPrefix = family === "claude" ? "Claude" : family === "openai" ? "GPT" : "Claude + GPT";
   const sizeLabel = byPeriod ? `${familyPrefix} ${parts[0]}` : parts[0];
   return <article className={`plan-card${plan.best ? " best" : ""}`}>
-    <div className="plan-body"><span className="gateway-plan-tag">{plan.best ? t("MELHOR VALOR") : "NEXA CLOUD"}</span><h3>{parts[1] || t('ACESSO À API')}</h3><div className={`gateway-plan-size${byPeriod && family === "combo" ? " gateway-plan-size--combo" : ""}`}>{sizeLabel} <small>{t(byPeriod ? "de acesso" : "de tokens")}</small></div><div className="price"><small>R$</small>{plan.price}</div>
+    <div className="plan-body"><span className="gateway-plan-tag">{plan.best ? t("MELHOR VALOR") : "TOKENS PRO"}</span><h3>{parts[1] || t('ACESSO À API')}</h3><div className={`gateway-plan-size${byPeriod && family === "combo" ? " gateway-plan-size--combo" : ""}`}>{sizeLabel} <small>{t(byPeriod ? "de acesso" : "de tokens")}</small></div><div className="price"><small>R$</small>{plan.price}</div>
       {plan.old ? <><p className="deal"><s>{plan.old}</s> <b>{plan.discount}</b></p><p>{plan.detail}</p></> : <p>{plan.detail || t('Pagamento único via PIX')}</p>}
       <div className="mt-4">
         <span className="text-xs font-semibold text-foreground">{t("Modelos incluídos")}</span>

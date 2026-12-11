@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { gptMonthlyPlanPreviews, monthlyPlanPreviews, monthlyPreviewCanCheckout } from '@/nexa-cloud/lib/monthly-plan-preview';
-import logoAsset from '@/nexa-cloud/assets/nexus/nexa-logo.png.asset.json';
+import logoAsset from '@/assets/nexa_cloud_logo.png.asset.json';
 import { useLang } from '@/nexa-cloud/lib/i18n';
 
 type MonthlyPreview = (typeof monthlyPlanPreviews)[number] | (typeof gptMonthlyPlanPreviews)[number];
@@ -30,7 +30,7 @@ export function MonthlyPlanCards({ onBuy, previews = monthlyPlanPreviews }: { on
           <li><Check size={14} /><span>{t('Consumo no seu painel')}</span></li>
           {('tail' in plan ? plan.tail : []).map(extra => <li key={extra}><Check size={14} /><span>{t(extra)}</span></li>)}
         </ul>
-        <footer className="monthly-plan-footer"><img src={logoAsset.url} alt="" /><span>NEXA CLOUD</span></footer>
+        <footer className="monthly-plan-footer"><img src={logoAsset.url} alt="" /><span>TOKENS PRO</span></footer>
       </article>)}
     </div>
   </>;

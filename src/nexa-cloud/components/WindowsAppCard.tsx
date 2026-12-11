@@ -18,9 +18,9 @@ export function WindowsAppCard({ apiKey }: { apiKey?: string | undefined }) {
   }
   return (
     <section id="baixar-app-windows" className="client-section"><div className="client-panel" style={{ borderColor: 'var(--orange)' }}>
-      <div className="client-section-heading"><div><h2>Baixar o app para Windows</h2><p>Conecte sua chave NEXA ao Claude, Claude Code ou Codex em poucos cliques</p></div><MonitorDown size={20} style={{ color: 'var(--orange)' }} /></div>
+      <div className="client-section-heading"><div><h2>Baixar o app para Windows</h2><p>Conecte sua chave TOKENS PRO ao Claude, Claude Code ou Codex em poucos cliques</p></div><MonitorDown size={20} style={{ color: 'var(--orange)' }} /></div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '12px 0' }}>
-        {available ? <Button asChild size="lg" style={{ background: 'var(--orange)', color: 'var(--paper)' }}><a href={APP_DOWNLOAD_URL} download><Download />Baixar Nexa Claude para Windows</a></Button>
+        {available ? <Button asChild size="lg" style={{ background: 'var(--orange)', color: 'var(--paper)' }}><a href={APP_DOWNLOAD_URL} download><Download />Baixar Tokens Pro para Windows</a></Button>
           : <Button size="lg" disabled><Download />{available === null ? 'Verificando…' : 'Em breve'}</Button>}
         <Button size="lg" variant="outline" disabled={!apiKey} onClick={() => void copyKey()}>{copied ? <Check /> : <Copy />}{copied ? 'Copiada' : 'Copiar minha chave'}</Button>
       </div>

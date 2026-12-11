@@ -6,13 +6,13 @@ export function ClaudeCodeInstaller() {
     <div className="cc-instalador">
       <div className="cc-instalador-txt">
         <p className="oc-eyebrow">Aplicativo para Windows</p>
-        <h3>Nexa Claude para Windows</h3>
+        <h3>Tokens Pro para Windows</h3>
         <p>
           Baixe o aplicativo, salve no seu computador e execute com dois cliques. Depois é só colar
-          sua chave NEXA e começar a usar.
+          sua chave TOKENS PRO e começar a usar.
         </p>
         <a className="cc-instalador-btn" href={APP_DOWNLOAD_URL} download>
-          <Download size={17} /> Baixar Nexa Claude para Windows
+          <Download size={17} /> Baixar Tokens Pro para Windows
         </a>
         <small>Windows 10 ou 11 · arquivo .exe</small>
       </div>

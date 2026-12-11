@@ -2037,3 +2037,9 @@
 .nexa-scope .site-header { background: color-mix(in oklab, var(--background) 85%, transparent); backdrop-filter: blur(12px); }
 
 .nexa-scope .gateway-home { background: transparent; }
+
+/* Tokens Pro: dark cookie banner */
+.nexa-scope .login-cookies { background: oklch(0.2 0.02 160 / 0.96); border-color: oklch(0.84 0.2 150 / 0.4); backdrop-filter: blur(10px); }
+.nexa-scope .login-cookies p { color: oklch(0.8 0.02 160); }
+.nexa-scope .login-cookies p b { color: oklch(0.84 0.2 150); }
+.nexa-scope .cookies-essenciais { background: transparent; color: oklch(0.95 0.01 160); border-color: oklch(0.84 0.2 150 / 0.5); }

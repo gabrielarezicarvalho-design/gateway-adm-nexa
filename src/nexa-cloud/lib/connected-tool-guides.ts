@@ -35,25 +35,25 @@ export function connectedToolGuide(tool: ConnectedTool, windows: boolean, englis
   const text = (pt: string, en: string) => english ? en : pt;
   const caveat = text('Use um modelo liberado para sua chave. As opções disponíveis variam por plano e pela versão da ferramenta.', 'Use a model enabled for your key. Available options depend on your plan and tool version.');
   if (tool.kind === 'claude') return {
-    description: text('Claude Code no terminal com sua chave NEXA CLOUD.', 'Claude Code in your terminal with your NEXA CLOUD key.'),
+    description: text('Claude Code no terminal com sua chave TOKENS PRO.', 'Claude Code in your terminal with your TOKENS PRO key.'),
     steps: [text('Instale o Node.js LTS e o Claude Code: npm install -g @anthropic-ai/claude-code.', 'Install Node.js LTS and Claude Code: npm install -g @anthropic-ai/claude-code.'), text(windows ? 'Abra o PowerShell e cole os comandos ao lado, substituindo SUA_CHAVE pela sua chave completa.' : 'Abra o Terminal e cole os comandos ao lado, substituindo SUA_CHAVE pela sua chave completa.', 'Open your terminal and paste the commands, replacing SUA_CHAVE with your complete key.'), text('Na pasta do projeto, execute claude. Se houver uma sessão anterior, use /logout e abra novamente.', 'Run claude in your project folder. If already signed in, use /logout and reopen.')],
     label: windows ? 'PowerShell' : 'Terminal — macOS / Linux',
     code: `${env('ANTHROPIC_BASE_URL', base)}\n${env('ANTHROPIC_AUTH_TOKEN', key)}\n\nclaude\n/model claude-sonnet-5-5`, caveat,
   };
   if (tool.kind === 'opencode') return {
-    description: text('Seu projeto no OpenCode com a API NEXA CLOUD.', 'Your OpenCode project with the NEXA CLOUD API.'),
-    steps: [text('Instale o Node.js LTS e o OpenCode: npm install -g opencode-ai.', 'Install Node.js LTS and OpenCode: npm install -g opencode-ai.'), text('Salve a configuração ao lado em opencode.json na pasta do seu projeto, substituindo SUA_CHAVE.', 'Save this configuration as opencode.json in your project folder, replacing SUA_CHAVE.'), text('Execute opencode nessa pasta e selecione NEXA API / claude-sonnet-5.', 'Run opencode in that folder and select NEXA API / claude-sonnet-5.')],
+    description: text('Seu projeto no OpenCode com a API TOKENS PRO.', 'Your OpenCode project with the TOKENS PRO API.'),
+    steps: [text('Instale o Node.js LTS e o OpenCode: npm install -g opencode-ai.', 'Install Node.js LTS and OpenCode: npm install -g opencode-ai.'), text('Salve a configuração ao lado em opencode.json na pasta do seu projeto, substituindo SUA_CHAVE.', 'Save this configuration as opencode.json in your project folder, replacing SUA_CHAVE.'), text('Execute opencode nessa pasta e selecione TOKENS PRO API / claude-sonnet-5.', 'Run opencode in that folder and select TOKENS PRO API / claude-sonnet-5.')],
     label: 'opencode.json',
-    code: JSON.stringify({ $schema: 'https://opencode.ai/config.json', provider: { nexa: { npm: '@ai-sdk/openai-compatible', name: 'NEXA API', options: { baseURL: `${base}/v1`, apiKey: key }, models: { 'claude-sonnet-5-5': { name: 'claude-sonnet-5-5' } } } } }, null, 2), caveat,
+    code: JSON.stringify({ $schema: 'https://opencode.ai/config.json', provider: { nexa: { npm: '@ai-sdk/openai-compatible', name: 'TOKENS PRO API', options: { baseURL: `${base}/v1`, apiKey: key }, models: { 'claude-sonnet-5-5': { name: 'claude-sonnet-5-5' } } } } }, null, 2), caveat,
   };
   if (tool.kind === 'codex') return {
-    description: text('O agente de código no terminal com a Responses API da NEXA.', 'The terminal coding agent with the NEXA Responses API.'),
+    description: text('O agente de código no terminal com a Responses API da TOKENS PRO.', 'The terminal coding agent with the TOKENS PRO Responses API.'),
     steps: [text('Instale o Node.js LTS e o Codex: npm install -g @openai/codex.', 'Install Node.js LTS and Codex: npm install -g @openai/codex.'), text('Salve a configuração ao lado no arquivo indicado. Substitua SUA_CHAVE pela chave completa do seu painel.', 'Save this configuration at the shown path. Replace SUA_CHAVE with the full key from your dashboard.'), text('Abra um terminal novo e execute codex na pasta do seu projeto.', 'Open a new terminal and run codex in your project folder.')],
     label: windows ? '%USERPROFILE%\\.codex\\config.toml' : '~/.codex/config.toml',
-    code: `model = "claude-sonnet-5-5"\nmodel_provider = "nexa"\n\n[model_providers.nexa]\nname = "NEXA CLOUD"\nbase_url = "${base}/v1"\nwire_api = "responses"\nexperimental_bearer_token = "${key}"`, caveat,
+    code: `model = "claude-sonnet-5-5"\nmodel_provider = "nexa"\n\n[model_providers.nexa]\nname = "TOKENS PRO"\nbase_url = "${base}/v1"\nwire_api = "responses"\nexperimental_bearer_token = "${key}"`, caveat,
   };
   return {
-    description: text(`Conexão da API NEXA CLOUD no ${tool.name}.`, `NEXA CLOUD API connection in ${tool.name}.`),
+    description: text(`Conexão da API TOKENS PRO no ${tool.name}.`, `TOKENS PRO API connection in ${tool.name}.`),
     steps: [text('Abra as configurações de IA da ferramenta ou da extensão instalada.', 'Open the AI settings of the tool or installed extension.'), text('Se a sua versão oferecer um provedor OpenAI compatível com endereço personalizado, informe a base URL e a chave ao lado.', 'If your version offers an OpenAI-compatible provider with a custom URL, enter the base URL and key shown here.'), text('Escolha um modelo permitido para sua chave. Se não houver suporte a endereço personalizado, consulte a documentação da ferramenta.', 'Choose a model allowed for your key. If custom URLs are not supported, consult the tool documentation.')],
     label: text('Dados de conexão — OpenAI compatível', 'Connection details — OpenAI compatible'),
     code: `Base URL: ${base}/v1\nAPI key: ${key}\nModel: claude-sonnet-5-5`,

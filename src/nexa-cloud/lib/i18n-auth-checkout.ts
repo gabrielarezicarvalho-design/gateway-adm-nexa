@@ -2,7 +2,7 @@
 export const EN_AUTH_CHECKOUT: Record<string, string> = {
   // Sign in
   "Entrar": "Sign in",
-  "Crie sua conta para receber e acompanhar suas chaves NEXA CLOUD.": "Create your account to receive and track your NEXA CLOUD keys.",
+  "Crie sua conta para receber e acompanhar suas chaves TOKENS PRO.": "Create your account to receive and track your TOKENS PRO keys.",
   "Suas chaves, planos e consumo ficam nesta conta.": "Your keys, plans and usage live in this account.",
   "Nome": "Name",
   "E-mail": "Email",
@@ -17,8 +17,8 @@ export const EN_AUTH_CHECKOUT: Record<string, string> = {
   "Ainda não tem conta?": "Don't have an account?",
   "Termos de uso": "Terms of use",
   "Reembolso": "Refund",
-  "Desenvolvido pela Nexa Pro": "Developed by Nexa Pro",
-  "NEXA CLOUD. Todos os direitos reservados.": "NEXA CLOUD. All rights reserved.",
+  "Desenvolvido pela Tokens Pro": "Developed by Tokens Pro",
+  "TOKENS PRO. Todos os direitos reservados.": "TOKENS PRO. All rights reserved.",
   "Qualidade e velocidade é na": "Quality and speed is at",
   "Sou humano": "I'm human",
   "Confirme a caixinha \"Sou humano\" para continuar.": "Check the \"I'm human\" box to continue.",

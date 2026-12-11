@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { connectedToolGuide, connectedToolGuides, type ConnectedTool } from '@/nexa-cloud/lib/connected-tool-guides';
 import toolIcons from '@/nexa-cloud/assets/nexa-tool-icons.webp.asset.json';
-import logo from '@/nexa-cloud/assets/nexa-logo-white.png.asset.json';
+import logo from '@/assets/nexa_cloud_logo.png.asset.json';
 import { useLang } from '@/nexa-cloud/lib/i18n';
 
 export function ConnectedToolsIllustration() {
@@ -32,7 +32,7 @@ export function ConnectedToolsIllustration() {
           <TooltipContent>{tool.name}</TooltipContent>
         </Tooltip></div>)}</TooltipProvider>
       </div>
-      <div className="gateway-tools-center"><img src={logo.url} alt="NEXA CLOUD" width={64} height={64} /></div>
+      <div className="gateway-tools-center"><img src={logo.url} alt="TOKENS PRO" width={64} height={64} /></div>
     </div>
     <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}>
       <DialogContent className="gateway-tool-dialog">
@@ -42,7 +42,7 @@ export function ConnectedToolsIllustration() {
             <div className="gateway-tool-instructions"><div className="gateway-tool-system" aria-label={english ? 'Operating system' : 'Sistema operacional'}><Button variant="ghost" aria-pressed={windows} onClick={() => { setWindows(true); setCopied(false); }}>Windows</Button><Button variant="ghost" aria-pressed={!windows} onClick={() => { setWindows(false); setCopied(false); }}>macOS / Linux</Button></div><ol>{guide.steps.map((step, i) => <li key={i}><span>{i + 1}</span><p>{step}</p></li>)}</ol><p className="gateway-tool-caveat">{guide.caveat}</p></div>
             <div className="gateway-tool-config"><div className="gateway-tool-config-bar"><span>{guide.label}</span><Button variant="outline" size="sm" onClick={() => void copy()}>{copied ? <Check /> : <Copy />}{copied ? (english ? 'Copied' : 'Copiado') : (english ? 'Copy' : 'Copiar')}</Button></div><pre>{guide.code}</pre>{copyError && <p role="alert">{english ? 'Select the configuration and copy it manually.' : 'Selecione a configuração e copie manualmente.'}</p>}</div>
           </div>
-          <footer className="gateway-tool-dialog-footer"><span>{english ? 'Your key is available in your NEXA dashboard.' : 'Sua chave está disponível no painel NEXA.'}</span><Button variant="outline" asChild><Link to="/">{english ? 'My key' : 'Minha chave'}<ExternalLink /></Link></Button></footer>
+          <footer className="gateway-tool-dialog-footer"><span>{english ? 'Your key is available in your TOKENS PRO dashboard.' : 'Sua chave está disponível no painel TOKENS PRO.'}</span><Button variant="outline" asChild><Link to="/">{english ? 'My key' : 'Minha chave'}<ExternalLink /></Link></Button></footer>
         </>}
       </DialogContent>
     </Dialog>
