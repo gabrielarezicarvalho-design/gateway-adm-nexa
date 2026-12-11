@@ -194,7 +194,15 @@
 .logs-map {
   background-image: linear-gradient(color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px);
   background-size: 28px 28px;
+  box-shadow: inset 0 0 60px color-mix(in oklab, var(--primary) 3%, transparent);
 }
+.logs-flow { stroke-dasharray: 7 10; animation: logs-flow 1.2s linear infinite; }
+.logs-hub-ring { transform-box: fill-box; transform-origin: center; animation: logs-hub 4s ease-in-out infinite; }
+.logs-live-dot { animation: logs-live 2s ease-in-out infinite; }
+@keyframes logs-flow { to { stroke-dashoffset: -34; } }
+@keyframes logs-hub { 50% { transform: scale(1.12); opacity: 0.4; } }
+@keyframes logs-live { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .logs-flow, .logs-hub-ring, .logs-live-dot { animation: none; } }
 
 /* Reference composition, scoped to the public consultation card. */
 .client-reference-card { border: 1px solid var(--border); border-radius: 22px; background: var(--card); padding: 34px 36px 22px; box-shadow: 0 16px 40px -24px color-mix(in oklab, var(--foreground) 18%, transparent); }

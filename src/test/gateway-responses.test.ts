@@ -4,17 +4,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const { authorization, save, state } = vi.hoisted(() => ({
   authorization: vi.fn(), save: vi.fn(), state: { plan: "tokens" },
 }));
+const logs = vi.hoisted(() => ({ start: vi.fn(async () => "log-a"), finish: vi.fn(async () => undefined) }));
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => ({ rpc: authorization }) }));
 vi.mock("@/lib/token-usage.server", () => ({ recordTokenUsage: save }));
+vi.mock("@/lib/request-log.server", () => ({ startRequestLog: logs.start, finishRequestLog: logs.finish }));
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     from: (table: string) => {
       if (table === "api_keys") return {
         select() { return this; }, eq() { return this; },
-        single: async () => ({ data: { plan_code: state.plan }, error: null }),
+        single: async () => ({ data: { plan_code: state.plan, name: "Client test" }, error: null }),
       };
       const data = table === "connections"
-        ? [{ id: "a", base_url: "https://provider.invalid/v1", api_key: "provider-test", models: ["native-gpt"] }]
+        ? [{ id: "a", name: "Provider test", base_url: "https://provider.invalid/v1", api_key: "provider-test", models: ["native-gpt"] }]
         : [{ id: "combo-a", name: "gpt-6-astra", enabled: true, members: [{ connection_id: "a", model: "native-gpt" }] }];
       return Object.assign(Promise.resolve({ data, error: null }), {
         select() { return this; }, eq() { return this; }, order() { return this; },
@@ -71,6 +73,8 @@ describe("Codex Responses gateway", () => {
     expect(new Headers(invocation[1]?.headers).get("Authorization")).toBe("Bearer provider-test");
     expect(authorization).toHaveBeenCalledWith("authorize_gateway_request", expect.objectContaining({ p_scope: "chat", p_model: "gpt-6-astra" }));
     expect(save).toHaveBeenCalledExactlyOnceWith("owner-a", { input: 12, output: 8, total: 20 }, "key-a", "gpt-6-astra");
+    expect(logs.start).toHaveBeenCalledExactlyOnceWith({ user_id: "owner-a", api_key_id: "key-a", connection_id: "a", client_name: "Client test", provider_name: "Provider test", model: "gpt-6-astra", provider_model: "native-gpt", endpoint: "v1/responses" });
+    expect(logs.finish).toHaveBeenCalledExactlyOnceWith("log-a", expect.any(Number), 200, { input_tokens: 12, output_tokens: 8, cache_read_tokens: null, cache_creation_tokens: null }, 200);
   });
   it("passes JSON and function outputs unchanged, without estimating unreported usage", async () => {
     const result = { id: "resp-a", object: "response", output: [{ type: "function_call", name: "read_file", call_id: "call-a", arguments: "{}" }] };
@@ -91,6 +95,7 @@ describe("Codex Responses gateway", () => {
     expect((await call(payload, "invalid")).status).toBe(401);
     expect(authorization).not.toHaveBeenCalled();
     expect(upstream).not.toHaveBeenCalled();
+    expect(logs.start).not.toHaveBeenCalled();
   });
   it.each([401, 403, 429])("preserves credential policy refusal %s", async (status) => {
     authorization.mockResolvedValue({ error: null, data: { status, message: "Acesso negado" } });
@@ -117,5 +122,6 @@ describe("Codex Responses gateway", () => {
     expect(await response.text()).not.toContain("private provider diagnostics");
     expect(upstream).toHaveBeenCalledOnce();
     expect(save).not.toHaveBeenCalled();
+    expect(logs.finish).toHaveBeenCalledExactlyOnceWith("log-a", expect.any(Number), 404, undefined, 404);
   });
 });

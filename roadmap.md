@@ -1,4 +1,7 @@
 # Logs do painel
+- [x] Refinar visual e efeitos ao vivo; capturar fornecedor, cache informado, duração e status reais por tentativa de membro do combo, sem estimar histórico. Separar HTTP recebido do resultado da transmissão.
+- [x] Validar quatro chamadas reais com JSON e SSE, duração/status e releitura no painel; cache ausente preservado como desconhecido. Privacidade entre contas e celular sem transbordamento verificados; dados temporários removidos; 51 testes direcionados passaram.
+- [ ] Publicar a captura dos Logs para as novas chamadas no domínio dos clientes; depende de publicação.
 - [x] Substituir Apelidos por Logs com mapa de conexões, fornecedores e tabela no tema do site, usando apenas dados existentes.
 - [x] Verificar abertura autenticada com 37 registros reais, atualização manual, computador e celular sem transbordamento; 3 testes passaram e build OK. Campos sem histórico permanecem indisponíveis.
 

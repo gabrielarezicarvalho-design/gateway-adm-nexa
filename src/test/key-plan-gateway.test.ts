@@ -7,6 +7,7 @@ const { authorization, post, state } = vi.hoisted(() => ({
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => ({ rpc: authorization }) }));
 vi.mock("@/lib/chat-route", () => ({ postChat: post, keepOpenAIChunks: (body: ReadableStream<Uint8Array>) => body }));
 vi.mock("@/lib/token-usage.server", () => ({ recordTokenUsage: vi.fn() }));
+vi.mock("@/lib/request-log.server", () => ({ startRequestLog: vi.fn(async () => null), finishRequestLog: vi.fn(async () => undefined) }));
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     from: (table: string) => {

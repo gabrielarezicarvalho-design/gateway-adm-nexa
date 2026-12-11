@@ -380,6 +380,91 @@ export type Database = {
           },
         ]
       }
+      gateway_request_logs: {
+        Row: {
+          api_key_id: string | null
+          cache_creation_tokens: number | null
+          cache_read_tokens: number | null
+          client_name: string
+          connection_id: string | null
+          created_at: string
+          deleted_at: string | null
+          duration_ms: number | null
+          endpoint: string
+          http_status: number | null
+          id: string
+          input_tokens: number | null
+          model: string
+          output_tokens: number | null
+          provider_model: string
+          provider_name: string
+          state: string
+          updated_at: string
+          upstream_status: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          api_key_id?: string | null
+          cache_creation_tokens?: number | null
+          cache_read_tokens?: number | null
+          client_name: string
+          connection_id?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          duration_ms?: number | null
+          endpoint: string
+          http_status?: number | null
+          id?: string
+          input_tokens?: number | null
+          model: string
+          output_tokens?: number | null
+          provider_model: string
+          provider_name: string
+          state?: string
+          updated_at?: string
+          upstream_status?: number | null
+          user_id: string
+        }
+        Update: {
+          api_key_id?: string | null
+          cache_creation_tokens?: number | null
+          cache_read_tokens?: number | null
+          client_name?: string
+          connection_id?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          duration_ms?: number | null
+          endpoint?: string
+          http_status?: number | null
+          id?: string
+          input_tokens?: number | null
+          model?: string
+          output_tokens?: number | null
+          provider_model?: string
+          provider_name?: string
+          state?: string
+          updated_at?: string
+          upstream_status?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gateway_request_logs_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gateway_request_logs_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ip_rules: {
         Row: {
           api_key_id: string | null

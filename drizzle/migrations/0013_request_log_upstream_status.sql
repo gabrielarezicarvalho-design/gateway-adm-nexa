@@ -1,0 +1,1 @@
+ALTER TABLE public.gateway_request_logs ADD COLUMN upstream_status integer CHECK (upstream_status BETWEEN 100 AND 599);

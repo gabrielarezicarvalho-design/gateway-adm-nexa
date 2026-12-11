@@ -1,4 +1,4 @@
 # Gateway components
-- LogsSection reads existing owner-scoped model aggregates every five seconds and separates connection health from request traffic. Why: the reference layout must not fabricate individual calls, provider attribution, latency or status.
+- LogsSection reads owner-scoped gateway_request_logs every five seconds; map activity comes from recent attempts, distinct from checked connection health. Why: logs and animations must reflect recorded requests, not fabricated activity.
 - ChatWorkspace owns navigation and the sidebar; ChatSession owns messages and the composer. Why: one chat presentation serves both panel and standalone routes without changing inference.
 - DailyTokenIndicator reads owner-scoped daily counters; the database captures positive total deltas atomically in Brasília calendar days. Why: daily progress must not estimate history or double-charge totals.

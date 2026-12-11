@@ -85,6 +85,20 @@
       "when": 1796962597244,
       "tag": "0011_combo_rotation",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796963772588,
+      "tag": "0012_gateway_request_logs",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796963990322,
+      "tag": "0013_request_log_upstream_status",
+      "breakpoints": true
     }
   ]
 }
