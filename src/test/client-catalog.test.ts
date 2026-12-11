@@ -21,3 +21,11 @@ describe("catálogo individual no painel do cliente", () => {
     expect(keyModels({ ...max, models: ["claude-fable-5-2", "claude-opus-5-5", "claude-opus-5-5"] })).toEqual(["claude-opus-5-5", "claude-fable-5-2"]);
   });
 });
+import { modelPrice } from "@/nexa-cloud/client/model-prices";
+describe("model prices", () => {
+  it("uses official list prices per million tokens", () => {
+    expect(modelPrice("claude-opus-5-5")).toEqual({ input: 4, output: 20 });
+    expect(modelPrice("gpt-6-luna")).toEqual({ input: 0.1, output: 0.5 });
+    expect(modelPrice("desconhecido")).toBeNull();
+  });
+});
