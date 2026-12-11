@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut, MessageSquare, Layers, Tag, Settings } from "lucide-react";
+import { KeyRound, ShieldCheck, Globe, Plug, Boxes, LogOut, MessageSquare, Layers, ScrollText, Settings } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { KeysSection, keysQuery } from "@/components/gateway/KeysSection";
@@ -10,7 +10,7 @@ import { ClientConfig } from "@/components/gateway/ClientConfig";
 import { IpSection } from "@/components/gateway/IpSection";
 import { ConnectionsSection, connectionsQuery } from "@/components/gateway/ConnectionsSection";
 import { CombosSection } from "@/components/gateway/CombosSection";
-import { AliasesSection } from "@/components/gateway/AliasesSection";
+import { LogsSection } from "@/components/gateway/LogsSection";
 import { ModelsSection } from "@/components/gateway/ModelsSection";
 import { PasswordChange } from "@/components/gateway/PasswordChange";
 import { TokenUsageCard } from "@/components/gateway/TokenUsageCard";
@@ -39,7 +39,7 @@ const TABS = [
   { id: "conn", label: "Conexões", icon: Plug, el: ConnectionsSection },
   { id: "models", label: "Modelos", icon: Boxes, el: ModelsSection },
   { id: "combos", label: "Combos", icon: Layers, el: CombosSection },
-  { id: "aliases", label: "Apelidos", icon: Tag, el: AliasesSection },
+  { id: "logs", label: "Logs", icon: ScrollText, el: LogsSection },
   { id: "chat", label: "Chat token", icon: MessageSquare, el: PanelChat },
 ] as const;
 

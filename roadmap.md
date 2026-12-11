@@ -1,3 +1,7 @@
+# Logs do painel
+- [x] Substituir Apelidos por Logs com mapa de conexões, fornecedores e tabela no tema do site, usando apenas dados existentes.
+- [x] Verificar abertura autenticada com 37 registros reais, atualização manual, computador e celular sem transbordamento; 3 testes passaram e build OK. Campos sem histórico permanecem indisponíveis.
+
 # Aplicação real dos planos
 - [x] Conferir e aplicar Max na chave indicada, sem trocar a credencial ou apagar consumo.
 - [x] Garantir persistência da troca pelo painel e verificar modelos efetivamente autorizados.
