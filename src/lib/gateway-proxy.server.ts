@@ -3,7 +3,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { gatewayBodySchema, gatewayOperation, responsesBodySchema } from "./gateway-validation";
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
-import { clientCombo, comboTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelCatalog } from "./combos";
+import { clientCombo, comboTargets, rotateTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelCatalog } from "./combos";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 import { extractTokenUsage, observeTokenUsage } from "./token-usage";
 import { recordTokenUsage } from "./token-usage.server";
@@ -78,7 +78,7 @@ export async function handleGateway(request: Request, path: string) {
   const { data: connections, error: connError } = await supabaseAdmin.from("connections")
     .select("id, base_url, api_key, models").eq("user_id", auth.user_id).eq("enabled", true).order("created_at");
   const { data: combos, error: comboError } = await supabaseAdmin.from("model_combos")
-    .select("id, name, enabled, members").eq("user_id", auth.user_id).eq("enabled", true);
+    .select("id, name, enabled, members, rotate").eq("user_id", auth.user_id).eq("enabled", true);
   if (connError || comboError) return fail("Gateway indisponível.", 503);
   const permitted = modelsForKeyPlan(keyPlan.plan_code, combos ?? []);
   const planCombos = (combos ?? []).filter((combo) => permitted.includes(combo.name));
@@ -87,8 +87,15 @@ export async function handleGateway(request: Request, path: string) {
   if (!permitted.includes(body.model)) return fail("Modelo não incluído no plano desta chave.", 403);
   const combo = clientCombo(planCombos, body.model);
   if (!combo) return fail("Use um combo disponível para esta chave.", 404);
-  const targets = comboTargets(combo, connections ?? []);
+  let targets = comboTargets(combo, connections ?? []);
   if (!targets.length) return fail("O combo não tem modelos ativos.", 404);
+  // previous_response_id is stored by one provider only, so those continuations keep the saved order.
+  const continuesStoredResponse = !!body && typeof (body as { previous_response_id?: unknown }).previous_response_id === "string";
+  if (combo.rotate && targets.length > 1 && !continuesStoredResponse) {
+    const { data: cursor, error: cursorError } = await supabaseAdmin.rpc("next_combo_rotation", { p_combo_id: combo.id });
+    if (cursorError) console.error("combo rotation failed", cursorError.message);
+    else targets = rotateTargets(targets, Number(cursor ?? 0));
+  }
   const isAnthropicMessage = path === "v1/messages";
   let lastFail = fail("Não foi possível conectar ao provedor.", 502);
   for (const { conn, model } of targets) {

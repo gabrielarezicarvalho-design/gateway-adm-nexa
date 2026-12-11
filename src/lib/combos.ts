@@ -16,6 +16,13 @@ export function comboTargets<C extends ConnectionTarget>(combo: Combo, connectio
   });
 }
 
+/** Rotation: start at member `cursor % n`, keeping the rest in saved order as fallback. Clients resend full history, so context survives the switch. */
+export function rotateTargets<T>(targets: T[], cursor: number) {
+  if (targets.length < 2) return targets;
+  const start = ((cursor % targets.length) + targets.length) % targets.length;
+  return [...targets.slice(start), ...targets.slice(0, start)];
+}
+
 /** Any failure before the reply starts (network, redirect or non-2xx) moves to the next member. */
 export function shouldFallback(status: number) {
   return status < 200 || status >= 300;

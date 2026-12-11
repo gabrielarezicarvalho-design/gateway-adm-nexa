@@ -468,6 +468,8 @@ export type Database = {
           id: string
           members: NonNullable<Json>
           name: string
+          rotate: boolean
+          rotation_cursor: number
           user_id: string
         }
         ComputedFields: never
@@ -477,6 +479,8 @@ export type Database = {
           id?: string
           members?: NonNullable<Json>
           name: string
+          rotate?: boolean
+          rotation_cursor?: number
           user_id?: string
         }
         Update: {
@@ -485,6 +489,8 @@ export type Database = {
           id?: string
           members?: NonNullable<Json>
           name?: string
+          rotate?: boolean
+          rotation_cursor?: number
           user_id?: string
         }
         Relationships: []
@@ -587,6 +593,7 @@ export type Database = {
       has_panel_access: { Args: Record<PropertyKey, never>; Returns: boolean }
       key_plan_daily_limit: { Args: { p_plan: string }; Returns: number }
       key_plan_request_limit: { Args: { p_plan: string }; Returns: number }
+      next_combo_rotation: { Args: { p_combo_id: string }; Returns: number }
       record_api_key_ip: {
         Args: { p_ip: string; p_key_id: string; p_user_id: string }
         Returns: undefined

@@ -14,7 +14,7 @@ import { Empty } from "./KeysSection";
 export const combosQuery = {
   queryKey: ["model-combos"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("model_combos").select("id, name, enabled, members, created_at").order("created_at");
+    const { data, error } = await supabase.from("model_combos").select("id, name, enabled, members, rotate, created_at").order("created_at");
     if (error) throw error;
     return data;
   },
@@ -53,7 +53,7 @@ export function CombosSection() {
     if (error) { toast.error(error.code === "23505" ? "Já existe um combo com esse nome." : "Não foi possível criar o combo."); return; }
     setName(""); setMembers([]); refresh(); toast.success("Combo criado.");
   }
-  async function update(id: string, patch: { enabled?: boolean; members?: ComboMember[] }) {
+  async function update(id: string, patch: { enabled?: boolean; rotate?: boolean; members?: ComboMember[] }) {
     const { error } = await supabase.from("model_combos").update(patch).eq("id", id);
     if (error) toast.error("Não foi possível salvar."); else refresh();
   }
@@ -126,6 +126,10 @@ export function CombosSection() {
                 <Button size="icon" variant="ghost" aria-label="Apagar combo" onClick={() => remove(c.id)}><Trash2 /></Button>
               </div>
             </div>
+            <label className="flex items-start gap-2 rounded bg-muted/40 p-2 text-xs">
+              <Switch checked={c.rotate} onCheckedChange={(v) => update(c.id, { rotate: v })} aria-label="Rotacionar modelos" />
+              <span><span className="font-medium">Rotacionar</span> <span className="text-muted-foreground">— cada pedido começa por um modelo diferente da lista. A conversa do cliente segue junto, então o contexto não se perde.</span></span>
+            </label>
             <MemberList list={list} onChange={(l) => update(c.id, { members: l })} />
             <Button size="sm" variant="outline" onClick={() => setEditing(editing === c.id ? null : c.id)}>
               <Plus /> {editing === c.id ? "Fechar" : "Adicionar modelos"}

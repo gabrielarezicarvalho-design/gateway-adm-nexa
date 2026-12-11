@@ -78,6 +78,13 @@
       "when": 1796941221540,
       "tag": "0010_enforce_key_plan_daily_allowances",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796962597244,
+      "tag": "0011_combo_rotation",
+      "breakpoints": true
     }
   ]
 }
