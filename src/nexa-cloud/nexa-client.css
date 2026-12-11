@@ -316,7 +316,7 @@
 .nexa-scope .lg-brand em, .nexa-scope .lg-aside em { color: var(--orange); font-style: normal; }
 .nexa-scope .lg-form { width: 100%; max-width: 400px; display: flex; flex-direction: column; text-align: center; }
 .nexa-scope .lg-form h1 { font-size: 26px; font-weight: 600; margin: 0 0 12px; }
-.nexa-scope .lg-sub { font-size: 14px; color: var(--muted-foreground); line-height: 1.6; max-width: 260px; margin: 0 auto 36px; }
+.nexa-scope .lg-sub { font-size: 14px; color: var(--muted-foreground); line-height: 1.6; max-width: 100%; margin: 0 auto 36px; }
 .nexa-scope .lg-form form { display: grid; gap: 8px; text-align: left; }
 .nexa-scope .lg-form form > label { display: grid; gap: 8px; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
 .nexa-scope .lg-form input:not([type=checkbox]) { width: 100%; height: 48px; border-radius: 6px; border: 1px solid transparent; background: var(--paper-dark); padding: 0 16px; font-size: 15px; color: var(--foreground); font-weight: 400; }
