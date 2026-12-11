@@ -2,7 +2,6 @@ import { Check, Copy, KeyRound, MonitorDown, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ClientKey } from "@/lib/client-dashboard";
 import { GATEWAY_BASE_URL } from "@/lib/gateway-config";
-import { WindowsAppCard } from "@/nexa-cloud/components/WindowsAppCard";
 import { brDate, format, STATUS_LABEL, useCopy } from "./ClientPanels";
 
 export interface ClientKeysPanelProps { keys: ClientKey[] }
@@ -19,6 +18,5 @@ export function ClientKeysPanel({ keys }: ClientKeysPanelProps) {
       {!keys.length && <div className="client-empty">Nenhuma chave ligada a este e-mail ainda.</div>}
       <div className="client-api-security-note"><ShieldCheck size={18} /><div><strong>Segurança das suas chaves</strong><p>As regras de IP, os limites e a validade continuam sendo aplicados. A chave completa é entregue uma única vez e não pode ser recuperada aqui. Mantenha a credencial recebida privada.</p></div></div>
     </section>
-    <WindowsAppCard />
   </>;
 }
