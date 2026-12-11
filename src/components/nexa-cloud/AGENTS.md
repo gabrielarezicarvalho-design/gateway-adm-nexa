@@ -1,1 +1,0 @@
-- This folder backs the static /nexa-cloud replica; plans link to /planos instead of copying the sister site payment flow. Why: no PIX/auth duplication.

@@ -1,0 +1,1 @@
+- Verbatim replica of the Nexa Cloud homepage served at /nexa-cloud; all CSS is scoped under .nexa-scope with a Tokens Pro theme override at the end of nexa-cloud.css. Buy buttons go to /planos (no PIX/auth copy). Why: identical look without leaking styles or duplicating payments.
