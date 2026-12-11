@@ -101,6 +101,33 @@ export type Database = {
           },
         ]
       }
+      api_key_secrets: {
+        Row: {
+          api_key_id: string
+          ciphertext: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          api_key_id: string
+          ciphertext: string
+          updated_at?: string
+        }
+        Update: {
+          api_key_id?: string
+          ciphertext?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_key_secrets_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: true
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       api_key_usage: {
         Row: {
           api_key_id: string

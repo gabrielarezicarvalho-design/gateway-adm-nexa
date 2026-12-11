@@ -3,6 +3,8 @@ export type ClientKey = {
   id: string;
   name: string;
   keyPrefix: string;
+  /** Full key from the encrypted vault; null for keys issued before it existed. */
+  fullKey: string | null;
   planCode: string;
   planLabel: string;
   status: "active" | "revoked" | "expired" | "exhausted";

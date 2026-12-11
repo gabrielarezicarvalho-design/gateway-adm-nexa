@@ -21,7 +21,7 @@ export const createApiKey = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const key = generateGatewayKey();
-    const { error } = await context.supabase.from("api_keys").insert({
+    const { data: row, error } = await context.supabase.from("api_keys").insert({
       user_id: context.userId,
       name: data.name.trim(),
       key_prefix: key.slice(0, 16),
@@ -31,8 +31,10 @@ export const createApiKey = createServerFn({ method: "POST" })
       expires_at: data.expiresAt,
       token_limit: data.tokenLimit,
       plan_code: data.planCode,
-    });
-    if (error) throw new Error(error.message);
+    }).select("id").single();
+    if (error || !row) throw new Error(error?.message ?? "Não foi possível criar a chave.");
+    const { storeIssuedKey } = await import("./key-vault.server");
+    await storeIssuedKey(row.id, key);
     return { key };
   });
 
@@ -65,6 +67,8 @@ export const resetApiKey = createServerFn({ method: "POST" })
       .update({ key_prefix: key.slice(0, 16), key_hash: await sha256(key), status: "active", revoked_at: null })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
+    const { storeIssuedKey } = await import("./key-vault.server");
+    await storeIssuedKey(data.id, key);
     return { key };
   });
 

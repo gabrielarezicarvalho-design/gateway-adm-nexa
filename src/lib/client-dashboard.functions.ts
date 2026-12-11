@@ -32,6 +32,10 @@ export const getClientDashboard = createServerFn({ method: "GET" })
     const owners = [...new Set(keys.map((k) => k.user_id))];
     const since = new Date(Date.now() - 31 * 864e5).toISOString().slice(0, 10);
     const today = new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
+    const { decryptKey } = await import("./key-vault.server");
+    const { data: vault } = await supabaseAdmin.from("api_key_secrets").select("api_key_id,ciphertext").in("api_key_id", ids);
+    const fullKeys = new Map<string, string>();
+    for (const v of vault ?? []) { const plain = await decryptKey(v.ciphertext); if (plain) fullKeys.set(v.api_key_id, plain); }
     const [totals, daily, models, combos, logs] = await Promise.all([
       supabaseAdmin.from("api_key_usage").select("api_key_id,total_tokens,messages_count").in("api_key_id", ids),
       supabaseAdmin.from("api_key_usage_daily").select("api_key_id,usage_date,total_tokens").in("api_key_id", ids).gte("usage_date", since),
@@ -50,7 +54,7 @@ export const getClientDashboard = createServerFn({ method: "GET" })
       let allowed = modelsForKeyPlan(k.plan_code, (combos.data ?? []).filter((c) => c.user_id === k.user_id));
       if (k.allowed_models?.length) allowed = allowed.filter((m) => k.allowed_models.includes(m));
       return {
-        id: k.id, name: k.name, keyPrefix: k.key_prefix, planCode: k.plan_code, planLabel: keyPlanLabel(k.plan_code),
+        id: k.id, name: k.name, keyPrefix: k.key_prefix, fullKey: fullKeys.get(k.id) ?? null, planCode: k.plan_code, planLabel: keyPlanLabel(k.plan_code),
         status: clientKeyStatus(k, balance.remaining), expiresAt: k.expires_at, lastUsedAt: k.last_used_at, createdAt: k.created_at,
         limit: balance.limit, used: balance.used, daily: balance.daily,
         totalTokens: total, totalRequests: Number(t?.messages_count ?? 0), models: allowed,
