@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, CalendarX, Check, ChevronDown, ChevronRight, Clock, Code2, Copy, CreditCard, Diamond, Eye, Globe, GraduationCap, Headset, KeyRound, Layers, Lightbulb, Link2, Mic, Minus, Monitor, PenLine, ShieldCheck, Sparkles, Store, Terminal, User, X, Zap, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLang } from '@/nexa-cloud/lib/i18n';
-import logo from '@/assets/nexa_cloud_logo.png.asset.json';
+import logo from '@/assets/logo-hexagonal-verde-neon.png.asset.json';
 import mascot from '@/nexa-cloud/assets/claude-mascote.gif.asset.json';
 import greetingLogo from '@/nexa-cloud/assets/claude-greeting-logo.svg';
 import gptIcon from '@/nexa-cloud/assets/gpt-icon.png.asset.json';
