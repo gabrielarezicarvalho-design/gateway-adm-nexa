@@ -52,6 +52,7 @@ export function ClientUsagePanel({ data }: { data: ClientDashboardData }) {
   const weeks = Array.from({ length: 4 }, (_, w) => m.month.slice(2 + w * 7, 9 + w * 7));
 
   return <div className="cu">
+    <header className="cu-title"><h2>Uso</h2><p>Cada pedido que você fez e como ele se distribui.</p></header>
     <div className="cu-top">
       {[
         [MessageSquare, "COMANDOS HOJE", fmt(m.reqByDay.get(m.today) ?? 0), "Hoje · horário de Brasília", true],
