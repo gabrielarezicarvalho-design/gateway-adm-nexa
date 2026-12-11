@@ -1206,4 +1206,3 @@
 .nexa-scope .cu-today { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
 @media (max-width:1200px) { .nexa-scope .cu-top { grid-template-columns:repeat(3,minmax(0,1fr)); } .nexa-scope .cu-stats { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 @media (max-width:860px) { .nexa-scope .cu-grid, .nexa-scope .cu-three, .nexa-scope .cu-today { grid-template-columns:1fr; } .nexa-scope .cu-top, .nexa-scope .cu-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .nexa-scope .cu-triple { grid-template-columns:1fr; } .nexa-scope .cu-triple > div + div { border-left:0; border-top:1px solid var(--line); } }
-.nexa-scope .cu-title h2 { font:700 28px var(--font-display); margin:0; } .nexa-scope .cu-title p { color:var(--muted-foreground); font-size:14px; margin:6px 0 0; }
