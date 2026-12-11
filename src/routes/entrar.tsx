@@ -13,6 +13,7 @@ export const Route = createFileRoute("/entrar")({
     { property: "og:title", content: "Entrar ou criar conta — Tokens Pro" },
     { property: "og:description", content: "Acesse suas chaves e consumo com sua conta Tokens Pro." },
     { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Entrar,
 });

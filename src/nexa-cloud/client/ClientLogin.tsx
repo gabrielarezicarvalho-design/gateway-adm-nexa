@@ -6,7 +6,7 @@ import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
 import { LanguageToggle } from "@/nexa-cloud/components/LanguageToggle";
 import logoAsset from "@/assets/nexa_cloud_logo.png.asset.json";
-import cityAsset from "@/nexa-cloud/assets/login-city-sunset.jpg.asset.json";
+import loginArtwork from "@/nexa-cloud/assets/ai-tokens-login.webp.asset.json";
 
 const logo = logoAsset.url;
 
@@ -87,7 +87,7 @@ export function ClientLogin() {
         </div>
       </footer>
     </section>
-    <aside className="lg-aside" style={{ backgroundImage: `url(${cityAsset.url})` }}>
+    <aside className="lg-aside" style={{ backgroundImage: `url(${loginArtwork.url})` }}>
       <p>Qualidade e velocidade é na<br /><span><img src={logo} alt="" width={40} height={40} />TOKENS<br /><em>PRO</em></span></p>
     </aside>
   </main>;
