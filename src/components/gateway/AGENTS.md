@@ -1,4 +1,5 @@
 # Gateway components
+- GatewayErrorDiagnostic lives in LogsSection and requires explicit masked-input review before AI analysis; results are suggestions only. Why: admins approve the shared data without altering production requests.
 - LogsSection reads owner-scoped gateway_request_logs every five seconds; map activity comes from recent attempts, distinct from checked connection health. Why: logs and animations must reflect recorded requests, not fabricated activity.
 - ChatWorkspace owns navigation and the sidebar; ChatSession owns messages and the composer. Why: one chat presentation serves both panel and standalone routes without changing inference.
 - DailyTokenIndicator reads owner-scoped daily counters; the database captures positive total deltas atomically in Brasília calendar days. Why: daily progress must not estimate history or double-charge totals.

@@ -6,15 +6,16 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { LogsConnectionMap } from "./LogsConnectionMap";
 import { LogsActivityTable } from "./LogsActivityTable";
+import { GatewayErrorDiagnostic } from "./GatewayErrorDiagnostic";
 
 export interface LogsSectionProps extends ComponentProps<"section"> {}
 
 export function LogsSection({ className, ...props }: LogsSectionProps) {
   const { data, isPending, isError, isFetching, refetch } = useQuery(gatewayLogsQuery);
   return <section className={cn("min-w-0 space-y-6", className)} {...props}>
-    <div className="flex items-center justify-between gap-3">
+    <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="flex items-center gap-2 font-display text-xl font-semibold"><ScrollText className="size-5 text-primary" /> Logs</h2>
-      <Button variant="outline" size="icon" aria-label="Atualizar logs" title="Atualizar logs" onClick={() => refetch()} disabled={isFetching}><RefreshCw className={cn(isFetching && "animate-spin motion-reduce:animate-none")} /></Button>
+      <div className="flex flex-wrap items-center gap-2"><GatewayErrorDiagnostic /><Button variant="outline" size="icon" aria-label="Atualizar logs" title="Atualizar logs" onClick={() => refetch()} disabled={isFetching}><RefreshCw className={cn(isFetching && "animate-spin motion-reduce:animate-none")} /></Button></div>
     </div>
     {isPending ? <div role="status" className="flex min-h-80 animate-pulse items-center justify-center rounded-md border bg-card text-sm text-muted-foreground">Carregando logs…</div> : isError ? <div role="alert" className="flex flex-wrap items-center gap-3 border-y py-6"><p className="text-sm text-destructive">Não foi possível carregar os logs.</p><Button variant="outline" onClick={() => refetch()}>Tentar novamente</Button></div> : data && <>
       <LogsConnectionMap connections={data.connections} activity={data.activity} />

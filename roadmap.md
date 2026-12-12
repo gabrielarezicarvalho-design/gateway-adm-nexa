@@ -155,3 +155,9 @@
 - [x] Converter Messages para Chat Completions somente em api.deploy.com, usando os membros salvos no combo, ferramentas e streaming; manter outros fornecedores e Responses nativos.
 - [x] Confirmar chamadas reais JSON, SSE, ferramenta JSON/SSE e retorno da ferramenta na prévia; cinco chamadas com 835 tokens informados e registrados, saldo e logs relidos, registros temporários removidos. Contagem nativa de tokens indisponível na Deploy segue para outro membro sem estimativas.
 - [ ] Publicar a correção no domínio dos clientes; depende de publicação.
+
+# Diagnóstico administrativo de erro 400
+- [x] Adicionar formulário em Logs para erro 400, fornecedor, endpoint e payload, com revisão dos segredos mascarados antes do envio; nada salvo no histórico do painel.
+- [x] Analisar incompatibilidades com AI Gateway somente após verificação administrativa, sem executar correções ou reenviar inferências do cliente; resposta estruturada, hipóteses separadas e exemplo copiável mascarado.
+- [x] Conferir análise real com conta temporária, uma chamada de IA, mascaramento na entrada/saída, cópia JSON, celular em 390 px e recusa após remover o papel administrativo. Papel temporário removido; 42 testes passaram e build OK.
+- [ ] Publicar o recurso para os administradores no domínio dos clientes; depende de publicação.
