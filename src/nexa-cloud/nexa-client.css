@@ -346,7 +346,7 @@
 .nexa-scope .lg-lang .lang-flag:hover, .nexa-scope .lg-lang .lang-flag.is-active { filter: none; opacity: 1; }
 .nexa-scope .lg-lang .lang-flag.is-active { border-color: var(--orange); }
 .nexa-scope .lg-lang .lang-flag svg { width: 24px; height: 16px; border-radius: 3px; }
-.nexa-scope .lg-term { position: relative; z-index: 1; width: 400px; max-width: 90%; --gateway-terminal: oklch(.17 .005 60); --gateway-terminal-text: oklch(.92 .005 70); --gateway-terminal-muted: oklch(.8 .005 70); --gateway-success: oklch(.72 .13 155); --gateway-shadow: 0 18px 50px color-mix(in oklab,var(--foreground) 30%,transparent); }
+.nexa-scope .lg-term { position: relative; z-index: 1; width: 400px; max-width: 90%; --gateway-terminal: oklch(.17 .005 60); --gateway-terminal-text: oklch(.92 .005 70); --gateway-terminal-muted: oklch(.8 .005 70); --gateway-success: var(--brand-green); --gateway-shadow: 0 18px 50px color-mix(in oklab,var(--foreground) 30%,transparent); }
 .nexa-scope .lg-term .gateway-hero-terminal { position: relative; top: auto; right: auto; transform: none; width: 100%; }
 .nexa-scope .lg-lang .lang-toggle { gap: 6px; padding: 4px 6px; border-radius: 10px; background: var(--card); box-shadow: 0 1px 3px color-mix(in oklab, var(--foreground) 10%, transparent); }
 .nexa-scope .lg-lang .lang-flag { padding: 4px 5px; border-radius: 6px; }
@@ -439,7 +439,7 @@
   .nexa-scope .client-terminal-body { padding:14px; font-size:12px; }
 }
 
-.nexa-scope .client-workspace { --background: oklch(0.16 0.01 160); --foreground: oklch(0.94 0.01 160); --paper: oklch(0.2 0.012 160); --paper-dark: oklch(0.26 0.012 160); --card: oklch(0.2 0.012 160); --line: oklch(0.3 0.015 160); --muted-foreground: oklch(0.66 0.02 160); --orange: oklch(0.84 0.2 150); --client-tint: color-mix(in oklab, var(--orange) 8%, var(--paper)); --sidebar-bg: oklch(0.27 0.006 250); --sidebar-line: oklch(0.37 0.006 250); --sidebar-muted: oklch(0.74 0.012 250); --sidebar-tint: color-mix(in oklab, var(--orange) 16%, transparent); --sidebar-box: oklch(0.22 0.006 250); display:block; background-color: var(--background); background-image: linear-gradient(color-mix(in oklab, var(--orange) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--orange) 6%, transparent) 1px, transparent 1px); background-size: 32px 32px; }
+.nexa-scope .client-workspace { --background: oklch(0.16 0.01 160); --foreground: oklch(0.94 0.01 160); --paper: oklch(0.2 0.012 160); --paper-dark: oklch(0.26 0.012 160); --card: oklch(0.2 0.012 160); --line: oklch(0.3 0.015 160); --muted-foreground: oklch(0.66 0.02 160); --orange: var(--brand-green); --client-tint: color-mix(in oklab, var(--orange) 8%, var(--paper)); --sidebar-bg: oklch(0.27 0.006 250); --sidebar-line: oklch(0.37 0.006 250); --sidebar-muted: oklch(0.74 0.012 250); --sidebar-tint: color-mix(in oklab, var(--orange) 16%, transparent); --sidebar-box: oklch(0.22 0.006 250); display:block; background-color: var(--background); background-image: linear-gradient(color-mix(in oklab, var(--orange) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--orange) 6%, transparent) 1px, transparent 1px); background-size: 32px 32px; }
 .nexa-scope .client-workspace-sidebar { position:fixed; inset:0 auto 0 0; z-index:45; width:224px; display:flex; flex-direction:column; background:var(--sidebar-bg); border-right:1px solid var(--sidebar-line); overflow-x:hidden; scrollbar-width:none; }
 .nexa-scope .client-workspace-sidebar::-webkit-scrollbar { display:none; }
 .nexa-scope .client-workspace-brand { height:56px; flex-shrink:0; padding:0 22px; border-bottom:1px solid var(--sidebar-line); display:flex; align-items:center; }
@@ -709,7 +709,7 @@
 .nexa-scope .client-calls-model > svg { width:16px; height:16px; color:var(--orange); }
 .nexa-scope .client-calls-table td code { font-size:12px; background:color-mix(in srgb, var(--muted-foreground) 10%, transparent); padding:2px 6px; border-radius:4px; }
 .nexa-scope .client-calls-status { display:inline-block; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; }
-.nexa-scope .client-calls-status.is-ok { background:color-mix(in srgb, #16a34a 12%, transparent); color:var(--success-text); }
+.nexa-scope .client-calls-status.is-ok { background:color-mix(in srgb, var(--brand-green) 12%, transparent); color:var(--success-text); }
 .nexa-scope .client-calls-status.is-error { background:color-mix(in srgb, #dc2626 12%, transparent); color:#b91c1c; }
 @media (max-width: 1000px) { .nexa-scope .client-calls-summary { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .nexa-scope .client-calls-summary { grid-template-columns:1fr; } }

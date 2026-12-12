@@ -80,13 +80,14 @@
 
 :root {
   --radius: 0.5rem;
+  --brand-green: oklch(0.8582968737 0.2776329146 140.8654185817);
   --background: oklch(0.16 0.01 160);
   --foreground: oklch(0.94 0.01 160);
   --card: oklch(0.2 0.012 160);
   --card-foreground: oklch(0.94 0.01 160);
   --popover: oklch(0.2 0.012 160);
   --popover-foreground: oklch(0.94 0.01 160);
-  --primary: oklch(0.84 0.2 150);
+  --primary: var(--brand-green);
   --primary-foreground: oklch(0.16 0.03 160);
   --secondary: oklch(0.27 0.015 160);
   --secondary-foreground: oklch(0.94 0.01 160);
@@ -98,20 +99,20 @@
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.3 0.015 160);
   --input: oklch(0.32 0.015 160);
-  --ring: oklch(0.84 0.2 150);
-  --chart-1: oklch(0.84 0.2 150);
+  --ring: var(--brand-green);
+  --chart-1: var(--brand-green);
   --chart-2: oklch(0.7 0.15 200);
   --chart-3: oklch(0.8 0.15 90);
   --chart-4: oklch(0.65 0.22 25);
   --chart-5: oklch(0.7 0.1 260);
   --sidebar: oklch(0.18 0.01 160);
   --sidebar-foreground: oklch(0.94 0.01 160);
-  --sidebar-primary: oklch(0.84 0.2 150);
+  --sidebar-primary: var(--brand-green);
   --sidebar-primary-foreground: oklch(0.16 0.03 160);
   --sidebar-accent: oklch(0.27 0.015 160);
   --sidebar-accent-foreground: oklch(0.94 0.01 160);
   --sidebar-border: oklch(0.3 0.015 160);
-  --sidebar-ring: oklch(0.84 0.2 150);
+  --sidebar-ring: var(--brand-green);
   --glow: 0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent), 0 8px 30px -12px color-mix(in oklab, var(--primary) 35%, transparent);
 }
 
