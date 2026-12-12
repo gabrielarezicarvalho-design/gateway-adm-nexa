@@ -56,4 +56,4 @@ use the editor.
 - Public plan catalog is static data in `src/lib/plans.ts`; monthly and GPT cards share the typed dailyTokenLimit presentation field, and `/planos` only renders the catalog; token packages derive from TOKEN_PACKAGE_SIZES shared with the panel key shortcuts. Why: prices must match the sister site and stay separate from gateway logic.
 - Keys persist a validated plan_code; key-plans defines combo entitlements intersected with enabled owner combos after credential authorization for discovery and inference. Legacy Tokens keys keep balances; subscription allowances use real per-key rolling 24-hour cycles with non-accumulating carryover; unknown plans fail closed. Why: plan access and renewal cannot be bypassed.
 
-- Abuse throttle lives in authorize_gateway_request (api_keys.abuse_throttled_at/abuse_last_excess_at); attempts, including rejected ones, count toward detection and release. Why: agents must stop before the key recovers.
+- Abuse throttle (5 RPM) is in authorize_gateway_request; rejected attempts count. Why: agents must stop first.
