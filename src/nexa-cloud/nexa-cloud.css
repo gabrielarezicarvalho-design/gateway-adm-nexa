@@ -1176,32 +1176,32 @@
 @keyframes gateway-tools-upright {to{transform:rotate(-360deg);}}
 @media(prefers-reduced-motion:reduce){.nexa-scope .gateway-tools-orbit,.nexa-scope .gateway-tools-map .gateway-tool-hotspot {animation:none;}}
 .nexa-scope .gateway-tools-map .gateway-tool-hotspot:hover,.nexa-scope .gateway-tools-map .gateway-tool-hotspot:focus-visible {border-color:var(--orange);background:color-mix(in oklab,var(--orange) 10%,transparent);box-shadow:0 0 0 3px color-mix(in oklab,var(--orange) 18%,transparent);}
-.nexa-scope .gateway-tool-dialog {--paper:oklch(1 0 0);--paper-dark:oklch(.965 .002 90);--line:oklch(.89 .003 90);--tool-surface:var(--paper-dark);--border:var(--line);z-index:80!important;width:calc(100% - 32px);max-width:820px!important;max-height:calc(100dvh - 40px);overflow:auto;padding:0!important;gap:0!important;border-radius:8px;font-family:var(--font-display);letter-spacing:0;background:var(--paper);color:var(--foreground);}
-.nexa-scope body:has(.gateway-tool-dialog[data-state=open]) [data-slot=dialog-overlay],.nexa-scope body:has(.gateway-tool-dialog[data-state=open]) [data-state=open][class*="bg-black/80"] {z-index:79;background:color-mix(in oklab,var(--foreground) 30%,transparent);backdrop-filter:blur(3px);}
-.nexa-scope .gateway-tool-dialog-header {display:flex;gap:12px;align-items:center;padding:22px 48px 20px 24px;border-bottom:1px solid var(--border);}
-.nexa-scope .gateway-tool-dialog-header h2 {font-size:17px;line-height:1.3;letter-spacing:0;}
-.nexa-scope .gateway-tool-dialog-header p {margin:4px 0 0;font-size:14px;}
-.nexa-scope .gateway-tool-dialog-icon {display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--border);border-radius:6px;color:var(--primary);}
-.nexa-scope .gateway-tool-dialog-body {display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);}
-.nexa-scope .gateway-tool-instructions {padding:20px 24px;border-right:1px solid var(--border);}
-.nexa-scope .gateway-tool-system {display:flex;gap:4px;margin-bottom:20px;}
-.nexa-scope .gateway-tool-system button {font-size:12px;padding:6px 9px;height:32px;}
-.nexa-scope .gateway-tool-system button[aria-pressed=true] {background:var(--orange);color:var(--paper);}
-.nexa-scope .gateway-tool-instructions ol {display:grid;gap:20px;list-style:none;padding:0;margin:0;}
-.nexa-scope .gateway-tool-instructions li {display:flex;gap:12px;align-items:flex-start;}
-.nexa-scope .gateway-tool-instructions li>span {display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--border);border-radius:50%;font-size:12px;color:var(--muted-foreground);}
-.nexa-scope .gateway-tool-instructions li p {margin:0;font-size:14px;line-height:1.65;overflow-wrap:anywhere;}
-.nexa-scope .gateway-tool-caveat {font-size:12px;line-height:1.5;color:var(--muted-foreground);margin:22px 0 0;}
-.nexa-scope .gateway-tool-config {min-width:0;background:var(--tool-surface);}
-.nexa-scope .gateway-tool-config-bar {display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--border);}
-.nexa-scope .gateway-tool-config-bar>span {font-family:ui-monospace,monospace;font-size:11px;color:var(--muted-foreground);overflow-wrap:anywhere;}
-.nexa-scope .gateway-tool-config-bar button {flex:none;font-size:12px;}
-.nexa-scope .gateway-tool-config pre {font-family:ui-monospace,monospace;font-size:12px;line-height:1.9;padding:20px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;}
-.nexa-scope .gateway-tool-config [role=alert] {font-size:12px;margin:0;padding:0 20px 16px;color:var(--destructive);}
-.nexa-scope .gateway-tool-dialog-footer {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px;border-top:1px solid var(--border);background:var(--tool-surface);}
-.nexa-scope .gateway-tool-dialog-footer>span {font-size:13px;color:var(--muted-foreground);}
-.nexa-scope .gateway-tool-dialog-footer a {flex:none;font-size:12px;}
-@media(max-width:700px){.nexa-scope .gateway-tool-dialog-body {grid-template-columns:1fr;}.nexa-scope .gateway-tool-instructions {border-right:0;border-bottom:1px solid var(--border);}.nexa-scope .gateway-tool-dialog-header {padding-left:18px;}.nexa-scope .gateway-tool-instructions {padding:18px;}.nexa-scope .gateway-tool-dialog-footer {padding:16px 18px;gap:12px;}.nexa-scope .gateway-tool-dialog-footer>span {font-size:12px;}}
+.gateway-tool-dialog {--tool-surface:var(--paper-dark);--border:var(--line);z-index:80!important;width:calc(100% - 32px);max-width:820px!important;max-height:calc(100dvh - 40px);overflow:auto;padding:0!important;gap:0!important;border-radius:8px;font-family:var(--font-display);letter-spacing:0;background:var(--paper);background-image:none;color:var(--foreground);box-shadow:var(--glow);}
+body:has(.gateway-tool-dialog[data-state=open]) [data-slot=dialog-overlay] {z-index:79;background:color-mix(in oklab,var(--background) 65%,transparent);backdrop-filter:blur(4px);}
+.gateway-tool-dialog-header {display:flex;gap:12px;align-items:center;padding:24px 48px 24px 24px;border-bottom:1px solid var(--border);}
+.gateway-tool-dialog-header h2 {font-size:18px;line-height:1.3;letter-spacing:0;}
+.gateway-tool-dialog-header p {margin:4px 0 0;font-size:14px;}
+.gateway-tool-dialog-icon {display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--border);border-radius:6px;color:var(--primary);}
+.gateway-tool-dialog-body {display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);}
+.gateway-tool-instructions {padding:20px 24px;border-right:1px solid var(--border);}
+.gateway-tool-system {display:flex;gap:4px;margin-bottom:20px;}
+.gateway-tool-system button {font-size:13px;padding:8px 12px;height:36px;}
+.gateway-tool-system button[aria-pressed=true] {background:var(--orange);color:var(--primary-foreground);}
+.gateway-tool-instructions ol {display:grid;gap:20px;list-style:none;padding:0;margin:0;}
+.gateway-tool-instructions li {display:flex;gap:12px;align-items:flex-start;}
+.gateway-tool-instructions li>span {display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--border);border-radius:50%;font-size:12px;color:var(--muted-foreground);}
+.gateway-tool-instructions li p {margin:0;font-size:14px;line-height:1.65;overflow-wrap:anywhere;}
+.gateway-tool-caveat {font-size:12px;line-height:1.5;color:var(--muted-foreground);margin:22px 0 0;}
+.gateway-tool-config {min-width:0;background:var(--tool-surface);}
+.gateway-tool-config-bar {display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--border);}
+.gateway-tool-config-bar>span {font-family:ui-monospace,monospace;font-size:12px;color:var(--muted-foreground);overflow-wrap:anywhere;}
+.gateway-tool-config-bar button {flex:none;font-size:12px;}
+.gateway-tool-config pre {font-family:var(--font-mono);font-size:13px;line-height:1.9;padding:20px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.gateway-tool-config [role=alert] {font-size:12px;margin:0;padding:0 20px 16px;color:var(--destructive);}
+.gateway-tool-dialog-footer {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px;border-top:1px solid var(--border);background:var(--tool-surface);}
+.gateway-tool-dialog-footer>span {font-size:13px;color:var(--muted-foreground);}
+.gateway-tool-dialog-footer a {flex:none;font-size:13px;background:var(--paper);}
+@media(max-width:700px){.gateway-tool-dialog-body {grid-template-columns:1fr;}.gateway-tool-instructions {border-right:0;border-bottom:1px solid var(--border);}.gateway-tool-dialog-header {padding-left:18px;}.gateway-tool-instructions {padding:18px;}.gateway-tool-dialog-footer {padding:16px 18px;gap:12px;flex-wrap:wrap;}.gateway-tool-dialog-footer>span {font-size:12px;}}
 @media (min-width:701px) and (max-width:1050px) {.nexa-scope .gateway-connected-tools-inner {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;min-height:480px;}}
 @media (max-width:700px) {.nexa-scope .gateway-connected-tools-inner {width:calc(100% - 36px);min-height:0;padding:48px 0 34px;grid-template-columns:minmax(0,1fr);gap:24px;}.nexa-scope .gateway-home .gateway-connected-tools-copy h2 {font-size:27px;}.nexa-scope .gateway-home .gateway-connected-tools-copy p {font-size:12px;}.nexa-scope .gateway-connected-tools-image {width:min(100%,380px);justify-self:center;}}
 .nexa-scope .gateway-access-heading{text-align:center;max-width:650px;margin:0 auto 26px;}
@@ -2018,7 +2018,7 @@
 @media(max-width:700px) { .nexa-scope .whatsapp-testimonials { padding:48px 0; }.nexa-scope .whatsapp-testimonials-window { width:calc(100% - 36px); mask-image:linear-gradient(to right,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%); -webkit-mask-image:linear-gradient(to right,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%); }.nexa-scope .whatsapp-testimonials-source { padding:12px; font-size:12px; gap:6px; }.nexa-scope .whatsapp-rating-value { font-size:27px; }.nexa-scope .whatsapp-rating-stars { gap:1px; }.nexa-scope .whatsapp-rating-stars svg { width:17px; }.nexa-scope .whatsapp-rating-logo { margin-left:3px; }.nexa-scope .whatsapp-testimonials-track { padding:30px 18px 8px; }.nexa-scope .whatsapp-testimonial { flex-basis:min(306px,calc(100vw - 56px)); margin-right:16px; padding:22px; }.nexa-scope .whatsapp-testimonials-more a { font-size:16px; } }
 
 /* Tema Tokens Pro: verde sobre fundo escuro quadriculado, sobrescrevendo as cores originais. */
-.nexa-scope, .nexa-scope .gateway-home, .nexa-scope .client-workspace, .nexa-scope .gateway-tool-dialog {
+.nexa-scope, .nexa-scope .gateway-home, .nexa-scope .client-workspace, .gateway-tool-dialog {
   --gateway-surface: oklch(0.2 0.012 160); --gateway-terminal: oklch(0.13 0.01 160); --gateway-success: var(--brand-green);
   --background: oklch(0.16 0.01 160); --foreground: oklch(0.94 0.01 160);
   --paper: oklch(0.2 0.012 160); --paper-dark: oklch(0.26 0.012 160); --card: oklch(0.2 0.012 160);
@@ -2060,3 +2060,7 @@
 /* Tokens Pro: perguntas dentro de um card semitransparente */
 .nexa-scope .gateway-home .faq .faq-card { background: oklch(0.21 0.028 160 / 0.72); border: 1px solid color-mix(in oklab, var(--brand-green) 28%, transparent); border-radius: 18px; padding: 8px 24px; backdrop-filter: blur(10px); box-shadow: 0 14px 38px -18px oklch(0 0 0 / 0.65); }
 .nexa-scope .gateway-home .faq .faq-card details:last-child { border-bottom: 0; }
+
+/* Portal dialogs retain their own surface rather than the page grid. */
+.gateway-tool-dialog { background:var(--paper); background-image:none; }
+.gateway-tool-dialog > button { color:var(--muted-foreground); }
