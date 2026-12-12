@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Lock } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import iconAsset from "@/assets/nexa_cloud_logo.png.asset.json";
+import iconAsset from "@/assets/tokens-pro-logo.png.asset.json";
 import { checkoutPlan } from "@/lib/plan-checkout";
 import { formatPlanPrice } from "@/lib/plans";
 import { checkPlanPix, startPlanPix } from "@/lib/plan-checkout.functions";

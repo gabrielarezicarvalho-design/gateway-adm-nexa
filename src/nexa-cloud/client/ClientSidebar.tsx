@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BarChart3, BookOpen, Home, KeyRound, Layers, LifeBuoy, LogOut, SlidersHorizontal, Store, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/nexa_cloud_logo.png.asset.json";
+import logoAsset from "@/assets/tokens-pro-logo.png.asset.json";
 import { SUPPORT_WHATSAPP } from "@/nexa-cloud/components/PageShell";
 import type { ClientKey } from "@/lib/client-dashboard";
 import { ClientPanelButton } from "./ClientPanelButton";

@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { connectedToolGuide, connectedToolGuides, type ConnectedTool } from '@/nexa-cloud/lib/connected-tool-guides';
 import toolIcons from '@/nexa-cloud/assets/nexa-tool-icons.webp.asset.json';
-import logo from '@/assets/nexa_cloud_logo.png.asset.json';
+import logo from '@/assets/tokens-pro-logo.png.asset.json';
 import { useLang } from '@/nexa-cloud/lib/i18n';
 
 export function ConnectedToolsIllustration() {

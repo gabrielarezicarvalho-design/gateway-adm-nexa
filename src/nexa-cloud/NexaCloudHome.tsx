@@ -13,7 +13,7 @@ import { ConfigAssistant } from "@/nexa-cloud/components/ConfigAssistant";
 import { Check, Clock, Mail, MessageSquare, Monitor, Sparkles, Terminal, User, Wallet } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import iconAsset from "@/assets/nexa_cloud_logo.png.asset.json";
+import iconAsset from "@/assets/tokens-pro-logo.png.asset.json";
 import claudeMascote from "@/nexa-cloud/assets/claude-mascote.gif.asset.json";
 import claudeEyesClosed from "@/nexa-cloud/assets/claude-eyes-closed.svg.asset.json";
 import claudeEyesOpen from "@/nexa-cloud/assets/claude-eyes-open.svg.asset.json";

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, FileText, ShieldCheck, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import iconAsset from "@/assets/nexa_cloud_logo.png.asset.json";
+import iconAsset from "@/assets/tokens-pro-logo.png.asset.json";
 import { LanguageProvider } from "@/nexa-cloud/lib/i18n";
 import { LanguageToggle } from "./LanguageToggle";
 
