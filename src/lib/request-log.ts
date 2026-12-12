@@ -1,4 +1,5 @@
 import { extractTokenUsage } from "./token-usage";
+import { FAILURE_CAPTURE_LIMIT, type RequestFailure } from "./request-failure";
 
 export interface RequestMetrics {
   input_tokens: number | null;
@@ -24,17 +25,30 @@ export function requestMetrics(value: unknown): RequestMetrics {
 }
 
 /** Observe before any protocol filtering. Preserve bytes; missing counts remain unknown. */
-export function observeRequestLog(body: ReadableStream<Uint8Array>, sse: boolean, finish: (status: number, metrics: RequestMetrics) => Promise<void>, status: number) {
+export function observeRequestLog(body: ReadableStream<Uint8Array>, sse: boolean, finish: (status: number, metrics: RequestMetrics, failure?: RequestFailure) => Promise<void>, status: number) {
   const reader = body.getReader();
   const decoder = new TextDecoder();
   const metrics = emptyRequestMetrics();
   let buffer = "", overflow = false, ended = false;
   let resultStatus = status;
+  let rawResponse = "", truncated = false;
+  let cause = "";
+  const capture = (text: string) => {
+    const remaining = FAILURE_CAPTURE_LIMIT - rawResponse.length;
+    rawResponse += text.slice(0, remaining);
+    if (text.length > remaining) truncated = true;
+  };
   const parse = (text: string) => {
     try {
       const value: unknown = JSON.parse(text.replace(/\s*data:\s*\[DONE\]\s*$/, ""));
       const root = object(value);
-      if (root["type"] === "error" || root["type"] === "response.failed" || root["error"]) resultStatus = 502;
+      if (root["type"] === "error" || root["type"] === "response.failed" || root["error"]) {
+        resultStatus = 502;
+        cause = "O fornecedor enviou um evento ou objeto de erro após aceitar a chamada.";
+        // Retain the actual failing event even after a long successful prefix.
+        rawResponse = text.slice(0, FAILURE_CAPTURE_LIMIT);
+        truncated = text.length > FAILURE_CAPTURE_LIMIT;
+      }
       const next = requestMetrics(value);
       for (const key of Object.keys(metrics) as (keyof RequestMetrics)[]) {
         const value = next[key];
@@ -50,17 +64,22 @@ export function observeRequestLog(body: ReadableStream<Uint8Array>, sse: boolean
       overflow = false;
     }
   };
-  const end = async (code: number) => { if (ended) return; ended = true; await finish(code, metrics); };
+  const end = async (code: number) => {
+    if (ended) return; ended = true;
+    if (code >= 400) await finish(code, metrics, { cause: cause || (code === 499 ? "O cliente interrompeu a leitura da resposta." : "A leitura da resposta do fornecedor foi interrompida."), raw_response: rawResponse || null, truncated });
+    else await finish(code, metrics);
+  };
   return new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
         const chunk = await reader.read();
         if (chunk.done) {
-          buffer += decoder.decode();
+          const final = decoder.decode(); capture(final); buffer += final;
           if (sse) { buffer += "\n"; consume(); } else if (!overflow) parse(buffer);
           await end(resultStatus); controller.close(); return;
         }
-        buffer += decoder.decode(chunk.value, { stream: true });
+        const text = decoder.decode(chunk.value, { stream: true });
+        capture(text); buffer += text;
         if (sse) consume();
         if (buffer.length > 2_000_000) { buffer = ""; overflow = true; }
         controller.enqueue(chunk.value);

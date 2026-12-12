@@ -161,3 +161,9 @@
 - [x] Analisar incompatibilidades com AI Gateway somente após verificação administrativa, sem executar correções ou reenviar inferências do cliente; resposta estruturada, hipóteses separadas e exemplo copiável mascarado.
 - [x] Conferir análise real com conta temporária, uma chamada de IA, mascaramento na entrada/saída, cópia JSON, celular em 390 px e recusa após remover o papel administrativo. Papel temporário removido; 42 testes passaram e build OK.
 - [ ] Publicar o recurso para os administradores no domínio dos clientes; depende de publicação.
+
+# Detalhes das chamadas com falha
+- [x] Capturar resposta bruta mascarada e causa por tentativa, sem alterar consumo, protocolos ou fallback.
+- [x] Adicionar página administrativa individual, com tempo real, estados sem histórico e retorno aos Logs.
+- [x] Verificar captura com fornecedor de teste real: HTTP 200 e validação 502, resposta mascarada persistida, duração 234 ms, cópia, releitura, retorno aos Logs, 390 px, ausência de histórico e isolamento entre contas; cliente sem papel administrativo recusado. Dados temporários removidos; 72 testes passaram e build OK.
+- [ ] Publicar os detalhes e a captura das novas falhas no domínio dos clientes; depende de publicação por Gabriel.

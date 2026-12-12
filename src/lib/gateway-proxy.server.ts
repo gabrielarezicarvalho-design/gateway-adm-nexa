@@ -13,6 +13,7 @@ import { observeRequestLog, requestMetrics } from "./request-log";
 import { startRequestLog, finishRequestLog } from "./request-log.server";
 import { releaseRequestSlot } from "./request-slot.server";
 import { isDeploy, deployChatUrl, deployRequest, deployMessage, deployStream } from "./deploy-protocol";
+import { failureCause, readFailureResponse, sanitizeFailure, type RequestFailure } from "./request-failure";
 
 function releaseBodyOnCancel(body: ReadableStream<Uint8Array>, release: () => Promise<void>) {
   const reader = body.getReader();
@@ -131,15 +132,18 @@ export async function handleGateway(request: Request, path: string) {
       client_name: keyPlan.name, provider_name: conn.name, model: combo.name, provider_model: model, endpoint: path });
     const started = performance.now();
     let upstreamStatus: number | null = null;
-    const finish = (status: number, metrics?: ReturnType<typeof requestMetrics>) => finishRequestLog(logId, started, status, metrics, upstreamStatus);
+    const finish = (status: number, metrics?: ReturnType<typeof requestMetrics>, failure?: RequestFailure) => failure
+      ? finishRequestLog(logId, started, status, metrics, upstreamStatus, sanitizeFailure(failure, [conn.api_key, rawKey]))
+      : finishRequestLog(logId, started, status, metrics, upstreamStatus);
+    const localFailure = (cause: string): RequestFailure => ({ cause, raw_response: null, truncated: false });
     // Deploy has no native tokenizer endpoint. Never charge an inference to guess a count.
     if (isDeploy(conn.base_url) && path === "v1/messages/count_tokens") {
-      await finish(501); lastFail = fail("A Deploy não oferece contagem nativa de tokens; use outro membro do combo.", 501); continue;
+      await finish(501, undefined, localFailure("A Deploy não oferece contagem nativa de tokens. Nenhum pedido foi enviado ao fornecedor.")); lastFail = fail("A Deploy não oferece contagem nativa de tokens; use outro membro do combo.", 501); continue;
     }
     let upstreamUrl: URL;
     try { upstreamUrl = new URL(deploy ? deployChatUrl(conn.base_url) : conn.base_url.replace(/\/+$/, "") + op.upstream); }
-    catch { await finish(502); lastFail = fail("Conexão inválida.", 502); continue; }
-    if (upstreamUrl.protocol !== "https:") { await finish(502); lastFail = fail("O provedor precisa de uma conexão HTTPS.", 502); continue; }
+    catch { await finish(502, undefined, localFailure("O endereço da conexão é inválido.")); lastFail = fail("Conexão inválida.", 502); continue; }
+    if (upstreamUrl.protocol !== "https:") { await finish(502, undefined, localFailure("O endereço do fornecedor não usa HTTPS.")); lastFail = fail("O provedor precisa de uma conexão HTTPS.", 502); continue; }
     const headers = new Headers({ "Content-Type": "application/json", Authorization: `Bearer ${conn.api_key}`, "x-api-key": conn.api_key });
     for (const name of deploy ? [] : ["anthropic-version", "anthropic-beta", "x-app"]) {
       const value = request.headers.get(name);
@@ -152,7 +156,7 @@ export async function handleGateway(request: Request, path: string) {
     try { upstreamBody = deploy ? deployRequest(memberBody, isAnthropicMessage) : isAnthropicMessage ? anthropicRequestBody(memberBody) : op.upstream === "/chat/completions" && memberBody.stream
       ? { ...memberBody, stream_options: { ...(typeof streamOptions === "object" && streamOptions !== null ? streamOptions : {}), include_usage: true } }
       : memberBody; }
-    catch { await finish(400); lastFail = fail("Este pedido contém campos não compatíveis com a Deploy.", 400); continue; }
+    catch (error) { await finish(400, undefined, localFailure(`Conversão recusada antes do envio à Deploy: ${error instanceof Error ? error.message : "campos incompatíveis"}`)); lastFail = fail("Este pedido contém campos não compatíveis com a Deploy.", 400); continue; }
     // Combo members get 90s to start replying; a slow member is abandoned for the next one.
     const slow = new AbortController();
     const timer = combo ? setTimeout(() => slow.abort(), COMBO_MEMBER_TIMEOUT_MS) : undefined;
@@ -161,7 +165,8 @@ export async function handleGateway(request: Request, path: string) {
     try { upstream = !deploy && op.upstream === "/chat/completions" ? await postChat(conn.base_url, init) : await fetch(upstreamUrl, init); }
     catch (e) {
       clearTimeout(timer);
-      await finish(request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502);
+      const status = request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502;
+      await finish(status, undefined, localFailure(status === 502 ? "Não foi possível estabelecer uma resposta do fornecedor." : failureCause(status, upstreamStatus)));
       if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); }
       if (slow.signal.aborted) { console.warn("combo fallback", { combo: combo?.name, model, reason: "timeout" }); lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
       console.error("gateway upstream fetch failed", e instanceof Error ? e.message : e);
@@ -171,9 +176,9 @@ export async function handleGateway(request: Request, path: string) {
     if (upstream.status >= 300) clearTimeout(timer);
     if (upstream.status >= 300 && upstream.status < 400) { await finish(upstream.status); await upstream.body?.cancel(); lastFail = fail("O provedor redirecionou a chamada.", 502); continue; }
     if (shouldFallback(upstream.status)) {
-      await finish(upstream.status);
+      const evidence = await readFailureResponse(upstream);
+      await finish(upstream.status, undefined, { cause: failureCause(upstream.status, upstream.status), ...evidence });
       // Never forward arbitrary provider errors: they may contain credentials.
-      await upstream.body?.cancel();
       lastFail = fail(`O provedor recusou a operação (${upstream.status}).`, upstream.status);
       if (combo) console.warn("combo fallback", { combo: combo.name, model, status: upstream.status });
       continue;
@@ -185,10 +190,12 @@ export async function handleGateway(request: Request, path: string) {
       if (value) responseHeaders.set(name, value);
     }
     if ((isAnthropicMessage || deploy) && !upstreamBody["stream"]) {
+      let rawText: string | null = null;
       try {
         let text: string;
         try { text = await upstream.text(); }
-        catch { clearTimeout(timer); await finish(request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502); if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); } lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
+        catch { clearTimeout(timer); const status = request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502; await finish(status, undefined, localFailure(status === 502 ? "A leitura da resposta do fornecedor foi interrompida." : failureCause(status, upstreamStatus))); if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); } lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
+        rawText = text;
         clearTimeout(timer);
         const raw: unknown = deploy ? JSON.parse(text) : parseAnthropicMessage(text);
         // Conversion happens after native metrics extraction; never meter the rewritten envelope.
@@ -198,16 +205,16 @@ export async function handleGateway(request: Request, path: string) {
         await recordTokenUsage(ownerId, extractTokenUsage(raw), auth.id, combo.name);
         await releaseSlot();
         return Response.json(message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
-      } catch {
-        await finish(502);
+      } catch (error) {
+        await finish(502, undefined, { cause: `A resposta do fornecedor não passou pela validação: ${error instanceof Error ? error.message : "mensagem ou uso de tokens inválido"}`, raw_response: rawText, truncated: false });
         console.error("gateway invalid Anthropic validation response", { model, status: upstream.status });
         lastFail = fail("O provedor retornou uma resposta incompatível com o Claude (mensagem ou uso de tokens inválido).", 502);
         continue;
       }
     }
     const isOpenAIStream = op.upstream === "/chat/completions" && upstream.body && (upstream.headers.get("content-type") ?? "").includes("event-stream");
-    const logged = upstream.body ? observeRequestLog(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), async (status, metrics) => {
-      try { await finish(status, metrics); } finally { await releaseSlot(); }
+    const logged = upstream.body ? observeRequestLog(upstream.body, (upstream.headers.get("content-type") ?? "").includes("event-stream"), async (status, metrics, failure) => {
+      try { await finish(status, metrics, failure); } finally { await releaseSlot(); }
     }, upstream.status) : null;
     if (!logged) { await finish(upstream.status); await releaseSlot(); }
     const tracked = logged && path !== "v1/messages/count_tokens" ? observeTokenUsage(logged, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, auth.id, combo.name)) : logged;

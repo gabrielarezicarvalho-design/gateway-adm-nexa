@@ -1,5 +1,6 @@
 import type { Database } from "@/integrations/supabase/types";
 import { emptyRequestMetrics, type RequestMetrics } from "./request-log";
+import { failureCause, sanitizeFailure, type RequestFailure } from "./request-failure";
 
 type LogInsert = Database["public"]["Tables"]["gateway_request_logs"]["Insert"];
 export async function startRequestLog(row: LogInsert) {
@@ -11,7 +12,7 @@ export async function startRequestLog(row: LogInsert) {
   } catch { console.error("Request log start unavailable"); return null; }
 }
 
-export async function finishRequestLog(id: string | null, started: number, status: number, metrics: RequestMetrics = emptyRequestMetrics(), upstreamStatus: number | null = null) {
+export async function finishRequestLog(id: string | null, started: number, status: number, metrics: RequestMetrics = emptyRequestMetrics(), upstreamStatus: number | null = null, failure?: RequestFailure) {
   if (!id) return;
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -20,5 +21,10 @@ export async function finishRequestLog(id: string | null, started: number, statu
       state: status === 499 ? "cancelled" : status >= 400 ? "failed" : "completed", updated_at: new Date().toISOString(),
     }).eq("id", id);
     if (error) console.error("Request log completion unavailable");
+    if (status >= 400) {
+      const detail = sanitizeFailure(failure ?? { cause: failureCause(status, upstreamStatus), raw_response: null, truncated: false });
+      const { error: detailError } = await supabaseAdmin.from("gateway_request_failures").upsert({ log_id: id, ...detail });
+      if (detailError) console.error("Request failure detail unavailable");
+    }
   } catch { console.error("Request log completion unavailable"); }
 }

@@ -19,6 +19,7 @@ import { PanelChat } from "@/components/gateway/PanelChat";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/painel")({
+  validateSearch: (search: Record<string, unknown>): { tab?: "logs" } => search["tab"] === "logs" ? { tab: "logs" } : {},
   head: () => ({
     meta: [
       { title: "Painel — Tokens Gateway" },
@@ -45,7 +46,8 @@ const TABS = [
 ] as const;
 
 function Painel() {
-  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("keys");
+  const search = Route.useSearch();
+  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>(search.tab ?? "keys");
   const { user } = Route.useRouteContext();
   const qc = useQueryClient();
   const nav = useNavigate();

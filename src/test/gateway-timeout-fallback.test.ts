@@ -103,6 +103,6 @@ describe("troca por tempo limite do combo", () => {
     expect(post).toHaveBeenCalledTimes(2);
     const secondCall = post.mock.calls[1];
     expect(JSON.parse(String(secondCall?.[1]?.body)).model).toBe("second");
-    expect(logs.finish).toHaveBeenCalledWith("log-a", expect.any(Number), 504, undefined, null);
+    expect(logs.finish).toHaveBeenCalledWith("log-a", expect.any(Number), 504, undefined, null, expect.objectContaining({ raw_response: null, cause: expect.stringContaining("prazo de espera") }));
   });
 });

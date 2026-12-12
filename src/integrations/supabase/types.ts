@@ -425,6 +425,36 @@ export type Database = {
           },
         ]
       }
+      gateway_request_failures: {
+        Row: {
+          cause: string
+          log_id: string
+          raw_response: string | null
+          truncated: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          cause: string
+          log_id: string
+          raw_response?: string | null
+          truncated?: boolean
+        }
+        Update: {
+          cause?: string
+          log_id?: string
+          raw_response?: string | null
+          truncated?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gateway_request_failures_log_id_fkey"
+            columns: ["log_id"]
+            isOneToOne: true
+            referencedRelation: "gateway_request_logs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       gateway_request_leases: {
         Row: {
           api_key_id: string

@@ -28,6 +28,7 @@ import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedChatThreadIdRouteImport } from './routes/_authenticated/chat_.$threadId'
 import { Route as ApiPublicSplatRouteImport } from './routes/api/public/$'
 import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
+import { Route as AuthenticatedPainelChamadasRequestIdRouteImport } from './routes/_authenticated/painel_.chamadas.$requestId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -125,6 +126,12 @@ const ApiPublicMercadopagoWebhookRoute =
     path: '/api/public/mercadopago-webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedPainelChamadasRequestIdRoute =
+  AuthenticatedPainelChamadasRequestIdRouteImport.update({
+    id: '/painel_/chamadas/$requestId',
+    path: '/painel/chamadas/$requestId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/api/public/$': typeof ApiPublicSplatRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/painel/chamadas/$requestId': typeof AuthenticatedPainelChamadasRequestIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -165,6 +173,7 @@ export interface FileRoutesByTo {
   '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/api/public/$': typeof ApiPublicSplatRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/painel/chamadas/$requestId': typeof AuthenticatedPainelChamadasRequestIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -187,6 +196,7 @@ export interface FileRoutesById {
   '/_authenticated/chat_/$threadId': typeof AuthenticatedChatThreadIdRoute
   '/api/public/$': typeof ApiPublicSplatRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/_authenticated/painel_/chamadas/$requestId': typeof AuthenticatedPainelChamadasRequestIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/chat/$threadId'
     | '/api/public/$'
     | '/api/public/mercadopago-webhook'
+    | '/painel/chamadas/$requestId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/chat/$threadId'
     | '/api/public/$'
     | '/api/public/mercadopago-webhook'
+    | '/painel/chamadas/$requestId'
   id:
     | '__root__'
     | '/'
@@ -250,6 +262,7 @@ export interface FileRouteTypes {
     | '/_authenticated/chat_/$threadId'
     | '/api/public/$'
     | '/api/public/mercadopago-webhook'
+    | '/_authenticated/painel_/chamadas/$requestId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -406,6 +419,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMercadopagoWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/painel_/chamadas/$requestId': {
+      id: '/_authenticated/painel_/chamadas/$requestId'
+      path: '/painel/chamadas/$requestId'
+      fullPath: '/painel/chamadas/$requestId'
+      preLoaderRoute: typeof AuthenticatedPainelChamadasRequestIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -413,12 +433,15 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedChatRoute: typeof AuthenticatedChatRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
   AuthenticatedChatThreadIdRoute: typeof AuthenticatedChatThreadIdRoute
+  AuthenticatedPainelChamadasRequestIdRoute: typeof AuthenticatedPainelChamadasRequestIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedChatRoute: AuthenticatedChatRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
   AuthenticatedChatThreadIdRoute: AuthenticatedChatThreadIdRoute,
+  AuthenticatedPainelChamadasRequestIdRoute:
+    AuthenticatedPainelChamadasRequestIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

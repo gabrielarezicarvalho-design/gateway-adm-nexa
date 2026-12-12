@@ -122,6 +122,6 @@ describe("Codex Responses gateway", () => {
     expect(await response.text()).not.toContain("private provider diagnostics");
     expect(upstream).toHaveBeenCalledOnce();
     expect(save).not.toHaveBeenCalled();
-    expect(logs.finish).toHaveBeenCalledExactlyOnceWith("log-a", expect.any(Number), 404, undefined, 404);
+    expect(logs.finish).toHaveBeenCalledExactlyOnceWith("log-a", expect.any(Number), 404, undefined, 404, expect.objectContaining({ raw_response: "private provider diagnostics", cause: expect.stringContaining("HTTP 404") }));
   });
 });
