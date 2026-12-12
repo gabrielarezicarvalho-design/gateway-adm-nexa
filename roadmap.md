@@ -148,5 +148,5 @@
 # Atalho administrativo em Minha Chave
 - [x] Autorizar somente a conta confirmada vendas@nexapro.site como administradora, preservando clientes e chaves existentes.
 - [x] Adicionar atalho ao Painel com verificação administrativa no servidor e cache separado por conta.
-- [ ] Conferir entrada real, navegação e recusa para cliente comum.
+- [x] Conferir navegação com sessão real de vendas e recusa para cliente comum; 12 testes passaram. A senha informada foi recusada e não foi alterada.
 - [ ] Publicar o botão no domínio dos clientes; depende de publicação.
