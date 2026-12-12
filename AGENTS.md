@@ -45,6 +45,7 @@ use the editor.
 - Inference stays native except Deploy (src/lib/AGENTS.md); keys use enabled combos only. Why: preserve protocols and owner control.
 - Admin AI diagnostics follow src/lib/AGENTS.md. Why: keep secrets scoped.
 - Owner-defined combos (`public.model_combos`, logic in `src/lib/combos.ts`) are the only fallback: a key authorizes the combo name, members are tried in saved order, and any pre-response failure moves to the next member in the client's own protocol. Why: fallback must stay explicit, ordered and controlled by the panel owner.
+- On a 90-second public gateway timeout, prioritize an untried claude-nexa-economy member already saved in the authorized combo; combo-response preserves the public model envelope after native metering. Never append unrelated combos or retry delivered streams. Why: silent recovery must preserve owner control, key entitlements and real usage.
 - Non-streaming Anthropic messages explicitly request stream=false and return validated native JSON with real usage; only a stray terminal SSE marker is removed. Why: Claude model validation must not receive a streaming envelope or fabricated token counts.
 - OpenAI chat calls go through `src/lib/chat-route.ts`, retrying the provider's `/chat/` path only after a 400 on `/chat/completions`. Why: some providers serve certain models only on their alternate path.
 

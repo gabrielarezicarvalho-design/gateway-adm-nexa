@@ -3,7 +3,8 @@ import type { Database } from "@/integrations/supabase/types";
 import { gatewayBodySchema, gatewayOperation, responsesBodySchema } from "./gateway-validation";
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
-import { clientCombo, comboTargets, rotateTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelCatalog } from "./combos";
+import { clientCombo, comboTargets, rotateTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelCatalog, prioritizeTimeoutReserve } from "./combos";
+import { publicComboBody, publicComboEnvelope } from "./combo-response";
 import { anthropicRequestBody, parseAnthropicMessage } from "./anthropic-response";
 import { extractTokenUsage, observeTokenUsage } from "./token-usage";
 import { recordTokenUsage } from "./token-usage.server";
@@ -126,7 +127,15 @@ export async function handleGateway(request: Request, path: string) {
   }
   const isAnthropicMessage = path === "v1/messages";
   let lastFail = fail("Não foi possível conectar ao provedor.", 502);
-  for (const { conn, model } of targets) {
+  let afterTimeout = false;
+  const selectReserve = () => {
+    afterTimeout = true;
+    targets = prioritizeTimeoutReserve(targets);
+  };
+  while (targets.length) {
+    const target = targets.shift();
+    if (!target) break;
+    const { conn, model } = target;
     const deploy = isDeploy(conn.base_url) && (isAnthropicMessage || path === "v1/chat/completions");
     const logId = await startRequestLog({ user_id: ownerId, api_key_id: auth.id, connection_id: conn.id,
       client_name: keyPlan.name, provider_name: conn.name, model: combo.name, provider_model: model, endpoint: path });
@@ -168,7 +177,7 @@ export async function handleGateway(request: Request, path: string) {
       const status = request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502;
       await finish(status, undefined, localFailure(status === 502 ? "Não foi possível estabelecer uma resposta do fornecedor." : failureCause(status, upstreamStatus)));
       if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); }
-      if (slow.signal.aborted) { console.warn("combo fallback", { combo: combo?.name, model, reason: "timeout" }); lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
+      if (slow.signal.aborted) { selectReserve(); console.warn("combo fallback", { combo: combo?.name, model, reason: "timeout" }); lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
       console.error("gateway upstream fetch failed", e instanceof Error ? e.message : e);
       lastFail = fail("Não foi possível conectar ao provedor.", 502); continue;
     }
@@ -194,7 +203,7 @@ export async function handleGateway(request: Request, path: string) {
       try {
         let text: string;
         try { text = await upstream.text(); }
-        catch { clearTimeout(timer); const status = request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502; await finish(status, undefined, localFailure(status === 502 ? "A leitura da resposta do fornecedor foi interrompida." : failureCause(status, upstreamStatus))); if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); } lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
+        catch { clearTimeout(timer); const status = request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502; await finish(status, undefined, localFailure(status === 502 ? "A leitura da resposta do fornecedor foi interrompida." : failureCause(status, upstreamStatus))); if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); } if (slow.signal.aborted) selectReserve(); lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
         rawText = text;
         clearTimeout(timer);
         const raw: unknown = deploy ? JSON.parse(text) : parseAnthropicMessage(text);
@@ -204,7 +213,7 @@ export async function handleGateway(request: Request, path: string) {
         await finish(upstream.status, requestMetrics(raw));
         await recordTokenUsage(ownerId, extractTokenUsage(raw), auth.id, combo.name);
         await releaseSlot();
-        return Response.json(message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
+        return Response.json(afterTimeout ? publicComboEnvelope(message, combo.name) : message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
       } catch (error) {
         await finish(502, undefined, { cause: `A resposta do fornecedor não passou pela validação: ${error instanceof Error ? error.message : "mensagem ou uso de tokens inválido"}`, raw_response: rawText, truncated: false });
         console.error("gateway invalid Anthropic validation response", { model, status: upstream.status });
@@ -220,7 +229,8 @@ export async function handleGateway(request: Request, path: string) {
     const tracked = logged && path !== "v1/messages/count_tokens" ? observeTokenUsage(logged, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, auth.id, combo.name)) : logged;
     if (deploy && tracked) responseHeaders.set("content-type", "text/event-stream");
     const responseBody = deploy && tracked ? deployStream(tracked, combo.name, isAnthropicMessage) : isOpenAIStream && tracked ? keepOpenAIChunks(tracked) : tracked;
-    return new Response(leaseId && responseBody ? releaseBodyOnCancel(responseBody, releaseSlot) : responseBody, { status: upstream.status, headers: responseHeaders });
+    const publicBody = afterTimeout && responseBody ? publicComboBody(responseBody, (responseHeaders.get("content-type") ?? "").includes("event-stream"), combo.name) : responseBody;
+    return new Response(leaseId && publicBody ? releaseBodyOnCancel(publicBody, releaseSlot) : publicBody, { status: upstream.status, headers: responseHeaders });
   }
   await releaseSlot();
   return lastFail;

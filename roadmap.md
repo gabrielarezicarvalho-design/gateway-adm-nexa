@@ -167,3 +167,8 @@
 - [x] Adicionar página administrativa individual, com tempo real, estados sem histórico e retorno aos Logs.
 - [x] Verificar captura com fornecedor de teste real: HTTP 200 e validação 502, resposta mascarada persistida, duração 234 ms, cópia, releitura, retorno aos Logs, 390 px, ausência de histórico e isolamento entre contas; cliente sem papel administrativo recusado. Dados temporários removidos; 72 testes passaram e build OK.
 - [ ] Publicar os detalhes e a captura das novas falhas no domínio dos clientes; depende de publicação por Gabriel.
+
+# Reserva após 90 segundos
+- [x] Priorizar claude-nexa-economy após tempo limite, apenas entre membros ativos do combo autorizado e sem repetir tentativas.
+- [x] Preservar o nome público do combo nas respostas, consumo real e detalhes privados da falha; 94 testes passaram, incluindo JSON Claude/GPT, streaming, cancelamento, permissões e corpo Claude interrompido antes da entrega. Cenários de tempo limite usam fornecedores simulados, sem gastar saldo de clientes.
+- [ ] Publicar a prioridade de reserva no domínio dos clientes; depende de publicação por Gabriel.

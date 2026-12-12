@@ -31,6 +31,15 @@ export function shouldFallback(status: number) {
 /** A combo member that has not started replying within this window is skipped for the next member. */
 export const COMBO_MEMBER_TIMEOUT_MS = 90_000;
 
+/** After a timeout, prefer the owner's saved Economy member without adding or retrying targets. */
+export function prioritizeTimeoutReserve<T extends { model: string }>(remaining: T[]): T[] {
+  const index = remaining.findIndex((target) => target.model === "claude-nexa-economy");
+  const reserve = remaining[index];
+  return index > 0 && reserve
+    ? [reserve, ...remaining.slice(0, index), ...remaining.slice(index + 1)]
+    : remaining;
+}
+
 /** Client keys only see combo names in /models; real provider models stay hidden. */
 export function clientModelList(combos: { name: string; enabled: boolean }[], allowedModels: string[]) {
   const names = [...new Set(combos.filter((c) => c.enabled).map((c) => c.name))];
