@@ -39,7 +39,7 @@ describe("Ciclo de franquia de 24 horas", () => {
   });
 
   it("traduz o limite e o saldo do ciclo sem mudar os números", () => {
-    expect(translateDynamic("25 milhões de tokens por ciclo de 24 horas")).toBe("25 million tokens per 24-hour cycle");
-    expect(translateDynamic("20.000.000 tokens restantes no ciclo")).toBe("20.000.000 tokens remaining in this cycle");
+    expect(translateDynamic("25 milhões de tokens por dia")).toBe("25 million tokens per day");
+    expect(translateDynamic("20.000.000 tokens restantes hoje")).toBe("20.000.000 tokens remaining today");
   });
 });

@@ -36,9 +36,9 @@ export function KeyStatisticsDialog({ apiKey, onClose }: KeyStatisticsDialogProp
   const remaining = balance.remaining;
   const top = data?.models[0];
   const stats = [
-    { label: balance.daily ? "Franquia por ciclo de 24 horas" : "Pacote de tokens", value: balance.limit === null ? "Sem limite" : format(balance.limit) },
-    { label: balance.daily ? "Consumidos no ciclo" : "Tokens utilizados", value: format(balance.used) },
-    { label: balance.daily ? "Restantes no ciclo" : "Tokens restantes", value: remaining === null ? "Sem limite" : format(remaining) },
+    { label: balance.daily ? "Franquia por dia" : "Pacote de tokens", value: balance.limit === null ? "Sem limite" : format(balance.limit) },
+    { label: balance.daily ? "Consumidos hoje" : "Tokens utilizados", value: format(balance.used) },
+    { label: balance.daily ? "Restantes hoje" : "Tokens restantes", value: remaining === null ? "Sem limite" : format(remaining) },
     ...(balance.daily ? [{ label: "Total acumulado", value: format(usage?.total_tokens ?? 0) }, { label: "Renovação", value: cycle?.carryover ? "Assim que o saldo acabar" : date(cycle?.resetsAt ?? null) }] : []),
     { label: "Respostas registradas", value: format(usage?.messages_count ?? 0) },
     { label: "Tokens de entrada", value: format(usage?.input_tokens ?? 0) },
@@ -69,7 +69,7 @@ export function KeyStatisticsDialog({ apiKey, onClose }: KeyStatisticsDialogProp
             <div className="space-y-1 text-xs text-muted-foreground">
               <p>Status: {apiKey.status === "revoked" ? "Revogada" : apiKey.expires_at && new Date(apiKey.expires_at) <= new Date() ? "Expirada" : remaining === 0 ? "Saldo esgotado" : "Ativa"}</p>
               <p>Validade: {apiKey.expires_at ? date(apiKey.expires_at) : "Sem expiração"}</p>
-              {balance.daily && <p>Ciclo de 24 horas. Se acabar antes, aguarde a renovação; se sobrar saldo, ele continua sem acúmulo e renova assim que acabar.</p>}
+              {balance.daily && <p>Franquia por dia. Se acabar antes, aguarde as 24 horas; se sobrar saldo, ele continua sem acúmulo e renova assim que acabar.</p>}
               <p>Último uso: {date(apiKey.last_used_at)}</p>
               <p>Último consumo registrado: {date(usage?.updated_at ?? null)}</p>
             </div>
