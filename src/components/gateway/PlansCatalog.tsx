@@ -29,7 +29,7 @@ export function PlansCatalog({ onBuy }: { onBuy?: (code: string) => void } = {})
 
 function TokenGrid({ plans, unit, onBuy }: { plans: TokenPlan[]; unit: string; onBuy?: ((code: string) => void) | undefined }) {
   return (
-    <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3 lg:gap-6" : "mx-auto max-w-[584px] sm:gap-6", unit === "de tokens" && "mx-auto max-w-[820px]")}>
+    <div className={cn("grid grid-cols-2 items-start gap-2.5 sm:grid-cols-2 sm:gap-4", plans.length > 2 ? "lg:grid-cols-3 lg:gap-6" : "mx-auto max-w-[584px] sm:gap-6", unit === "de tokens" && "mx-auto max-w-[820px]")}>
       {plans.map((p) => <TokenPackageCard key={p.code} plan={p} onBuy={onBuy} />)}
     </div>
   );
@@ -37,7 +37,7 @@ function TokenGrid({ plans, unit, onBuy }: { plans: TokenPlan[]; unit: string; o
 
 function MonthlyGrid({ plans, onBuy }: { plans: MonthlyPlan[]; onBuy?: ((code: string) => void) | undefined }) {
   return (
-    <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+    <div className="grid grid-cols-2 items-start gap-2.5 sm:gap-4 xl:grid-cols-4 xl:gap-6">
       {plans.map((p) => <TokenPackageCard key={p.code} plan={p} onBuy={onBuy} />)}
     </div>
   );
