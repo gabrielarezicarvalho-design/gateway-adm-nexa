@@ -95,13 +95,13 @@ export function ClientUsagePanel({ data }: { data: ClientDashboardData }) {
       </div>
       <div className="cu-col">
         <section className="cu-card"><div className="cu-head"><h4>SALDO ATUAL</h4><span className="cu-pill">{health}</span></div>
-          <p className="cu-big cu-accent">{remaining == null ? (main?.daily ? "Por ciclo" : "Ilimitado") : fmt(remaining)} {remaining != null && <small>tokens</small>}</p>
+          <p className="cu-big cu-accent">{remaining == null ? (main?.daily ? "Por dia" : "Ilimitado") : fmt(remaining)} {remaining != null && <small>tokens</small>}</p>
           <div className="cu-progress"><i style={{ width: `${main?.limit ? Math.max(0, 100 - (main.used / main.limit) * 100) : 100}%` }} /></div>
           <small className="cu-note">{main?.daily ? main.carryover ? "Saldo restante preservado; renova assim que acabar" : <>Renovação prevista: <b>{main.resetsAt ? new Date(main.resetsAt).toLocaleString(locale, { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }) : "—"}</b></> : remaining != null && avgDay > 0 ? <>Dura cerca de <b>{fmt(remaining / avgDay)} dias</b> no seu ritmo atual</> : "Sem consumo médio para estimar a duração"}</small>
           <div className="cu-pair"><div><h5>MÉDIA POR DIA</h5><b>{fmt(avgDay)}</b></div><div><h5>DIAS COM USO</h5><b>{m.month.filter((d) => d.tokens > 0).length} <small>/ 30</small></b></div></div>
           <div className="cu-week"><div className="cu-head"><h5>ATIVIDADE</h5><small>4 semanas</small></div>
             <div className="cu-wgrid">{(lang === "en" ? ["M", "T", "W", "T", "F", "S", "S"] : ["S", "T", "Q", "Q", "S", "S", "D"]).map((l, i) => <span key={i}>{l}</span>)}{weeks.flat().map((d) => <i key={d.day} data-l={level(d.tokens, max30)} title={dayLabel(d.day)} />)}</div><Legend /></div>
-          <small className="cu-note">{main ? `Plano: ${main.planLabel}. O saldo acompanha o ciclo da sua chave; a validade não muda.` : "Nenhuma chave ligada à sua conta."}</small></section>
+          <small className="cu-note">{main ? `Plano: ${main.planLabel}. O saldo segue sua franquia diária; a validade não muda.` : "Nenhuma chave ligada à sua conta."}</small></section>
         <section className="cu-card"><h4>POR DIA</h4><table className="cu-table"><thead><tr><th>DIA</th><th>TOKENS</th><th>PEDIDOS</th></tr></thead><tbody>
           {m.month.filter((d) => d.tokens > 0).reverse().map((d) => <tr key={d.day}><td>{dayLabel(d.day)}</td><td>{fmt(d.tokens)}</td><td>{fmt(m.reqByDay.get(d.day) ?? 0)}</td></tr>)}
           {!m.month.some((d) => d.tokens > 0) && <tr><td colSpan={3}>Sem uso registrado</td></tr>}</tbody></table></section>

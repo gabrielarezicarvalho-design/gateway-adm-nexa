@@ -12,7 +12,6 @@ export function translateDynamic(pt: string): string | undefined {
     [/^([\d.,]+(?:\s*(?:mi|mil|M|B))?) tokens(\/dia|\/ciclo)?$/, (_, n, period) => `${compact(n)} tokens${period === "/dia" ? "/day" : period === "/ciclo" ? "/cycle" : ""}`],
     [/^([\d.,]+(?:\s*(?:mi|mil|M|B))?) (por dia|por ciclo|de tokens)$/, (_, n, unit) => `${compact(n)} ${unit === "por dia" ? "per day" : unit === "por ciclo" ? "per cycle" : "tokens"}`],
     [/^([\d.,]+) milhões de tokens por dia$/, (_, n) => `${n} million tokens per day`],
-    [/^([\d.,]+) milhões de tokens por ciclo de 24 horas$/, (_, n) => `${n} million tokens per 24-hour cycle`],
     [/^([\d.,]+) MILHÕES$/, (_, n) => `${n} MILLION`],
     [/^([\d.,]+) mi$/, (_, n) => `${n}M`],
     [/^([\d.,]+) mil$/, (_, n) => `${n}K`],
