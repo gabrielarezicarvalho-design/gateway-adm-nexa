@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/nexa_cloud_logo.png.asset.json";
 import { SUPPORT_WHATSAPP } from "@/nexa-cloud/components/PageShell";
 import type { ClientKey } from "@/lib/client-dashboard";
+import { ClientPanelButton } from "./ClientPanelButton";
 
 export const SECTIONS = [
   { id: "painel", label: "Visão geral", icon: Home },
@@ -21,9 +22,9 @@ export const ACCOUNT_SECTIONS = [
 const compact = (n: number) => new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 const format = (n: number) => new Intl.NumberFormat("pt-BR").format(n);
 
-type Props = { active: string; open: boolean; onSelect: (id: string) => void; name: string; email: string; planKey: ClientKey | undefined; loading: boolean; onLogout: () => void };
+type Props = { userId: string; active: string; open: boolean; onSelect: (id: string) => void; name: string; email: string; planKey: ClientKey | undefined; loading: boolean; onLogout: () => void };
 
-export function ClientSidebar({ active, open, onSelect, name, email, planKey, loading, onLogout }: Props) {
+export function ClientSidebar({ userId, active, open, onSelect, name, email, planKey, loading, onLogout }: Props) {
   const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? "").join("") || "TP";
   const planActive = planKey?.status === "active";
   const item = ({ id, label, icon: Icon }: { id: string; label: string; icon: typeof Home }) => (
@@ -40,6 +41,7 @@ export function ClientSidebar({ active, open, onSelect, name, email, planKey, lo
       <Button variant="ghost" asChild><a href={SUPPORT_WHATSAPP} target="_blank" rel="noreferrer"><LifeBuoy />Canal no WhatsApp<ArrowUpRight /></a></Button>
       <span className="client-nav-heading">Conta</span>
       {ACCOUNT_SECTIONS.map(item)}
+      <ClientPanelButton userId={userId} />
     </nav>
     <div className="client-workspace-bottom">
       <div className="client-workspace-quota">

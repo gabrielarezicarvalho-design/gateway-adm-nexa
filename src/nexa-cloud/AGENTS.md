@@ -5,6 +5,7 @@
 - Client section replicas use separate presentation modules and per-key authorized catalogs; contact edits use only user-owned auth metadata. Why: preserve reference cards without exposing keys, mixing entitlements or changing admin privileges.
 - The client Uso tab (ClientUsagePanel) derives everything from getClientDashboard: daily token counters plus the caller's last 30 days of gateway_request_logs (no count_tokens, max 2000, no provider fields); money values are not shown because no tariffs exist. Why: real usage only, private per client.
 - Model logos render through the shared client/ModelLogo.tsx (Claude, GPT or a fallback) used by the Models tab and the Seu plano model card. Why: one icon source per family, no duplicated asset imports.
+- ClientPanelButton uses authenticated checkPanelAccess with an identity-scoped query and fails closed while checking or on errors. Why: account changes must never expose an administrator shortcut to customers.
 
 - `/nexa-cloud` permanently redirects to `/tokens-pro`, preserving search and hash. Why: keep old bookmarks valid without duplicate public pages.
 

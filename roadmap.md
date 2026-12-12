@@ -144,3 +144,9 @@
 - [x] Reajustar os pacotes de tokens da /tokens-pro: 30M R$29,90 · 50M R$39,90 · 100M R$49,90 · 150M R$64,90 · 200M R$79,90 · 250M R$99,90, mantendo a /planos da GG Max com os preços anteriores.
 - [x] Conferir os valores nos cards, na janela de compra e na /planos no navegador; 40 testes passaram e build OK.
 - [ ] Publicar os novos preços no domínio dos clientes; depende de publicação.
+
+# Atalho administrativo em Minha Chave
+- [x] Autorizar somente a conta confirmada vendas@nexapro.site como administradora, preservando clientes e chaves existentes.
+- [x] Adicionar atalho ao Painel com verificação administrativa no servidor e cache separado por conta.
+- [ ] Conferir entrada real, navegação e recusa para cliente comum.
+- [ ] Publicar o botão no domínio dos clientes; depende de publicação.

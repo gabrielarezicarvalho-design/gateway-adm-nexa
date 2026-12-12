@@ -48,7 +48,7 @@ export function ClientDashboard({ user }: { user: User }) {
 
   return <div className="client-page client-workspace">
     {menuOpen && <Button variant="ghost" className="client-workspace-overlay" aria-label="Fechar menu" onClick={() => setMenuOpen(false)} />}
-    <ClientSidebar active={tab} open={menuOpen} onSelect={select} name={name} email={data?.email ?? user.email ?? ""} planKey={main} loading={isPending} onLogout={() => void logout()} />
+    <ClientSidebar userId={user.id} active={tab} open={menuOpen} onSelect={select} name={name} email={data?.email ?? user.email ?? ""} planKey={main} loading={isPending} onLogout={() => void logout()} />
     <div className="client-workspace-content">
       <header className="client-workspace-topbar"><div><Button variant="ghost" size="icon-sm" className="client-workspace-menu" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen((v) => !v)}>{menuOpen ? <X /> : <Menu />}</Button><h1>{LABELS[tab]}</h1></div>
         <div className="client-topbar-actions"><LanguageToggle /><span className="client-topbar-user"><span className="client-avatar">{first.slice(0, 2).toUpperCase()}</span>{first}</span>{data?.verified && <span className="client-badge client-topbar-verified"><ShieldCheck size={12} />Verificada</span>}<Button variant="outline" size="sm" onClick={() => select("api")}><Braces />Integrações</Button></div>
