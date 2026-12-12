@@ -3,8 +3,8 @@ import { TokenPackageCard } from "@/components/gateway/TokenPackageCard";
 import { cn } from "@/lib/utils";
 import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, PLAN_TABS, TOKEN_PLANS, type MonthlyPlan, type PlanTab, type TokenPlan } from "@/lib/plans";
 
-/** Tabs + cards of the Tokens Pro plan catalog, shared by /planos and /nexa-cloud. */
-export function PlansCatalog({ onBuy }: { onBuy?: (code: string) => void } = {}) {
+/** Tabs + cards of the plan catalog, shared by /planos, /tokens-pro and the client panel. */
+export function PlansCatalog({ onBuy, tokenPlans = TOKEN_PLANS }: { onBuy?: (code: string) => void; tokenPlans?: TokenPlan[] } = {}) {
   const [tab, setTab] = useState<PlanTab>("tokens");
   return (
     <>
@@ -18,7 +18,7 @@ export function PlansCatalog({ onBuy }: { onBuy?: (code: string) => void } = {})
         ))}
       </div>
       <div key={tab} className="client-panel-enter mt-8">
-        {tab === "tokens" && <TokenGrid plans={TOKEN_PLANS} unit="de tokens" onBuy={onBuy} />}
+        {tab === "tokens" && <TokenGrid plans={tokenPlans} unit="de tokens" onBuy={onBuy} />}
         {tab === "combo" && <TokenGrid plans={COMBO_PLANS} unit="de acesso" onBuy={onBuy} />}
         {tab === "mensal" && <MonthlyGrid plans={MONTHLY_PLANS} onBuy={onBuy} />}
         {tab === "gpt" && <MonthlyGrid plans={GPT_PLANS} onBuy={onBuy} />}

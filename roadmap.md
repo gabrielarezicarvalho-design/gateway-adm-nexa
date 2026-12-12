@@ -139,3 +139,8 @@
 - [x] Atualizar saldos, horários e textos no painel do cliente e do dono, em português e inglês.
 - [x] Testar os exemplos confirmados no banco e no navegador com dados temporários removidos; 217 testes passaram.
 - [ ] Publicar a nova apresentação e os textos; a regra de autorização já está no banco compartilhado.
+
+# Preços de Tokens na /tokens-pro
+- [x] Reajustar os pacotes de tokens da /tokens-pro: 30M R$29,90 · 50M R$39,90 · 100M R$49,90 · 150M R$64,90 · 200M R$79,90 · 250M R$99,90, mantendo a /planos da GG Max com os preços anteriores.
+- [x] Conferir os valores nos cards, na janela de compra e na /planos no navegador; 40 testes passaram e build OK.
+- [ ] Publicar os novos preços no domínio dos clientes; depende de publicação.

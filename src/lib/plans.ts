@@ -14,7 +14,7 @@ export const PLAN_TABS: { id: PlanTab; label: string }[] = [
 /** Token package sizes configured in the panel (key creation / limit shortcuts). Single source of truth. */
 export const TOKEN_PACKAGE_SIZES = [30_000_000, 50_000_000, 100_000_000, 150_000_000, 200_000_000, 250_000_000] as const;
 
-/** Prices per package size, in cents. Sizes without a price show "Sob consulta". */
+/** GG Max prices per package size, in cents (shown on /planos). Sizes without a price show "Sob consulta". */
 const TOKEN_PRICES_CENTS: Partial<Record<number, number>> = {
   30_000_000: 1990,
   50_000_000: 3490,
@@ -22,6 +22,16 @@ const TOKEN_PRICES_CENTS: Partial<Record<number, number>> = {
   150_000_000: 4990,
   200_000_000: 5490,
   250_000_000: 5990,
+};
+
+/** Tokens Pro prices per package size, in cents (shown on /tokens-pro). Set by Gabriel on 2026-12-12. */
+const TOKEN_PRO_PRICES_CENTS: Partial<Record<number, number>> = {
+  30_000_000: 2990,
+  50_000_000: 3990,
+  100_000_000: 4990,
+  150_000_000: 6490,
+  200_000_000: 7990,
+  250_000_000: 9990,
 };
 
 const TOKEN_PLAN_ITEMS = [
@@ -33,21 +43,30 @@ const TOKEN_PLAN_ITEMS = [
   "Suporte em português",
 ] as const;
 
-export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
-  const millions = size / 1_000_000;
-  const priceCents = TOKEN_PRICES_CENTS[size] ?? null;
-  return {
-    code: `tokens_${millions}m`,
-    title: "SEM PRAZO",
-    size: `${millions} MILHÕES`,
-    priceCents,
-    detail: priceCents === null ? "Valor sob consulta" : `≈ R$ ${(priceCents / 100 / millions).toFixed(2).replace(".", ",")} por milhão`,
-    action: "Contratar plano",
-    items: TOKEN_PLAN_ITEMS,
-    unit: "de tokens",
-    best: size === TOKEN_PACKAGE_SIZES[TOKEN_PACKAGE_SIZES.length - 1],
-  };
-});
+/** Builds the six token cards from one price table; sizes without a price show "Sob consulta". */
+function buildTokenPlans(prices: Partial<Record<number, number>>): TokenPlan[] {
+  return TOKEN_PACKAGE_SIZES.map((size) => {
+    const millions = size / 1_000_000;
+    const priceCents = prices[size] ?? null;
+    return {
+      code: `tokens_${millions}m`,
+      title: "SEM PRAZO",
+      size: `${millions} MILHÕES`,
+      priceCents,
+      detail: priceCents === null ? "Valor sob consulta" : `≈ R$ ${(priceCents / 100 / millions).toFixed(2).replace(".", ",")} por milhão`,
+      action: "Contratar plano",
+      items: TOKEN_PLAN_ITEMS,
+      unit: "de tokens",
+      best: size === TOKEN_PACKAGE_SIZES[TOKEN_PACKAGE_SIZES.length - 1],
+    };
+  });
+}
+
+/** Token packages sold by GG Max: the catalog of /planos. */
+export const TOKEN_PLANS: TokenPlan[] = buildTokenPlans(TOKEN_PRICES_CENTS);
+
+/** Token packages sold by Tokens Pro: the catalog of /tokens-pro and of the client panel. */
+export const TOKEN_PLANS_PRO: TokenPlan[] = buildTokenPlans(TOKEN_PRO_PRICES_CENTS);
 
 /** Combo cards list only the combo's own rolling allowance rule. */
 const COMBO_ITEMS = ["Franquia por dia; saldo restante continua sem acúmulo"] as const;

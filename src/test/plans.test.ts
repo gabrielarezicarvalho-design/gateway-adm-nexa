@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, TOKEN_PLANS, planPurchaseMessage, planPurchaseUrl, plansSupportUrl } from "@/lib/plans";
+import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, TOKEN_PLANS, TOKEN_PLANS_PRO, planPurchaseMessage, planPurchaseUrl, plansSupportUrl } from "@/lib/plans";
 
 describe("Limites diários dos planos Mensal e GPT", () => {
   it.each([
@@ -82,5 +82,23 @@ describe("Pergunta do cartão de configuração", () => {
     ["Combo 20X", COMBO_PLANS, "cc_mensal_20x", 14990],
   ] as const)("%s custa %i centavos", (_category, plans, code, cents) => {
     expect(plans.find((plan) => plan.code === code)?.priceCents).toBe(cents);
+  });
+});
+
+describe("Preços dos pacotes de tokens na /tokens-pro", () => {
+  it.each([
+    ["30 MILHÕES", 2990],
+    ["50 MILHÕES", 3990],
+    ["100 MILHÕES", 4990],
+    ["150 MILHÕES", 6490],
+    ["200 MILHÕES", 7990],
+    ["250 MILHÕES", 9990],
+  ] as const)("%s custa %i centavos", (size, cents) => {
+    expect(TOKEN_PLANS_PRO.find((plan) => plan.size === size)?.priceCents).toBe(cents);
+  });
+
+  it("a /planos da GG Max mantém os próprios preços", () => {
+    expect(TOKEN_PLANS.find((plan) => plan.size === "30 MILHÕES")?.priceCents).toBe(1990);
+    expect(TOKEN_PLANS.find((plan) => plan.size === "250 MILHÕES")?.priceCents).toBe(5990);
   });
 });

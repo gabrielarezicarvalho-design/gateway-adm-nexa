@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import { checkoutPlan } from "@/lib/plan-checkout";
 
 describe("plan checkout pricing", () => {
-  it("charges the catalog price and gives the package size as the token limit", () => {
-    expect(checkoutPlan("tokens_250m")).toMatchObject({ priceCents: 5990, keyPlan: "tokens", tokenLimit: 250_000_000, days: null });
+  it("charges the Tokens Pro catalog price and gives the package size as the token limit", () => {
+    expect(checkoutPlan("tokens_250m")).toMatchObject({ priceCents: 9990, keyPlan: "tokens", tokenLimit: 250_000_000, days: null });
+    expect(checkoutPlan("tokens_30m")).toMatchObject({ priceCents: 2990, tokenLimit: 30_000_000 });
+    expect(checkoutPlan("tokens_150m")).toMatchObject({ priceCents: 6490, tokenLimit: 150_000_000 });
+    expect(checkoutPlan("tokens_200m")).toMatchObject({ priceCents: 7990, tokenLimit: 200_000_000 });
   });
   it("sells combos 5X and 20X as 30-day keys of their own plan", () => {
     expect(checkoutPlan("cc_mensal_5x")).toMatchObject({ priceCents: 9990, keyPlan: "cc_mensal_5x", tokenLimit: null, days: 30 });
