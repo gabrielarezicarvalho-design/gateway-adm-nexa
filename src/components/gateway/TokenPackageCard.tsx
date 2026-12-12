@@ -6,10 +6,12 @@ import { formatPlanPrice, planPurchaseUrl, type MonthlyPlan, type TokenPlan } fr
 
 export interface TokenPackageCardProps extends ComponentProps<"article"> {
   plan: TokenPlan | MonthlyPlan;
+  /** When set, the buy button opens the caller's checkout instead of WhatsApp. */
+  onBuy?: ((code: string) => void) | undefined;
 }
 
 /** Shared reference presentation for token packages, monthly plans, GPT plans and combos. */
-export function TokenPackageCard({ plan, className, ...props }: TokenPackageCardProps) {
+export function TokenPackageCard({ plan, onBuy, className, ...props }: TokenPackageCardProps) {
   const isSubscription = "name" in plan;
   const dailyLimit = plan.dailyTokenLimit;
   const unit = "unit" in plan ? plan.unit : undefined;
@@ -54,11 +56,15 @@ export function TokenPackageCard({ plan, className, ...props }: TokenPackageCard
           </ul>
         </section>
       )}
-      <Button asChild variant="outline" className="mt-5 h-10 w-full rounded border-border font-sans text-xs font-normal shadow-sm">
+      {onBuy && plan.priceCents !== null ? (
+        <Button type="button" variant="outline" onClick={() => onBuy(plan.code)} aria-label={actionLabel} className="mt-5 h-10 w-full rounded border-border font-sans text-xs font-normal shadow-sm">
+          {action}<ArrowRight aria-hidden="true" className="size-4" />
+        </Button>
+      ) : <Button asChild variant="outline" className="mt-5 h-10 w-full rounded border-border font-sans text-xs font-normal shadow-sm">
         <a href={planPurchaseUrl(plan)} target="_blank" rel="noreferrer" aria-label={actionLabel}>
           {action}<ArrowRight aria-hidden="true" className="size-4" />
         </a>
-      </Button>
+      </Button>}
     </article>
   );
 }

@@ -308,4 +308,11 @@ export const EN_EXTRA: Record<string, string> = {
   "Muito bom, vendedor respondeu super rápido e me atendeu perfeitamente.": "Very good. The seller replied very quickly and provided excellent service.",
   "Adm gentil e te ajuda tranquilão, podem comprar sem medo.": "Kind admin who helps you patiently. You can buy with confidence.",
   "Excelente experiência! Adquiri os créditos para utilizar o Claude e tudo funcionou perfeitamente, com rapidez e eficiência. A entrega foi rápida e o serviço atendeu às minhas expectativas. Recomendo!": "Excellent experience! I bought credits to use Claude and everything worked perfectly, quickly and efficiently. Delivery was fast and the service met my expectations. Recommended!",
+  "30 dias de acesso": "30 days of access",
+  "Pacote sem prazo": "No-expiry package",
+  "Pagamento do plano": "Plan payment",
+  "Pague com PIX e receba sua chave na hora.": "Pay with PIX and get your key right away.",
+  "Sua chave foi gerada no e-mail": "Your key was issued to the e-mail",
+  "Entre com esse e-mail para ver sua chave.": "Sign in with that e-mail to see your key.",
+  "Aguardando pagamento… a janela muda sozinha após a confirmação.": "Waiting for payment… this window updates by itself after confirmation.",
 };

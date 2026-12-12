@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { COMBO_PLANS, GPT_PLANS, MONTHLY_PLANS, PLAN_TABS, TOKEN_PLANS, type MonthlyPlan, type PlanTab, type TokenPlan } from "@/lib/plans";
 
 /** Tabs + cards of the Tokens Pro plan catalog, shared by /planos and /nexa-cloud. */
-export function PlansCatalog() {
+export function PlansCatalog({ onBuy }: { onBuy?: (code: string) => void } = {}) {
   const [tab, setTab] = useState<PlanTab>("tokens");
   return (
     <>
@@ -18,27 +18,27 @@ export function PlansCatalog() {
         ))}
       </div>
       <div key={tab} className="client-panel-enter mt-8">
-        {tab === "tokens" && <TokenGrid plans={TOKEN_PLANS} unit="de tokens" />}
-        {tab === "combo" && <TokenGrid plans={COMBO_PLANS} unit="de acesso" />}
-        {tab === "mensal" && <MonthlyGrid plans={MONTHLY_PLANS} />}
-        {tab === "gpt" && <MonthlyGrid plans={GPT_PLANS} />}
+        {tab === "tokens" && <TokenGrid plans={TOKEN_PLANS} unit="de tokens" onBuy={onBuy} />}
+        {tab === "combo" && <TokenGrid plans={COMBO_PLANS} unit="de acesso" onBuy={onBuy} />}
+        {tab === "mensal" && <MonthlyGrid plans={MONTHLY_PLANS} onBuy={onBuy} />}
+        {tab === "gpt" && <MonthlyGrid plans={GPT_PLANS} onBuy={onBuy} />}
       </div>
     </>
   );
 }
 
-function TokenGrid({ plans, unit }: { plans: TokenPlan[]; unit: string }) {
+function TokenGrid({ plans, unit, onBuy }: { plans: TokenPlan[]; unit: string; onBuy?: ((code: string) => void) | undefined }) {
   return (
     <div className={cn("grid grid-cols-1 items-start gap-4 sm:grid-cols-2", plans.length > 2 ? "lg:grid-cols-3 lg:gap-6" : "mx-auto max-w-[584px] sm:gap-6", unit === "de tokens" && "mx-auto max-w-[820px]")}>
-      {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
+      {plans.map((p) => <TokenPackageCard key={p.code} plan={p} onBuy={onBuy} />)}
     </div>
   );
 }
 
-function MonthlyGrid({ plans }: { plans: MonthlyPlan[] }) {
+function MonthlyGrid({ plans, onBuy }: { plans: MonthlyPlan[]; onBuy?: ((code: string) => void) | undefined }) {
   return (
     <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-      {plans.map((p) => <TokenPackageCard key={p.code} plan={p} />)}
+      {plans.map((p) => <TokenPackageCard key={p.code} plan={p} onBuy={onBuy} />)}
     </div>
   );
 }

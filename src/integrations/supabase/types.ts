@@ -646,6 +646,54 @@ export type Database = {
         }
         Relationships: []
       }
+      plan_payments: {
+        Row: {
+          amount_cents: number
+          api_key_id: string | null
+          approved_at: string | null
+          created_at: string
+          email: string
+          id: string
+          mp_payment_id: string | null
+          name: string
+          plan_code: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          api_key_id?: string | null
+          approved_at?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          mp_payment_id?: string | null
+          name: string
+          plan_code: string
+          status?: string
+        }
+        Update: {
+          amount_cents?: number
+          api_key_id?: string | null
+          approved_at?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          mp_payment_id?: string | null
+          name?: string
+          plan_code?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_payments_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       token_usage_daily: {
         Row: {
           created_at: string

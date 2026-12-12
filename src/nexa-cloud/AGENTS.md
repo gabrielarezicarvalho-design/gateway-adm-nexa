@@ -1,4 +1,4 @@
-- Replica of the former Nexa Cloud homepage, rebranded to Tokens Pro with the shared site logo, served at /tokens-pro; all CSS is scoped under .nexa-scope with a Tokens Pro theme override at the end of nexa-cloud.css. Buy buttons go to /planos (no PIX/auth copy). Why: identical look without leaking styles or duplicating payments.
+- Replica of the former Nexa Cloud homepage, rebranded to Tokens Pro with the shared site logo, served at /tokens-pro; all CSS is scoped under .nexa-scope with a Tokens Pro theme override at the end of nexa-cloud.css. Plan buttons open PlanCheckoutDialog (Mercado Pago PIX via plan_payments); other catalogs keep WhatsApp. Why: online sales only where the owner asked.
 - /tokens-pro shows our own plan catalog via the shared PlansCatalog and live counters from public aggregate-only getSiteStats. Why: one price source; no private per-key data.
 - /status, /docs, /termos and /reembolso replicate the Nexa Cloud pages for the Tokens Pro site, wrapped in NexaScope with nexa-pages.css (scoped copy). /status reads only aggregate counts from getPublicStatus over real gateway logs (5xx = failure). Why: identical look, honest uptime without a separate monitor.
 - Client accounts: /entrar (login, Supabase email/password + Google) and /minha-chave (client dashboard) live outside _authenticated; panel access still requires an admin role. getClientDashboard returns only keys whose api_keys.client_email equals the caller's confirmed e-mail, read-only, never key hashes. Why: clients see their own keys without reaching the admin panel or other clients' data.
@@ -7,3 +7,5 @@
 - Model logos render through the shared client/ModelLogo.tsx (Claude, GPT or a fallback) used by the Models tab and the Seu plano model card. Why: one icon source per family, no duplicated asset imports.
 
 - `/nexa-cloud` permanently redirects to `/tokens-pro`, preserving search and hash. Why: keep old bookmarks valid without duplicate public pages.
+
+- Paid plans: price from lib/plan-checkout (catalog), key issued once by confirmPayment after re-reading Mercado Pago (webhook + polling), owned by the panel owner with client_email = buyer. Why: never trust browser amounts or unsigned notifications.

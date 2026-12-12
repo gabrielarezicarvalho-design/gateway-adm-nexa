@@ -127,6 +127,13 @@
       "when": 1797029956083,
       "tag": "0017_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797034402264,
+      "tag": "0018_create_plan_payments",
+      "breakpoints": true
     }
   ]
 }
