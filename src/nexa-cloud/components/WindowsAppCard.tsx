@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Check, Copy, Download, Info, MonitorDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export const APP_DOWNLOAD_URL = 'https://hmavtysevfyvicfahbzq.supabase.co/storage/v1/object/public/downloads/Nexa-Claude-Setup.exe';
+import setupAsset from '../assets/Tokens-Pro-Setup.exe.asset.json';
+export const APP_DOWNLOAD_URL = setupAsset.url;
 
 export function WindowsAppCard({ apiKey }: { apiKey?: string | undefined }) {
   const [available, setAvailable] = useState<boolean | null>(null);
