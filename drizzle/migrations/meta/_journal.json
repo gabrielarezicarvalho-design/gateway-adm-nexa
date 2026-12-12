@@ -134,6 +134,13 @@
       "when": 1797034402264,
       "tag": "0018_create_plan_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797046294154,
+      "tag": "0019_rolling_key_allowance_cycles",
+      "breakpoints": true
     }
   ]
 }

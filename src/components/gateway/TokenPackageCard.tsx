@@ -18,7 +18,7 @@ export function TokenPackageCard({ plan, onBuy, className, ...props }: TokenPack
   const monthly = isSubscription || dailyLimit !== undefined;
   const category = isSubscription ? (plan.code.startsWith("cc_monthly_gpt_") ? "GPT" : "MENSAL") : plan.title;
   const title = isSubscription ? plan.name : plan.size;
-  const subtitle = dailyLimit === undefined ? "de tokens" : `${dailyLimit / 1_000_000} milhões de tokens por dia`;
+  const subtitle = dailyLimit === undefined ? "de tokens" : `${dailyLimit / 1_000_000} milhões de tokens por ciclo de 24 horas`;
   const detail = monthly ? null : plan.detail;
   const action = isSubscription ? "Contratar plano" : plan.action;
   const actionLabel = `Contratar ${title}${unit ? ` ${unit}` : ""}`;

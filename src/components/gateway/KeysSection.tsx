@@ -164,7 +164,7 @@ export function KeysSection() {
               <span className="block text-xs text-muted-foreground">
                 Criada {new Date(k.created_at).toLocaleDateString("pt-BR")} · {k.rate_limit} req/min
                 {k.expires_at && ` · expira ${new Date(k.expires_at).toLocaleDateString("pt-BR")}`}
-                {` · ${keyPlanDailyLimit(k.plan_code) !== null ? `${keyPlanDailyLimit(k.plan_code)?.toLocaleString("pt-BR")} tokens/dia · renova à meia-noite de Brasília` : k.token_limit === null ? "sem limite de tokens" : `${k.token_limit.toLocaleString("pt-BR")} tokens de limite`}`}
+                {` · ${keyPlanDailyLimit(k.plan_code) !== null ? `${keyPlanDailyLimit(k.plan_code)?.toLocaleString("pt-BR")} tokens/ciclo de 24h · saldo restante não acumula` : k.token_limit === null ? "sem limite de tokens" : `${k.token_limit.toLocaleString("pt-BR")} tokens de limite`}`}
               </span>
               {k.client_email && <span className="block truncate text-xs text-muted-foreground">Cliente: {k.client_email}</span>}
               <span className="mt-1 block text-xs text-primary">Ver estatísticas →</span>

@@ -132,3 +132,10 @@
 # Tradução completa das páginas do cliente
 - [x] Completar inglês em Minha Chave, Nexa Cloud, Docs, Status, Reembolso, Termos e Entrar, incluindo estados e textos dinâmicos.
 - [x] Conferir alternância de idioma, navegação, abas autenticadas e persistência sem alterar dados dos clientes. Conta temporária real e cards preenchidos com respostas fictícias isoladas; 27 testes passaram.
+
+# Ciclos de franquia em 24 horas
+- [x] Guardar o ciclo e seu consumo real por chave, sem alterar pacotes Tokens.
+- [x] Bloquear franquia esgotada antes do prazo; manter saldo após 24 horas e renovar quando ele zerar.
+- [x] Atualizar saldos, horários e textos no painel do cliente e do dono, em português e inglês.
+- [x] Testar os exemplos confirmados no banco e no navegador com dados temporários removidos; 217 testes passaram.
+- [ ] Publicar a nova apresentação e os textos; a regra de autorização já está no banco compartilhado.

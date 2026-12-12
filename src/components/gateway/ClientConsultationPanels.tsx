@@ -18,13 +18,14 @@ export interface ClientBalancePanelProps {
 export function ClientBalancePanel({ label, apiKey, busy, balance, onConsult, onKeyChange }: ClientBalancePanelProps) {
   const [visible, setVisible] = useState(false);
   const number = (value: number | null) => value === null ? "Sem limite" : value.toLocaleString("pt-BR");
+  const carryover = !!(balance?.resets_at && Date.parse(balance.resets_at) <= Date.parse(balance.checked_at) && (balance.remaining_tokens ?? 0) > 0);
   const fields = balance ? [
     ...(balance.plan_code ? [["Plano", keyPlanLabel(balance.plan_code)]] : []),
     ["Status", balance.remaining_tokens === 0 ? "Saldo esgotado" : "Ativa"],
     ["Verificado", new Date(balance.checked_at).toLocaleTimeString("pt-BR")],
-    [balance.balance_period === "daily" ? "Franquia diária" : "Tokens do plano", number(balance.token_limit)],
-    [balance.balance_period === "daily" ? "Consumidos hoje · Brasília" : "Tokens consumidos", number(balance.balance_period === "daily" ? balance.daily_total_tokens ?? 0 : balance.total_tokens)],
-    ...(balance.balance_period === "daily" ? [["Total acumulado", number(balance.total_tokens)], ["Renovação diária", balance.resets_at ? new Date(balance.resets_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) + " · Brasília" : "—"]] : []),
+    [balance.balance_period === "daily" ? "Franquia por ciclo de 24 horas" : "Tokens do plano", number(balance.token_limit)],
+    [balance.balance_period === "daily" ? "Consumidos no ciclo" : "Tokens consumidos", number(balance.balance_period === "daily" ? balance.daily_total_tokens ?? 0 : balance.total_tokens)],
+    ...(balance.balance_period === "daily" ? [["Total acumulado", number(balance.total_tokens)], ["Renovação", carryover ? "Assim que o saldo restante acabar" : balance.resets_at ? new Date(balance.resets_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) + " · Brasília" : "—"]] : []),
     ["Mensagens enviadas", number(balance.messages_count)],
     ["Validade", balance.expires_at ? new Date(balance.expires_at).toLocaleDateString("pt-BR") : "Sem validade"],
     ["Último uso", balance.last_used_at ? new Date(balance.last_used_at).toLocaleString("pt-BR") : "—"],
@@ -41,7 +42,7 @@ export function ClientBalancePanel({ label, apiKey, busy, balance, onConsult, on
       <Button type="submit" disabled={busy || !apiKey.trim()} className="client-consult-button">{busy && <LoaderCircle className="animate-spin" />}{busy ? "Consultando…" : "Consultar saldo"}</Button>
     </form>
     {balance && <div role="status" className="client-panel client-balance-box">
-      <p className="client-balance-caption">{balance.balance_period === "daily" ? "Tokens restantes hoje" : "Tokens restantes"}</p>
+      <p className="client-balance-caption">{balance.balance_period === "daily" ? "Tokens restantes no ciclo" : "Tokens restantes"}</p>
       <p className="client-balance-number">{number(balance.remaining_tokens)}</p>
       <dl className="client-balance-grid">{fields.map(([name, value]) => <div key={name} className={cn("client-balance-cell", name === "Último uso" && "col-span-2")}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
     </div>}

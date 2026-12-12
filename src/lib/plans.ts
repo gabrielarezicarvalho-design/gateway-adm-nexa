@@ -49,8 +49,8 @@ export const TOKEN_PLANS: TokenPlan[] = TOKEN_PACKAGE_SIZES.map((size) => {
   };
 });
 
-/** Combo cards list only the combo's own rule: the daily allowance and when it renews. */
-const COMBO_ITEMS = ["Limite renovado à meia-noite (horário de Brasília)"] as const;
+/** Combo cards list only the combo's own rolling allowance rule. */
+const COMBO_ITEMS = ["Ciclo de 24 horas; saldo restante continua sem acúmulo"] as const;
 
 /** Combo plans: the owner sets each one's daily token allowance; the card text derives from it. */
 const COMBO_DEFS: { code: string; size: string; priceCents: number; dailyTokenLimit: number; action: string; best?: boolean; badge?: string }[] = [
@@ -64,7 +64,7 @@ export const COMBO_PLANS: TokenPlan[] = COMBO_DEFS.map((combo) => ({
   size: combo.size,
   priceCents: combo.priceCents,
   dailyTokenLimit: combo.dailyTokenLimit,
-  detail: `Até ${combo.dailyTokenLimit / 1_000_000} milhões de tokens por dia`,
+  detail: `Até ${combo.dailyTokenLimit / 1_000_000} milhões de tokens por ciclo de 24 horas`,
   action: combo.action,
   items: COMBO_ITEMS,
   ...(combo.best === undefined ? {} : { best: combo.best }),

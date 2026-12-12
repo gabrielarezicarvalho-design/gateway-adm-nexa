@@ -14,6 +14,9 @@ export type ClientKey = {
   limit: number | null;
   used: number;
   daily: boolean;
+  /** Current 24-hour allowance deadline and post-deadline carryover state. */
+  resetsAt: string | null;
+  carryover: boolean;
   totalTokens: number;
   totalRequests: number;
   models: string[];

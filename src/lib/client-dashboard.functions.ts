@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { ClientDashboardData, ClientKey } from "./client-dashboard";
 import { clientKeyStatus } from "./client-dashboard";
-import { keyPlanBalance, keyPlanLabel, modelsForKeyPlan } from "./key-plans";
+import { keyPlanBalance, keyPlanDailyLimit, keyPlanLabel, modelsForKeyPlan } from "./key-plans";
+import { allowanceCycleState } from "./allowance-cycle";
 
 /**
  * Client dashboard: keys the panel owner linked to the caller's *confirmed* e-mail.
@@ -23,7 +24,7 @@ export const getClientDashboard = createServerFn({ method: "GET" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: keys, error } = await supabaseAdmin.from("api_keys")
-      .select("id,user_id,name,key_prefix,plan_code,status,revoked_at,expires_at,last_used_at,created_at,token_limit,allowed_models")
+      .select("id,user_id,name,key_prefix,plan_code,status,revoked_at,expires_at,last_used_at,created_at,token_limit,allowed_models,allowance_cycle_started_at,allowance_cycle_tokens")
       .eq("client_email", email).order("created_at", { ascending: false });
     if (error) throw new Error("Não foi possível carregar suas chaves.");
     if (!keys?.length) return empty;
@@ -31,7 +32,6 @@ export const getClientDashboard = createServerFn({ method: "GET" })
     const ids = keys.map((k) => k.id);
     const owners = [...new Set(keys.map((k) => k.user_id))];
     const since = new Date(Date.now() - 31 * 864e5).toISOString().slice(0, 10);
-    const today = new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
     const { decryptKey } = await import("./key-vault.server");
     const { data: vault } = await supabaseAdmin.from("api_key_secrets").select("api_key_id,ciphertext").in("api_key_id", ids);
     const fullKeys = new Map<string, string>();
@@ -48,15 +48,17 @@ export const getClientDashboard = createServerFn({ method: "GET" })
 
     const result: ClientKey[] = keys.map((k) => {
       const t = totals.data?.find((r) => r.api_key_id === k.id);
-      const todayUsed = daily.data?.filter((r) => r.api_key_id === k.id && r.usage_date === today).reduce((s, r) => s + Number(r.total_tokens), 0) ?? 0;
       const total = Number(t?.total_tokens ?? 0);
-      const balance = keyPlanBalance(k.plan_code, k.token_limit, total, todayUsed);
+      const cycleLimit = keyPlanDailyLimit(k.plan_code);
+      const cycle = cycleLimit === null ? null : allowanceCycleState(k.allowance_cycle_started_at, k.allowance_cycle_tokens, cycleLimit);
+      const balance = keyPlanBalance(k.plan_code, k.token_limit, total, cycle?.used ?? 0);
       let allowed = modelsForKeyPlan(k.plan_code, (combos.data ?? []).filter((c) => c.user_id === k.user_id));
       if (k.allowed_models?.length) allowed = allowed.filter((m) => k.allowed_models.includes(m));
       return {
         id: k.id, name: k.name, keyPrefix: k.key_prefix, fullKey: fullKeys.get(k.id) ?? null, planCode: k.plan_code, planLabel: keyPlanLabel(k.plan_code),
         status: clientKeyStatus(k, balance.remaining), expiresAt: k.expires_at, lastUsedAt: k.last_used_at, createdAt: k.created_at,
         limit: balance.limit, used: balance.used, daily: balance.daily,
+        resetsAt: cycle?.resetsAt ?? null, carryover: cycle?.carryover ?? false,
         totalTokens: total, totalRequests: Number(t?.messages_count ?? 0), models: allowed,
       };
     });

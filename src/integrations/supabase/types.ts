@@ -217,6 +217,8 @@ export type Database = {
       }
       api_keys: {
         Row: {
+          allowance_cycle_started_at: string | null
+          allowance_cycle_tokens: number
           allowed_models: string[]
           client_email: string | null
           created_at: string
@@ -238,6 +240,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          allowance_cycle_started_at?: string | null
+          allowance_cycle_tokens?: number
           allowed_models?: string[]
           client_email?: string | null
           created_at?: string
@@ -258,6 +262,8 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          allowance_cycle_started_at?: string | null
+          allowance_cycle_tokens?: number
           allowed_models?: string[]
           client_email?: string | null
           created_at?: string

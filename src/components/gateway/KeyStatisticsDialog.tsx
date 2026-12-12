@@ -3,8 +3,8 @@ import { BarChart3 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { rankKeyModels } from "@/lib/key-statistics";
-import { keyPlanBalance } from "@/lib/key-plans";
-import { brasiliaUsageDate } from "@/lib/account-activity";
+import { keyPlanBalance, keyPlanDailyLimit } from "@/lib/key-plans";
+import { allowanceCycleState } from "@/lib/allowance-cycle";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
@@ -20,25 +20,26 @@ export function KeyStatisticsDialog({ apiKey, onClose }: KeyStatisticsDialogProp
   const { data, isPending, isError, refetch, isFetching } = useQuery({
     queryKey: ["key-statistics", apiKey.user_id, apiKey.id],
     queryFn: async () => {
-      const [usage, models, daily] = await Promise.all([
+      const [usage, models] = await Promise.all([
         supabase.from("api_key_usage").select("total_tokens,input_tokens,output_tokens,messages_count,started_at,updated_at").eq("api_key_id", apiKey.id).eq("user_id", apiKey.user_id).maybeSingle(),
         supabase.from("api_key_model_usage").select("model,total_tokens,messages_count").eq("api_key_id", apiKey.id).eq("user_id", apiKey.user_id).order("messages_count", { ascending: false }).order("total_tokens", { ascending: false }).order("model").limit(20),
-        supabase.from("api_key_usage_daily").select("total_tokens").eq("api_key_id", apiKey.id).eq("user_id", apiKey.user_id).eq("usage_date", brasiliaUsageDate(new Date())).maybeSingle(),
       ]);
-      if (usage.error || models.error || daily.error) throw new Error("Não foi possível consultar as estatísticas.");
-      return { usage: usage.data, models: rankKeyModels(models.data ?? []), dailyTotal: daily.data?.total_tokens ?? 0 };
+      if (usage.error || models.error) throw new Error("Não foi possível consultar as estatísticas.");
+      return { usage: usage.data, models: rankKeyModels(models.data ?? []) };
     },
     staleTime: 0,
   });
   const usage = data?.usage;
-  const balance = keyPlanBalance(apiKey.plan_code, apiKey.token_limit, usage?.total_tokens ?? 0, data?.dailyTotal ?? 0);
+  const cycleLimit = keyPlanDailyLimit(apiKey.plan_code);
+  const cycle = cycleLimit === null ? null : allowanceCycleState(apiKey.allowance_cycle_started_at, apiKey.allowance_cycle_tokens, cycleLimit);
+  const balance = keyPlanBalance(apiKey.plan_code, apiKey.token_limit, usage?.total_tokens ?? 0, cycle?.used ?? 0);
   const remaining = balance.remaining;
   const top = data?.models[0];
   const stats = [
-    { label: balance.daily ? "Franquia diária" : "Pacote de tokens", value: balance.limit === null ? "Sem limite" : format(balance.limit) },
-    { label: balance.daily ? "Hoje · Brasília" : "Tokens utilizados", value: format(balance.used) },
-    { label: balance.daily ? "Restantes hoje" : "Tokens restantes", value: remaining === null ? "Sem limite" : format(remaining) },
-    ...(balance.daily ? [{ label: "Total acumulado", value: format(usage?.total_tokens ?? 0) }] : []),
+    { label: balance.daily ? "Franquia por ciclo de 24 horas" : "Pacote de tokens", value: balance.limit === null ? "Sem limite" : format(balance.limit) },
+    { label: balance.daily ? "Consumidos no ciclo" : "Tokens utilizados", value: format(balance.used) },
+    { label: balance.daily ? "Restantes no ciclo" : "Tokens restantes", value: remaining === null ? "Sem limite" : format(remaining) },
+    ...(balance.daily ? [{ label: "Total acumulado", value: format(usage?.total_tokens ?? 0) }, { label: "Renovação", value: cycle?.carryover ? "Assim que o saldo acabar" : date(cycle?.resetsAt ?? null) }] : []),
     { label: "Respostas registradas", value: format(usage?.messages_count ?? 0) },
     { label: "Tokens de entrada", value: format(usage?.input_tokens ?? 0) },
     { label: "Tokens de saída", value: format(usage?.output_tokens ?? 0) },
@@ -68,7 +69,7 @@ export function KeyStatisticsDialog({ apiKey, onClose }: KeyStatisticsDialogProp
             <div className="space-y-1 text-xs text-muted-foreground">
               <p>Status: {apiKey.status === "revoked" ? "Revogada" : apiKey.expires_at && new Date(apiKey.expires_at) <= new Date() ? "Expirada" : remaining === 0 ? "Saldo esgotado" : "Ativa"}</p>
               <p>Validade: {apiKey.expires_at ? date(apiKey.expires_at) : "Sem expiração"}</p>
-              {balance.daily && <p>Franquia renovada à meia-noite de Brasília. A troca de plano preserva o consumo do dia.</p>}
+              {balance.daily && <p>Ciclo de 24 horas. Se acabar antes, aguarde a renovação; se sobrar saldo, ele continua sem acúmulo e renova assim que acabar.</p>}
               <p>Último uso: {date(apiKey.last_used_at)}</p>
               <p>Último consumo registrado: {date(usage?.updated_at ?? null)}</p>
             </div>

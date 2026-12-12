@@ -18,10 +18,9 @@ describe("Franquia real dos planos", () => {
   it("Trocar Max por Pro preserva o consumo do dia", () => {
     expect(keyPlanBalance("cc_monthly_pro", 1_000, 40_000_000, 16_000_000).remaining).toBe(0);
   });
-  it("O dia só vira à meia-noite de Brasília", () => {
+  it("O histórico por dia continua virando à meia-noite de Brasília, separado do ciclo da franquia", () => {
     expect(brasiliaUsageDate(new Date("2026-12-11T02:59:59Z"))).toBe("2026-12-10");
     expect(brasiliaUsageDate(new Date("2026-12-11T03:00:00Z"))).toBe("2026-12-11");
-    expect(keyPlanBalance("cc_monthly_max", 1_000, 40_000_000, 0).remaining).toBe(25_000_000);
   });
   it("Pacotes Tokens mantêm consumo acumulado e não renovam por dia", () => {
     expect(keyPlanBalance("tokens", 30_000_000, 12_000_000, 2_000_000)).toEqual({ limit: 30_000_000, used: 12_000_000, remaining: 18_000_000, daily: false });

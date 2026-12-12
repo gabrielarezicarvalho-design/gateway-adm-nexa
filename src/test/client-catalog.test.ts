@@ -5,6 +5,7 @@ import type { ClientKey } from "@/lib/client-dashboard";
 const max: ClientKey = {
   id: "max", name: "Cliente Max", keyPrefix: "sk-nx-", fullKey: null, planCode: "cc_monthly_max", planLabel: "Max", status: "active",
   expiresAt: null, lastUsedAt: null, createdAt: "2026-12-11T18:00:00Z", limit: 25_000_000, used: 0, daily: true,
+  resetsAt: "2026-12-12T18:00:00Z", carryover: false,
   totalTokens: 0, totalRequests: 0, models: ["claude-opus-5-5", "claude-fable-5-1"],
 };
 describe("catálogo individual no painel do cliente", () => {

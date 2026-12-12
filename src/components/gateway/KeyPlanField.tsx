@@ -37,7 +37,7 @@ export function KeyPlanField({ value, onChange, disabled = false }: KeyPlanField
       {value && <p className="break-words text-xs text-muted-foreground">
         {isPending ? "Consultando modelos ativos…" : isError ? "Não foi possível consultar os modelos ativos." : models.length ? `Modelos ativos deste plano: ${models.join(", ")}.` : "Nenhum modelo deste plano está ativo no momento."}
       </p>}
-      <p className="text-xs text-muted-foreground">{dailyLimit === null ? "Tokens usa o limite total acumulado da chave, sem renovação diária." : `${dailyLimit.toLocaleString("pt-BR")} tokens por dia, renovados à meia-noite de Brasília.`} A chave só aceita modelos ativos do plano. Histórico, credencial e validade são preservados.</p>
+      <p className="text-xs text-muted-foreground">{dailyLimit === null ? "Tokens usa o limite total acumulado da chave, sem renovação." : `${dailyLimit.toLocaleString("pt-BR")} tokens por ciclo de 24 horas. Saldo restante continua sem acúmulo e renova assim que acabar.`} A chave só aceita modelos ativos do plano. Histórico, credencial e validade são preservados.</p>
     </div>
   );
 }
@@ -64,7 +64,7 @@ export function KeyPlanDialog({ apiKey, onClose }: KeyPlanDialogProps) {
   return (
     <Dialog open onOpenChange={(open) => { if (!open && !mutation.isPending) onClose(); }}>
       <DialogContent>
-        <DialogHeader><DialogTitle>Plano de {apiKey.name}</DialogTitle><DialogDescription>Aplique os modelos e a franquia do plano sem apagar o consumo. Trocar de plano não reinicia o uso de hoje nem muda a validade.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle>Plano de {apiKey.name}</DialogTitle><DialogDescription>Aplique os modelos e a franquia do plano sem apagar o consumo. Trocar entre planos com franquia não reinicia o ciclo nem muda a validade.</DialogDescription></DialogHeader>
         <KeyPlanField value={planCode} onChange={setPlanCode} disabled={mutation.isPending} />
         <DialogFooter><Button disabled={!planCode || mutation.isPending} onClick={() => { if (planCode) mutation.mutate({ data: { id: apiKey.id, planCode } }); }}>{mutation.isPending ? "Salvando…" : "Salvar plano"}</Button></DialogFooter>
       </DialogContent>
