@@ -44,8 +44,8 @@ export function ClientSidebar({ active, open, onSelect, name, email, planKey, lo
     <div className="client-workspace-bottom">
       <div className="client-workspace-quota">
         <small className="client-sidebar-plan"><span>★ Plano</span><b>{planKey?.planLabel ?? "Tokens Pro"}</b></small>
-        <strong>{loading ? "Carregando…" : planKey ? planKey.limit != null ? `${compact(planKey.limit)} tokens${planKey.daily ? "/dia" : ""}` : "Uso livre no plano" : "Sem plano contratado"}</strong>
-        {!loading && planKey && <small>{format(planKey.used)} utilizados{planKey.daily ? " hoje" : ""}</small>}
+        <strong>{loading ? "Carregando…" : planKey ? planKey.limit != null ? `${compact(planKey.limit)} tokens${planKey.daily ? "/ciclo" : ""}` : "Uso livre no plano" : "Sem plano contratado"}</strong>
+        {!loading && planKey && <small>{format(planKey.used)} utilizados{planKey.daily ? " no ciclo" : ""}</small>}
         <div className="client-sidebar-plan-footer">
           <span className={`client-sidebar-plan-status ${planActive ? "is-active" : ""}`}><i aria-hidden="true" />{loading ? "Carregando" : planActive ? "Ativo" : "Inativo"}</span>
           <Button variant="outline" size="sm" onClick={() => onSelect("plano")}>Gerenciar <ArrowRight /></Button>

@@ -35,7 +35,7 @@ function PlansPage() {
         </header>
         <PlansCatalog />
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs text-muted-foreground">
-          Planos mensais Claude, GPT e Combo: 30 dias a partir da emissão da chave, com a franquia de tokens indicada em cada plano por dia. Se a franquia acabar antes, a renovação espera as 24 horas. Se sobrar saldo, ele continua disponível sem acúmulo e renova assim que acabar.
+          Planos mensais Claude, GPT e Combo: 30 dias a partir da emissão da chave, com a franquia de tokens indicada em cada plano a cada ciclo de 24 horas. Se a franquia acabar antes, a renovação espera o fim do ciclo. Se sobrar saldo, ele continua disponível sem acúmulo e renova assim que acabar.
         </p>
         <p className="mt-4 text-center text-sm">
           Quer testar antes? <a href={PLANS_CONTACT_URL} target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Fale com a equipe</a>

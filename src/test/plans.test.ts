@@ -32,8 +32,8 @@ describe("Preço dos planos Enterprise e Teams", () => {
 });
 describe("Limite diário dos combos", () => {
   it.each([
-    ["Claude + GPT 5X", 25_000_000, "Até 25 milhões de tokens por dia"],
-    ["Claude + GPT 20X", 50_000_000, "Até 50 milhões de tokens por dia"],
+    ["Claude + GPT 5X", 25_000_000, "Até 25 milhões de tokens por ciclo de 24 horas"],
+    ["Claude + GPT 20X", 50_000_000, "Até 50 milhões de tokens por ciclo de 24 horas"],
   ] as const)("%s tem %i tokens por dia", (size, limit, detail) => {
     const combo = COMBO_PLANS.find((plan) => plan.size === size);
     expect(combo?.dailyTokenLimit).toBe(limit);
