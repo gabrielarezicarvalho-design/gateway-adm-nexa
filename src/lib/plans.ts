@@ -54,8 +54,8 @@ const COMBO_ITEMS = ["Franquia por dia; saldo restante continua sem acúmulo"] a
 
 /** Combo plans: the owner sets each one's daily token allowance; the card text derives from it. */
 const COMBO_DEFS: { code: string; size: string; priceCents: number; dailyTokenLimit: number; action: string; best?: boolean; badge?: string }[] = [
-  { code: "cc_mensal_5x", size: "Claude + GPT 5X", priceCents: 14990, dailyTokenLimit: 25_000_000, action: "ESCOLHER 5X" },
-  { code: "cc_mensal_20x", size: "Claude + GPT 20X", priceCents: 20990, dailyTokenLimit: 50_000_000, action: "ESCOLHER 20X", best: true, badge: "MELHOR VALOR" },
+  { code: "cc_mensal_5x", size: "Claude + GPT 5X", priceCents: 9990, dailyTokenLimit: 25_000_000, action: "ESCOLHER 5X" },
+  { code: "cc_mensal_20x", size: "Claude + GPT 20X", priceCents: 14990, dailyTokenLimit: 50_000_000, action: "ESCOLHER 20X", best: true, badge: "MELHOR VALOR" },
 ];
 
 export const COMBO_PLANS: TokenPlan[] = COMBO_DEFS.map((combo) => ({
@@ -75,16 +75,16 @@ const PC = ["Acesso pelo computador e navegador", "Claude Code e OpenCode", "Con
 
 export const MONTHLY_PLANS: MonthlyPlan[] = [
   { code: "cc_monthly_pro", name: "Pro", dailyTokenLimit: 15_000_000, priceCents: 4990, badge: "DESTAQUE", featured: true, description: "Para quem usa IA no trabalho e nos estudos.", items: ["Claude Haiku 5.5", "Claude Sonnet 5.5", "1M contexto em todos os modelos", "Resposta rápida, sem fila de espera", ...PC, "Suporte por e-mail"] },
-  { code: "cc_monthly_max", name: "Max", dailyTokenLimit: 25_000_000, priceCents: 16490, description: "Para projetos maiores e uma rotina intensa com IA.", items: ["Tudo do plano Pro", "Claude Opus 5.5", "Claude Fable 5.1", "1M contexto em todos os modelos", "20 RPM, com controle de spam", ...PC, "Suporte via Whatsapp"] },
-  { code: "cc_monthly_enterprise", name: "Enterprise", dailyTokenLimit: 35_000_000, priceCents: 19990, originalCents: 99900, description: "Para operações profissionais e equipes em crescimento.", items: ["Tudo do plano Max", "GPT-6 Astra", "1M contexto em todos os modelos", "25 RPM — demanda altíssima", "Máxima velocidade de resposta", ...PC, "Suporte VIP"] },
-  { code: "cc_monthly_teams", name: "Teams", dailyTokenLimit: 50_000_000, priceCents: 26990, originalCents: 199990, description: "Para empresas com alta demanda e projetos em equipe.", items: ["Tudo do plano Enterprise", "Claude Fable 5.2, exclusivo Teams", "1M contexto em todos os modelos", "30 RPM — demanda altíssima", "Ultra velocidade nas respostas", ...PC, "Suporte prioritário"] },
+  { code: "cc_monthly_max", name: "Max", dailyTokenLimit: 25_000_000, priceCents: 9990, description: "Para projetos maiores e uma rotina intensa com IA.", items: ["Tudo do plano Pro", "Claude Opus 5.5", "Claude Fable 5.1", "1M contexto em todos os modelos", "20 RPM, com controle de spam", ...PC, "Suporte via Whatsapp"] },
+  { code: "cc_monthly_enterprise", name: "Enterprise", dailyTokenLimit: 35_000_000, priceCents: 14990, originalCents: 99900, description: "Para operações profissionais e equipes em crescimento.", items: ["Tudo do plano Max", "GPT-6 Astra", "1M contexto em todos os modelos", "25 RPM — demanda altíssima", "Máxima velocidade de resposta", ...PC, "Suporte VIP"] },
+  { code: "cc_monthly_teams", name: "Teams", dailyTokenLimit: 50_000_000, priceCents: 19990, originalCents: 199990, description: "Para empresas com alta demanda e projetos em equipe.", items: ["Tudo do plano Enterprise", "Claude Fable 5.2, exclusivo Teams", "1M contexto em todos os modelos", "30 RPM — demanda altíssima", "Ultra velocidade nas respostas", ...PC, "Suporte prioritário"] },
 ];
 
 export const GPT_PLANS: MonthlyPlan[] = [
   { code: "cc_monthly_gpt_pro", name: "GPT Pro", dailyTokenLimit: 15_000_000, priceCents: 4990, badge: "DESTAQUE", featured: true, description: "Para quem usa IA no trabalho e nos estudos.", items: ["GPT-6 Luna", "GPT-6 Sol", "Resposta rápida, sem fila de espera", ...PC, "Suporte por e-mail"] },
-  { code: "cc_monthly_gpt_max", name: "GPT Max", dailyTokenLimit: 25_000_000, priceCents: 16490, description: "Para projetos maiores e uma rotina intensa com IA.", items: ["Tudo do plano Pro", "GPT-6.1 Terra", "GPT-6.1 Sol", "20 RPM, com controle de spam", ...PC, "Suporte via Whatsapp"] },
-  { code: "cc_monthly_gpt_enterprise", name: "GPT Enterprise", dailyTokenLimit: 35_000_000, priceCents: 19990, originalCents: 45000, badge: "BLACK FRIDAY", description: "Para operações profissionais e equipes em crescimento.", items: ["Tudo do plano Max", "GPT-6 Astra", "1M contexto em todos os modelos", "25 RPM — demanda altíssima", "Máxima velocidade de resposta", ...PC, "Suporte VIP"] },
-  { code: "cc_monthly_gpt_teams", name: "GPT Teams", dailyTokenLimit: 50_000_000, priceCents: 26990, originalCents: 99990, badge: "BLACK FRIDAY", description: "Para empresas com alta demanda e projetos em equipe.", items: ["Tudo do plano Enterprise", "Todos os modelos GPT, inclusive os novos", "1M contexto em todos os modelos", "30 RPM — demanda altíssima", "Ultra velocidade nas respostas", ...PC, "Suporte prioritário"] },
+  { code: "cc_monthly_gpt_max", name: "GPT Max", dailyTokenLimit: 25_000_000, priceCents: 9990, description: "Para projetos maiores e uma rotina intensa com IA.", items: ["Tudo do plano Pro", "GPT-6.1 Terra", "GPT-6.1 Sol", "20 RPM, com controle de spam", ...PC, "Suporte via Whatsapp"] },
+  { code: "cc_monthly_gpt_enterprise", name: "GPT Enterprise", dailyTokenLimit: 35_000_000, priceCents: 14990, originalCents: 45000, badge: "BLACK FRIDAY", description: "Para operações profissionais e equipes em crescimento.", items: ["Tudo do plano Max", "GPT-6 Astra", "1M contexto em todos os modelos", "25 RPM — demanda altíssima", "Máxima velocidade de resposta", ...PC, "Suporte VIP"] },
+  { code: "cc_monthly_gpt_teams", name: "GPT Teams", dailyTokenLimit: 50_000_000, priceCents: 19990, originalCents: 99990, badge: "BLACK FRIDAY", description: "Para empresas com alta demanda e projetos em equipe.", items: ["Tudo do plano Enterprise", "Todos os modelos GPT, inclusive os novos", "1M contexto em todos os modelos", "30 RPM — demanda altíssima", "Ultra velocidade nas respostas", ...PC, "Suporte prioritário"] },
 ];
 
 export const PLANS_CONTACT_URL = "https://chat.whatsapp.com/EVdOAcdCyRlBQKfA0PkK9O?s=cl&p=a&iam=2";

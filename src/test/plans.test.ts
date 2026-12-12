@@ -22,10 +22,10 @@ describe("Preço do plano Pro", () => {
 });
 describe("Preço dos planos Enterprise e Teams", () => {
   it.each([
-    ["Mensal", MONTHLY_PLANS, "Enterprise", 19990],
-    ["Mensal", MONTHLY_PLANS, "Teams", 26990],
-    ["GPT", GPT_PLANS, "GPT Enterprise", 19990],
-    ["GPT", GPT_PLANS, "GPT Teams", 26990],
+    ["Mensal", MONTHLY_PLANS, "Enterprise", 14990],
+    ["Mensal", MONTHLY_PLANS, "Teams", 19990],
+    ["GPT", GPT_PLANS, "GPT Enterprise", 14990],
+    ["GPT", GPT_PLANS, "GPT Teams", 19990],
   ] as const)("Enterprise e Teams nas duas abas: %s / %s", (_category, plans, name, cents) => {
     expect(plans.find((plan) => plan.name === name)?.priceCents).toBe(cents);
   });
@@ -44,7 +44,7 @@ describe("Limite diário dos combos", () => {
 describe("Mensagem de compra levada ao WhatsApp", () => {
   it.each([
     ["Pro", "Gostaria de comprar o pacote: Pro — R$ 49,90/mês"],
-    ["GPT Max", "Gostaria de comprar o pacote: GPT Max — R$ 164,90/mês"],
+    ["GPT Max", "Gostaria de comprar o pacote: GPT Max — R$ 99,90/mês"],
   ] as const)("%s envia o nome e o valor do plano", (name, message) => {
     const plan = [...MONTHLY_PLANS, ...GPT_PLANS].find((p) => p.name === name);
     expect(plan && planPurchaseMessage(plan)).toBe(message);
@@ -57,7 +57,7 @@ describe("Mensagem de compra levada ao WhatsApp", () => {
 
   it("combo envia o nome e o valor mensal", () => {
     const plan = COMBO_PLANS.find((p) => p.size === "Claude + GPT 5X");
-    expect(plan && planPurchaseMessage(plan)).toBe("Gostaria de comprar o pacote: Claude + GPT 5X — R$ 149,90/mês");
+    expect(plan && planPurchaseMessage(plan)).toBe("Gostaria de comprar o pacote: Claude + GPT 5X — R$ 99,90/mês");
   });
 
   it("botão abre um link do WhatsApp", () => {
@@ -71,5 +71,16 @@ describe("Pergunta do cartão de configuração", () => {
     expect(plansSupportUrl("Onde eu colo o opencode.json?")).toBe(
       "https://wa.me/5521998816461?text=Onde%20eu%20colo%20o%20opencode.json%3F",
     );
+  });
+});
+
+ describe("Preços Max e Combo atualizados", () => {
+  it.each([
+    ["Mensal", MONTHLY_PLANS, "cc_monthly_max", 9990],
+    ["GPT", GPT_PLANS, "cc_monthly_gpt_max", 9990],
+    ["Combo 5X", COMBO_PLANS, "cc_mensal_5x", 9990],
+    ["Combo 20X", COMBO_PLANS, "cc_mensal_20x", 14990],
+  ] as const)("%s custa %i centavos", (_category, plans, code, cents) => {
+    expect(plans.find((plan) => plan.code === code)?.priceCents).toBe(cents);
   });
 });
