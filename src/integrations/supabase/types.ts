@@ -217,6 +217,8 @@ export type Database = {
       }
       api_keys: {
         Row: {
+          abuse_last_excess_at: string | null
+          abuse_throttled_at: string | null
           allowance_cycle_started_at: string | null
           allowance_cycle_tokens: number
           allowed_models: string[]
@@ -240,6 +242,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          abuse_last_excess_at?: string | null
+          abuse_throttled_at?: string | null
           allowance_cycle_started_at?: string | null
           allowance_cycle_tokens?: number
           allowed_models?: string[]
@@ -262,6 +266,8 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          abuse_last_excess_at?: string | null
+          abuse_throttled_at?: string | null
           allowance_cycle_started_at?: string | null
           allowance_cycle_tokens?: number
           allowed_models?: string[]

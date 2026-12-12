@@ -141,6 +141,13 @@
       "when": 1797046294154,
       "tag": "0019_rolling_key_allowance_cycles",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797105179605,
+      "tag": "0020_abuse_throttle_5rpm",
+      "breakpoints": true
     }
   ]
 }
