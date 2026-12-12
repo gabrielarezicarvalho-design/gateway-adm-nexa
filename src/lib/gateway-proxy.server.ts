@@ -153,7 +153,7 @@ export async function handleGateway(request: Request, path: string) {
       ? { ...memberBody, stream_options: { ...(typeof streamOptions === "object" && streamOptions !== null ? streamOptions : {}), include_usage: true } }
       : memberBody; }
     catch { await finish(400); lastFail = fail("Este pedido contém campos não compatíveis com a Deploy.", 400); continue; }
-    // Combo members get 30s to start replying; a slow member is abandoned for the next one.
+    // Combo members get 90s to start replying; a slow member is abandoned for the next one.
     const slow = new AbortController();
     const timer = combo ? setTimeout(() => slow.abort(), COMBO_MEMBER_TIMEOUT_MS) : undefined;
     const init: RequestInit = { method: "POST", headers, body: JSON.stringify(upstreamBody), signal: combo ? AbortSignal.any([request.signal, slow.signal]) : request.signal, redirect: "manual" };
@@ -163,7 +163,7 @@ export async function handleGateway(request: Request, path: string) {
       clearTimeout(timer);
       await finish(request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502);
       if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); }
-      if (slow.signal.aborted) { console.warn("combo fallback", { combo: combo?.name, model, reason: "timeout" }); lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
+      if (slow.signal.aborted) { console.warn("combo fallback", { combo: combo?.name, model, reason: "timeout" }); lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
       console.error("gateway upstream fetch failed", e instanceof Error ? e.message : e);
       lastFail = fail("Não foi possível conectar ao provedor.", 502); continue;
     }
@@ -188,7 +188,7 @@ export async function handleGateway(request: Request, path: string) {
       try {
         let text: string;
         try { text = await upstream.text(); }
-        catch { clearTimeout(timer); await finish(request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502); if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); } lastFail = fail("O modelo demorou mais de 30 segundos para responder.", 504); continue; }
+        catch { clearTimeout(timer); await finish(request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502); if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); } lastFail = fail("O modelo demorou mais de 90 segundos para responder.", 504); continue; }
         clearTimeout(timer);
         const raw: unknown = deploy ? JSON.parse(text) : parseAnthropicMessage(text);
         // Conversion happens after native metrics extraction; never meter the rewritten envelope.

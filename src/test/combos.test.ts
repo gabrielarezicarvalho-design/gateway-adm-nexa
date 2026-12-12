@@ -34,7 +34,7 @@ describe("client model list", () => {
   it("respects key model restrictions", () => {
     expect(clientModelList([{ name: "Nexapro", enabled: true }, { name: "B", enabled: true }], ["B"])).toEqual(["B"]);
   });
-  it("skips slow members after 30 seconds", () => { expect(COMBO_MEMBER_TIMEOUT_MS).toBe(30000); });
+  it("skips slow members after 90 seconds", () => { expect(COMBO_MEMBER_TIMEOUT_MS).toBe(90000); });
   it("refuses provider model names for clients", () => {
     expect(clientCombo([{ name: "Nexapro", enabled: true }], "claude-opus-5-5")).toBeNull();
   });

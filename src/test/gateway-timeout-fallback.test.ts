@@ -85,7 +85,7 @@ describe("troca por tempo limite do combo", () => {
     vi.unstubAllEnvs();
   });
 
-  it("aos 30 segundos sem resposta, abandona o modelo atual e chama o seguinte", async () => {
+  it("após o limite sem resposta, abandona o modelo atual e chama o seguinte", async () => {
     post.mockImplementationOnce((_base: string, init?: RequestInit) => waitUntilAborted(init));
     post.mockResolvedValueOnce(Response.json({ choices: [{ message: { content: "Respondido pelo segundo" } }] }));
 
