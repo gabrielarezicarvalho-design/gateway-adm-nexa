@@ -150,3 +150,8 @@
 - [x] Adicionar atalho ao Painel com verificação administrativa no servidor e cache separado por conta.
 - [x] Conferir navegação com sessão real de vendas e recusa para cliente comum; 12 testes passaram. A senha informada foi recusada e não foi alterada.
 - [ ] Publicar o botão no domínio dos clientes; depende de publicação.
+
+# Conversão exclusiva da Deploy
+- [x] Converter Messages para Chat Completions somente em api.deploy.com, usando os membros salvos no combo, ferramentas e streaming; manter outros fornecedores e Responses nativos.
+- [x] Confirmar chamadas reais JSON, SSE, ferramenta JSON/SSE e retorno da ferramenta na prévia; cinco chamadas com 835 tokens informados e registrados, saldo e logs relidos, registros temporários removidos. Contagem nativa de tokens indisponível na Deploy segue para outro membro sem estimativas.
+- [ ] Publicar a correção no domínio dos clientes; depende de publicação.
