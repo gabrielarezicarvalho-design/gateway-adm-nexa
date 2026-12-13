@@ -46,7 +46,20 @@ describe("Deploy in the authenticated combo gateway", () => {
     const upstream = vi.fn(async () => Response.json(native)); vi.stubGlobal("fetch", upstream);
     expect(await (await call()).json()).toEqual(native);
     const [url, init] = upstream.mock.calls[0] as unknown as [URL, RequestInit];
-    expect(String(url)).toBe("https://other.invalid/v1/messages"); expect(JSON.parse(String(init.body))).toHaveProperty("store", true);
+    expect(String(url)).toBe("https://other.invalid/v1/messages");
+    expect(JSON.parse(String(init.body))).toMatchObject({ store: true, cache_control: { type: "ephemeral", ttl: "1h" } });
+  });
+  it("retries the original Messages body once when a provider refuses 1-hour caching", async () => {
+    state.base = "https://other.invalid/v1";
+    const upstream = vi.fn().mockResolvedValueOnce(new Response("cache unsupported", { status: 400 })).mockResolvedValueOnce(Response.json(native));
+    vi.stubGlobal("fetch", upstream);
+    expect((await call()).status).toBe(200);
+    expect(upstream).toHaveBeenCalledTimes(2);
+    const first = JSON.parse(String((upstream.mock.calls[0] as unknown as [URL, RequestInit])[1].body));
+    const retry = JSON.parse(String((upstream.mock.calls[1] as unknown as [URL, RequestInit])[1].body));
+    expect(first.cache_control).toEqual({ type: "ephemeral", ttl: "1h" });
+    expect(retry).not.toHaveProperty("cache_control");
+    expect(save).toHaveBeenCalledOnce();
   });
   it("falls back in the original protocol when Deploy refuses a request", async () => {
     state.fallback = true;
@@ -59,6 +72,7 @@ describe("Deploy in the authenticated combo gateway", () => {
     const upstream = vi.fn(async (_input: unknown, _init?: RequestInit) => Response.json({ input_tokens: 9 })); vi.stubGlobal("fetch", upstream);
     expect(await (await call("v1/messages/count_tokens")).json()).toEqual({ input_tokens: 9 });
     expect(upstream).toHaveBeenCalledOnce(); expect(String(upstream.mock.calls[0]?.[0])).toBe("https://native.invalid/v1/messages/count_tokens"); expect(save).not.toHaveBeenCalled();
+    expect(JSON.parse(String((upstream.mock.calls[0] as unknown as [URL, RequestInit])[1].body))).not.toHaveProperty("cache_control");
   });
   it("converts streaming only after raw usage observers and releases the slot", async () => {
     const text = 'data: {"id":"chat-a","choices":[{"delta":{"content":"Hi"},"finish_reason":null}]}\n\n' + 'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n' + `data: ${JSON.stringify({ choices: [], usage: openai.usage })}\n\ndata: [DONE]\n\n`;

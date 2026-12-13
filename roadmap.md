@@ -168,6 +168,11 @@
 - [x] Verificar captura com fornecedor de teste real: HTTP 200 e validação 502, resposta mascarada persistida, duração 234 ms, cópia, releitura, retorno aos Logs, 390 px, ausência de histórico e isolamento entre contas; cliente sem papel administrativo recusado. Dados temporários removidos; 72 testes passaram e build OK.
 - [ ] Publicar os detalhes e a captura das novas falhas no domínio dos clientes; depende de publicação por Gabriel.
 
+# Cache de contexto de 1 hora
+- [x] Ativar cache nativo de 1 hora nos pedidos Claude, preservando configurações existentes e protocolos sem suporte.
+- [x] Testar pedidos aceitos e recusa da configuração sem interromper o cliente; 88 testes passaram e chamadas reais responderam 200 com consumo informado, sem fabricar cache quando o fornecedor não o relatou. Registros temporários removidos.
+- [ ] Publicar a configuração no domínio dos clientes; depende de publicação por Gabriel.
+
 # Reserva após 90 segundos
 - [x] Priorizar claude-nexa-economy após tempo limite, apenas entre membros ativos do combo autorizado e sem repetir tentativas.
 - [x] Preservar o nome público do combo nas respostas, consumo real e detalhes privados da falha; 94 testes passaram, incluindo JSON Claude/GPT, streaming, cancelamento, permissões e corpo Claude interrompido antes da entrega. Cenários de tempo limite usam fornecedores simulados, sem gastar saldo de clientes.

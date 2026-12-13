@@ -15,6 +15,7 @@ import { startRequestLog, finishRequestLog } from "./request-log.server";
 import { releaseRequestSlot } from "./request-slot.server";
 import { isDeploy, deployChatUrl, deployRequest, deployMessage, deployStream } from "./deploy-protocol";
 import { failureCause, readFailureResponse, sanitizeFailure, type RequestFailure } from "./request-failure";
+import { withHourlyPromptCache } from "./prompt-cache";
 
 function releaseBodyOnCancel(body: ReadableStream<Uint8Array>, release: () => Promise<void>) {
   const reader = body.getReader();
@@ -126,6 +127,7 @@ export async function handleGateway(request: Request, path: string) {
     else targets = rotateTargets(targets, Number(cursor ?? 0));
   }
   const isAnthropicMessage = path === "v1/messages";
+  const hourlyCacheRetries = new Set<string>();
   let lastFail = fail("Não foi possível conectar ao provedor.", 502);
   let afterTimeout = false;
   const selectReserve = () => {
@@ -161,10 +163,23 @@ export async function handleGateway(request: Request, path: string) {
     if (!deploy && path.includes("messages") && !headers.has("anthropic-version")) headers.set("anthropic-version", "2023-06-01");
     const memberBody = { ...body, model };
     const streamOptions = "stream_options" in memberBody ? memberBody.stream_options : null;
+    const cacheAttempt = `${conn.id}:${model}`;
     let upstreamBody: Record<string, unknown>;
-    try { upstreamBody = deploy ? deployRequest(memberBody, isAnthropicMessage) : isAnthropicMessage ? anthropicRequestBody(memberBody) : op.upstream === "/chat/completions" && memberBody.stream
-      ? { ...memberBody, stream_options: { ...(typeof streamOptions === "object" && streamOptions !== null ? streamOptions : {}), include_usage: true } }
-      : memberBody; }
+    let retryOriginalBody = false;
+    try {
+      if (isAnthropicMessage && !deploy) {
+        const nativeBody = anthropicRequestBody(memberBody);
+        if (hourlyCacheRetries.has(cacheAttempt)) upstreamBody = nativeBody;
+        else {
+          const cached = withHourlyPromptCache(nativeBody);
+          upstreamBody = cached.body;
+          retryOriginalBody = cached.changed;
+        }
+      } else if (deploy) upstreamBody = deployRequest(memberBody, isAnthropicMessage);
+      else if (op.upstream === "/chat/completions" && memberBody.stream) {
+        upstreamBody = { ...memberBody, stream_options: { ...(typeof streamOptions === "object" && streamOptions !== null ? streamOptions : {}), include_usage: true } };
+      } else upstreamBody = memberBody;
+    }
     catch (error) { await finish(400, undefined, localFailure(`Conversão recusada antes do envio à Deploy: ${error instanceof Error ? error.message : "campos incompatíveis"}`)); lastFail = fail("Este pedido contém campos não compatíveis com a Deploy.", 400); continue; }
     // Combo members get 90s to start replying; a slow member is abandoned for the next one.
     const slow = new AbortController();
@@ -189,6 +204,13 @@ export async function handleGateway(request: Request, path: string) {
       await finish(upstream.status, undefined, { cause: failureCause(upstream.status, upstream.status), ...evidence });
       // Never forward arbitrary provider errors: they may contain credentials.
       lastFail = fail(`O provedor recusou a operação (${upstream.status}).`, upstream.status);
+      // A rejected cache option has not produced a response; retry the original request once.
+      if (upstream.status === 400 && retryOriginalBody) {
+        hourlyCacheRetries.add(cacheAttempt);
+        targets.unshift(target);
+        console.warn("prompt cache retry", { combo: combo.name, model, status: upstream.status });
+        continue;
+      }
       if (combo) console.warn("combo fallback", { combo: combo.name, model, status: upstream.status });
       continue;
     }
