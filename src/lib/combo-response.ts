@@ -19,7 +19,11 @@ export function publicComboBody(body: ReadableStream<Uint8Array>, sse: boolean, 
   const encoder = new TextEncoder();
   let buffer = "";
   const rewrite = (text: string) => {
-    try { return JSON.stringify(publicComboEnvelope(JSON.parse(text), model)); }
+    try {
+      const parsed: unknown = JSON.parse(text);
+      const rewritten = publicComboEnvelope(parsed, model);
+      return JSON.stringify(rewritten) === JSON.stringify(parsed) ? text : JSON.stringify(rewritten);
+    }
     catch { return text; }
   };
   const frame = (text: string) => {
@@ -42,9 +46,12 @@ export function publicComboBody(body: ReadableStream<Uint8Array>, sse: boolean, 
       if (sse) {
         let match;
         while ((match = /\r?\n\r?\n/.exec(buffer))) {
-          const text = buffer.slice(0, match.index).replace(/\r\n/g, "\n");
-          buffer = buffer.slice(match.index + match[0].length);
-          controller.enqueue(encoder.encode(frame(text) + "\n\n"));
+          const original = buffer.slice(0, match.index);
+          const separator = match[0];
+          buffer = buffer.slice(match.index + separator.length);
+          const text = original.replace(/\r\n/g, "\n");
+          const rewritten = frame(text);
+          controller.enqueue(encoder.encode(rewritten === text ? original + separator : rewritten + "\n\n"));
         }
       }
       if (buffer.length > 4_000_000) throw new Error("Resposta do combo excedeu o limite de apresentação.");

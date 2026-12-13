@@ -269,7 +269,7 @@ export async function handleGateway(request: Request, path: string) {
         await finish(upstream.status, requestMetrics(raw));
         await recordTokenUsage(ownerId, extractTokenUsage(raw), auth.id, combo.name);
         await releaseSlot();
-        return Response.json(afterTimeout ? publicComboEnvelope(message, combo.name) : message, { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
+        return Response.json(publicComboEnvelope(message, combo.name), { status: upstream.status, headers: { ...Object.fromEntries(responseHeaders), "Content-Type": "application/json" } });
       } catch (error) {
         await finish(502, undefined, { cause: `A resposta do fornecedor não passou pela validação: ${error instanceof Error ? error.message : "mensagem ou uso de tokens inválido"}`, raw_response: rawText, truncated: false });
         console.error("gateway invalid Anthropic validation response", { model, status: upstream.status });
@@ -285,7 +285,7 @@ export async function handleGateway(request: Request, path: string) {
     const tracked = logged && path !== "v1/messages/count_tokens" ? observeTokenUsage(logged, (upstream.headers.get("content-type") ?? "").includes("event-stream"), (usage) => recordTokenUsage(ownerId, usage, auth.id, combo.name)) : logged;
     if (deploy && tracked) responseHeaders.set("content-type", "text/event-stream");
     const responseBody = deploy && tracked ? deployStream(tracked, combo.name, isAnthropicMessage) : isOpenAIStream && tracked ? keepOpenAIChunks(tracked) : tracked;
-    const publicBody = afterTimeout && responseBody ? publicComboBody(responseBody, (responseHeaders.get("content-type") ?? "").includes("event-stream"), combo.name) : responseBody;
+    const publicBody = responseBody && path !== "v1/messages/count_tokens" ? publicComboBody(responseBody, (responseHeaders.get("content-type") ?? "").includes("event-stream"), combo.name) : responseBody;
     return new Response(leaseId && publicBody ? releaseBodyOnCancel(publicBody, releaseSlot) : publicBody, { status: upstream.status, headers: responseHeaders });
   }
   await releaseSlot();

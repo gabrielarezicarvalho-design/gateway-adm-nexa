@@ -44,7 +44,7 @@ describe("Deploy in the authenticated combo gateway", () => {
   it("keeps other providers' Messages payload and JSON native", async () => {
     state.base = "https://other.invalid/v1";
     const upstream = vi.fn(async () => Response.json(native)); vi.stubGlobal("fetch", upstream);
-    expect(await (await call()).json()).toEqual(native);
+    expect(await (await call()).json()).toEqual({ ...native, model: "claude-opus-5-5" });
     const [url, init] = upstream.mock.calls[0] as unknown as [URL, RequestInit];
     expect(String(url)).toBe("https://other.invalid/v1/messages");
     expect(JSON.parse(String(init.body))).toMatchObject({ store: true, cache_control: { type: "ephemeral", ttl: "1h" } });
@@ -64,7 +64,7 @@ describe("Deploy in the authenticated combo gateway", () => {
   it("falls back in the original protocol when Deploy refuses a request", async () => {
     state.fallback = true;
     const upstream = vi.fn().mockResolvedValueOnce(new Response("private error", { status: 400 })).mockResolvedValueOnce(Response.json(native)); vi.stubGlobal("fetch", upstream);
-    expect(await (await call()).json()).toEqual(native); expect(upstream).toHaveBeenCalledTimes(2);
+    expect(await (await call()).json()).toEqual({ ...native, model: "claude-opus-5-5" }); expect(upstream).toHaveBeenCalledTimes(2);
     expect(String(upstream.mock.calls[1]?.[0])).toBe("https://native.invalid/v1/messages"); expect(save).toHaveBeenCalledOnce();
   });
   it("skips unsupported count_tokens without making a billable Deploy request", async () => {
@@ -102,7 +102,7 @@ describe("Deploy in the authenticated combo gateway", () => {
   it("keeps Deploy Responses native rather than converting another operation", async () => {
     const upstream = vi.fn(async (_input: unknown, _init?: RequestInit) => Response.json({ id: "resp-a", model: "deepseek-real", output: [] })); vi.stubGlobal("fetch", upstream);
     const response = await handleGateway(new Request("https://gateway.invalid/v1/responses", { method: "POST", headers: { "x-api-key": `sk-nx-${"a".repeat(48)}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "claude-opus-5-5", input: "Hi", store: true }) }), "v1/responses");
-    expect((await response.json()).model).toBe("deepseek-real");
+    expect((await response.json()).model).toBe("claude-opus-5-5");
     expect(String(upstream.mock.calls[0]?.[0])).toBe("https://api.deploy.com/api/v1/responses");
     expect(JSON.parse(String(upstream.mock.calls[0]?.[1]?.body))).toHaveProperty("store", true);
   });
