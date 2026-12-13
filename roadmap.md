@@ -1,4 +1,7 @@
 # Fidelidade das abas do cliente ao Remix
+- [x] Preparar os contratos de busca web, leitura de páginas, imagens e áudio com validação JSON/multipart e proteção das chaves, sem alterar planos ou chaves existentes; 92 testes passaram e os cinco endereços na prévia recusaram acesso sem chave com 401. Serviços permanecem desativados, sem envio ao fornecedor ou cobrança.
+- [x] Definir abordagem de cobrança delegada por Gabriel: pacotes separados da franquia de tokens; não inventar conversão fixa nem descontar a franquia atual.
+- [ ] Implementar encaminhamento, cobrança separada e verificar chamadas reais de busca, páginas, imagens e áudio: depende de modelos compatíveis e tarifas do fornecedor para definir os pacotes separados; publicação também pendente. A conexão cadastrada atualmente só contém modelos de conversa.
 - [x] Preparar embeddings com validação de entrada/vetores, combos autorizados, consumo nativo e nome público; 66 testes passaram e a prévia recusou chamadas sem chave e sem entrada com 401/400.
 - [ ] Confirmar uma chamada real de embeddings e liberar para clientes: o fornecedor atual só tem combos de chat cadastrados; falta um modelo de embeddings disponível e um combo autorizado. Não anunciar nos planos nem alterar chaves antigas; publicação também pendente.
 - [x] Completar Modelos, Chaves de API, Configuração, Seu plano e Conta com os cartões do Remix, mantendo cores, dados reais e proteção das credenciais. Tarifas não disponíveis permanecem não informadas; compra e recarga vão ao WhatsApp, sem copiar PIX ou reset pago.

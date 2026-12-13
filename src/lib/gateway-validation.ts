@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { auxiliaryOperations } from "./auxiliary-services";
 
 export const gatewayBodySchema = z.object({
   model: z.string().min(1).max(200),
@@ -35,7 +36,7 @@ export function gatewayOperation(path: string, method: string) {
     "v1/messages": { scope: "chat", upstream: "/messages", needsMessages: true },
     "v1/messages/count_tokens": { scope: "chat", upstream: "/messages/count_tokens", needsMessages: true },
     "v1/embeddings": { scope: "embeddings", upstream: "/embeddings", needsMessages: false },
-    "v1/images/generations": { scope: "images", upstream: "/images/generations", needsMessages: false },
+    ...auxiliaryOperations,
   };
   return paths[path] ?? null;
 }

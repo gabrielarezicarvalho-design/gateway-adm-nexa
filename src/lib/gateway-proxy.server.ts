@@ -17,6 +17,7 @@ import { releaseRequestSlot } from "./request-slot.server";
 import { isDeploy, deployChatUrl, deployRequest, deployMessage, deployStream } from "./deploy-protocol";
 import { failureCause, readFailureResponse, sanitizeFailure, type RequestFailure } from "./request-failure";
 import { withHourlyPromptCache } from "./prompt-cache";
+import { AuxiliaryInputError, AUXILIARY_UNAVAILABLE, isAuxiliaryPath, readAuxiliaryRequest } from "./auxiliary-services";
 
 function releaseBodyOnCancel(body: ReadableStream<Uint8Array>, release: () => Promise<void>) {
   const reader = body.getReader();
@@ -54,11 +55,14 @@ export async function handleGateway(request: Request, path: string) {
   let body: ReturnType<typeof gatewayBodySchema.parse> | undefined;
   if (request.method === "POST") {
     try {
-      const text = await request.text();
-      if (new TextEncoder().encode(text).length > 4_000_000) return fail("Requisição muito grande.", 413);
-      body = (path === "v1/embeddings" ? embeddingsBodySchema : path === "v1/responses" ? responsesBodySchema : gatewayBodySchema).parse(JSON.parse(text));
+      if (isAuxiliaryPath(path)) body = (await readAuxiliaryRequest(request, path)).body;
+      else {
+        const text = await request.text();
+        if (new TextEncoder().encode(text).length > 4_000_000) return fail("Requisição muito grande.", 413);
+        body = (path === "v1/embeddings" ? embeddingsBodySchema : path === "v1/responses" ? responsesBodySchema : gatewayBodySchema).parse(JSON.parse(text));
+      }
       if (op.needsMessages && !body.messages?.length) return fail("Envie as mensagens.", 400);
-    } catch { return fail("Requisição inválida.", 400); }
+    } catch (error) { return fail(error instanceof AuxiliaryInputError ? error.message : "Requisição inválida.", error instanceof AuxiliaryInputError ? error.status : 400); }
   }
   const url = process.env["SUPABASE_URL"];
   const publishable = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -120,6 +124,9 @@ export async function handleGateway(request: Request, path: string) {
   if (!combo) { await releaseSlot(); return fail("Use um combo disponível para esta chave.", 404); }
   let targets = comboTargets(combo, connections ?? []);
   if (!targets.length) { await releaseSlot(); return fail("O combo não tem modelos ativos.", 404); }
+  // Fail closed until real service models and separately metered packages exist.
+  // A client-supplied field or environment flag must never turn these into free calls.
+  if (isAuxiliaryPath(path)) { await releaseSlot(); return fail(AUXILIARY_UNAVAILABLE, 503); }
   // previous_response_id is stored by one provider only, so those continuations keep the saved order.
   const continuesStoredResponse = !!body && typeof (body as { previous_response_id?: unknown }).previous_response_id === "string";
   if (combo.rotate && targets.length > 1 && !continuesStoredResponse) {

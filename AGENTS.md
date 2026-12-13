@@ -60,3 +60,4 @@ use the editor.
 
 - Abuse throttle (5 RPM) is in authorize_gateway_request; rejected attempts count. Why: agents must stop first.
 - Embeddings use the existing keyed public gateway and authorized owner combos; validate bounded non-streaming vectors and meter native usage before hiding the member model. Why: embeddings must not bypass plans, expose providers or estimate charges.
+- Auxiliary web, image and audio operations use auxiliary-services for bounded JSON/multipart validation and existing key/plan/combo checks; fail closed until real compatible models and separately metered packages are configured. Never convert provider dollars, characters or seconds into tokens. Why: preparing services must not enable unbilled calls or consume legacy token allowances.
