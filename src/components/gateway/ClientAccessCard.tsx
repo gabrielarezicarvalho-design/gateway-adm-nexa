@@ -18,7 +18,7 @@ function example(mode: Mode, language: Language, model: string) {
   const endpoint = `${OPENAI_BASE_URL}/${request.endpoint}`;
   const body = JSON.stringify(request.body, null, 2);
   if (language === ".env") return mode === "claude"
-    ? `ANTHROPIC_BASE_URL=${base}\nANTHROPIC_API_KEY=SUA_CHAVE_API\nANTHROPIC_MODEL=${model}`
+    ? `ANTHROPIC_BASE_URL=${base}\nANTHROPIC_API_KEY=SUA_CHAVE_API\nCLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1\nANTHROPIC_MODEL=${model}`
     : `OPENAI_BASE_URL=${base}\nOPENAI_API_KEY=SUA_CHAVE_API\nOPENAI_MODEL=${model}`;
   if (language === "cURL") return `curl '${endpoint}' \\\n  -H 'Authorization: Bearer SUA_CHAVE_API' \\\n  -H 'Content-Type: application/json' \\\n  --data '${body}'`;
   if (language === "Node.js") return `const response = await fetch("${endpoint}", {\n  method: "POST",\n  headers: {\n    "Authorization": "Bearer " + process.env.API_KEY,\n    "Content-Type": "application/json"\n  },\n  body: JSON.stringify(${body})\n});\nconsole.log(await response.json());`;

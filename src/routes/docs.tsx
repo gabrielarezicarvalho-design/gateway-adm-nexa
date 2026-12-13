@@ -27,6 +27,7 @@ const SNIPPETS: Record<SnippetKey, { label: string; code: string }> = {
   claude: { label: "PowerShell — Claude Code", code:
 `$env:ANTHROPIC_BASE_URL = "${BASE_CLAUDE}"
 $env:ANTHROPIC_AUTH_TOKEN = "SUA_CHAVE_sk-nx"
+$env:CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
 claude` },
   opencode: { label: "opencode.json — OpenCode", code:
 `{
@@ -147,13 +148,13 @@ function DocsPage() {
             <div className="docs-step"><i aria-hidden="true" /><div>
               <b>Configure de forma permanente</b>
               <p>O setx grava as variáveis no seu usuário. Feche e abra o terminal depois — o terminal aberto não enxerga a mudança.</p>
-              <CodeBlock label="PowerShell" prompt code={`setx ANTHROPIC_BASE_URL "${BASE_CLAUDE}"\nsetx ANTHROPIC_API_KEY "sk-nx-SUA_CHAVE"`} />
+              <CodeBlock label="PowerShell" prompt code={`setx ANTHROPIC_BASE_URL "${BASE_CLAUDE}"\nsetx ANTHROPIC_API_KEY "sk-nx-SUA_CHAVE"\nsetx CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY "1"`} />
             </div></div>
             <div className="docs-step"><i aria-hidden="true" /><div>
               <b>Teste e comece a usar</b>
               <p>O primeiro comando responde uma linha e sai — se aparecer "oi", está tudo certo. O segundo abre o Claude Code na pasta do seu projeto. Na primeira vez ele pergunta se quer usar a chave do ambiente: responda Yes.</p>
               <CodeBlock label="Teste rápido" prompt code={'claude -p "responda só: oi"'} />
-              <CodeBlock label="Abrir no projeto" prompt code={"cd $HOME\\projeto\nclaude --model claude-opus-5.5"} />
+              <CodeBlock label="Abrir no projeto" prompt code={"cd $HOME\\projeto\nclaude --model claude-opus-5-5"} />
               <div className="docs-note docs-warn"><TriangleAlert size={15} /><span>Já fez login antes com uma conta da Anthropic? Rode <code className="inline">/logout</code> dentro do Claude Code, saia e abra de novo — senão ele ignora a chave do ambiente.</span></div>
             </div></div>
           </div>
@@ -199,7 +200,7 @@ function DocsPage() {
           <h2><Terminal size={17} />Claude Code</h2>
           <p className="docs-sub">O terminal oficial da Anthropic, apontado para o gateway Tokens Pro. No PowerShell, na pasta do projeto:</p>
           <CodeBlock label="PowerShell" code={SNIPPETS.claude.code} />
-          <p className="docs-muted" style={{ marginTop: 12 }}>Dentro dele, rode <code className="inline">/model</code> e escolha o modelo, por exemplo <code className="inline">claude-sonnet-5-5</code>. Use sempre na mesma janela do PowerShell em que definiu as duas variáveis.</p>
+          <p className="docs-muted" style={{ marginTop: 12 }}>Dentro dele, rode <code className="inline">/model</code> e escolha o modelo, por exemplo <code className="inline">claude-sonnet-5-5</code>. Use sempre na mesma janela do PowerShell em que definiu as variáveis.</p>
         </section>
 
         <section id="opencode" className="docs-card">

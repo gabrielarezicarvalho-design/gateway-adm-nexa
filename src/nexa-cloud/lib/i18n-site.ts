@@ -248,7 +248,7 @@ export const EN_SITE: Record<string, string> = {
  "≈ R$ 0,53 por milhão": "≈ R$ 0,53 per million",
  "≈ R$ 0,60 por milhão": "≈ R$ 0,60 per million",
  ", rode": ", run",
- ". Use sempre na mesma janela do PowerShell em que definiu as duas variáveis.": ". Always use the same PowerShell window where you defined both variables.",
+ ". Use sempre na mesma janela do PowerShell em que definiu as variáveis.": ". Always use the same PowerShell window where you defined the variables.",
  "/ variável": "/ variable",
  "2 dispositivos conectados": "2 devices connected",
  "2 minutos.": "2 minutes.",

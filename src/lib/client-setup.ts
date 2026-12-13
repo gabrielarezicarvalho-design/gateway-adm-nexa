@@ -20,6 +20,7 @@ export function setupScript(target: SetupTarget, baseUrl: string, model: string)
         `export ANTHROPIC_BASE_URL=${sq(baseUrl)}`,
         `export ANTHROPIC_AUTH_TOKEN=${sq(k)}`,
         "unset ANTHROPIC_API_KEY",
+        "export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1",
         `export ANTHROPIC_MODEL=${sq(model)}`,
         `export ANTHROPIC_DEFAULT_OPUS_MODEL=${sq(model)}`,
         `export ANTHROPIC_DEFAULT_SONNET_MODEL=${sq(model)}`,
@@ -31,6 +32,7 @@ export function setupScript(target: SetupTarget, baseUrl: string, model: string)
         env: {
           ANTHROPIC_BASE_URL: baseUrl,
           ANTHROPIC_AUTH_TOKEN: k,
+          CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY: "1",
           ANTHROPIC_MODEL: model,
           ANTHROPIC_DEFAULT_OPUS_MODEL: model,
           ANTHROPIC_DEFAULT_SONNET_MODEL: model,
@@ -41,6 +43,7 @@ export function setupScript(target: SetupTarget, baseUrl: string, model: string)
       return [
         `setx ANTHROPIC_BASE_URL "${baseUrl}"`,
         `setx ANTHROPIC_AUTH_TOKEN "${k}"`,
+        `setx CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY "1"`,
         `setx ANTHROPIC_MODEL "${model}"`,
         `setx ANTHROPIC_DEFAULT_OPUS_MODEL "${model}"`,
         `setx ANTHROPIC_DEFAULT_SONNET_MODEL "${model}"`,
@@ -51,6 +54,7 @@ export function setupScript(target: SetupTarget, baseUrl: string, model: string)
       return [
         set("ANTHROPIC_BASE_URL", baseUrl),
         set("ANTHROPIC_AUTH_TOKEN", k),
+        set("CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY", "1"),
         set("ANTHROPIC_MODEL", model),
         set("ANTHROPIC_DEFAULT_OPUS_MODEL", model),
         set("ANTHROPIC_DEFAULT_SONNET_MODEL", model),

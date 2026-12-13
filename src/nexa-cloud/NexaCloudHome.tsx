@@ -63,6 +63,7 @@ cd "C:\\CAMINHO\\DO\\PROJETO"
 $env:ANTHROPIC_BASE_URL = "https://tokenspro.site/api/public"
 3. Defina sua chave:
 $env:ANTHROPIC_AUTH_TOKEN = "SUA_CHAVE_AQUI"
+$env:CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
 4. Rode: claude
 5. Dentro dele, rode /model e escolha claude-sonnet-5-5`,
   unix: `1. Instale o OpenCode:
@@ -104,6 +105,7 @@ cd ~/CAMINHO/DO/PROJETO
 export ANTHROPIC_BASE_URL="https://tokenspro.site/api/public"
 3. Defina sua chave:
 export ANTHROPIC_AUTH_TOKEN="SUA_CHAVE_AQUI"
+export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY="1"
 4. Rode: claude
 5. Dentro dele, rode /model e escolha claude-sonnet-5-5`
 };
@@ -150,8 +152,9 @@ function PassosWin() {
     <p><b>{t("Ou use o Claude Code")}</b>{t(", o terminal oficial da Anthropic — sem opencode.json. No PowerShell, na pasta do projeto:")}</p>
     <pre>$env:ANTHROPIC_BASE_URL = "https://tokenspro.site/api/public"</pre>
     <pre>$env:ANTHROPIC_AUTH_TOKEN = "SUA_CHAVE_AQUI"</pre>
+    <pre>$env:CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"</pre>
     <pre>claude</pre>
-    <p>{t("Dentro dele, rode")} <b>/model</b> {t("e escolha")} <b>claude-sonnet-5-5</b>. {t("Use sempre na mesma janela do PowerShell em que definiu as duas variáveis.")}</p>
+    <p>{t("Dentro dele, rode")} <b>/model</b> {t("e escolha")} <b>claude-sonnet-5-5</b>. {t("Use sempre na mesma janela do PowerShell em que definiu as variáveis.")}</p>
   </>;
 }
 
@@ -171,8 +174,9 @@ function PassosUnix() {
     <p><b>{t("Ou use o Claude Code")}</b>{t(", o terminal oficial da Anthropic — sem opencode.json. No Terminal, na pasta do projeto:")}</p>
     <pre>export ANTHROPIC_BASE_URL="https://tokenspro.site/api/public"</pre>
     <pre>export ANTHROPIC_AUTH_TOKEN="SUA_CHAVE_AQUI"</pre>
+    <pre>export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY="1"</pre>
     <pre>claude</pre>
-    <p>{t("Dentro dele, rode")} <b>/model</b> {t("e escolha")} <b>claude-sonnet-5-5</b>. {t("Use sempre na mesma janela do Terminal em que definiu as duas variáveis.")}</p>
+    <p>{t("Dentro dele, rode")} <b>/model</b> {t("e escolha")} <b>claude-sonnet-5-5</b>. {t("Use sempre na mesma janela do Terminal em que definiu as variáveis.")}</p>
   </>;
 }
 

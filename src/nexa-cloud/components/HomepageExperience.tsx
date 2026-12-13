@@ -85,7 +85,7 @@ export function GatewayCompare() {
   </div></section>;
 }
 
-const base='https://cloudnexapro.site/api/public';
+const base='https://tokenspro.site/api/public';
 export function GatewayAccessExplained() {
   const { t } = useLang();
   return <section className="gateway-band gateway-access" aria-labelledby="gateway-access-title"><div className="wide">
@@ -117,7 +117,7 @@ export function GatewayConfiguration() {
   const [step,setStep]=useState(0);
   const win=system==='windows';
   const install=tool==='claude' ? (win?'irm https://claude.ai/install.ps1 | iex':'curl -fsSL https://claude.ai/install.sh | bash') : 'npm install -g opencode-ai';
-  const keyCmd=tool==='claude' ? (win?`$env:ANTHROPIC_BASE_URL = "${base}"\n$env:ANTHROPIC_AUTH_TOKEN = "SUA_CHAVE_TOKENS_PRO"`:`export ANTHROPIC_BASE_URL="${base}"\nexport ANTHROPIC_AUTH_TOKEN="SUA_CHAVE_TOKENS_PRO"`) : (win?'$env:NEXA_API_KEY = "SUA_CHAVE_TOKENS_PRO"':'export NEXA_API_KEY="SUA_CHAVE_TOKENS_PRO"');
+  const keyCmd=tool==='claude' ? (win?`$env:ANTHROPIC_BASE_URL = "${base}"\n$env:ANTHROPIC_AUTH_TOKEN = "SUA_CHAVE_TOKENS_PRO"\n$env:CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"`:`export ANTHROPIC_BASE_URL="${base}"\nexport ANTHROPIC_AUTH_TOKEN="SUA_CHAVE_TOKENS_PRO"\nexport CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY="1"`) : (win?'$env:NEXA_API_KEY = "SUA_CHAVE_TOKENS_PRO"':'export NEXA_API_KEY="SUA_CHAVE_TOKENS_PRO"');
   const connect=tool==='claude' ? `cd caminho/da/sua/pasta\nclaude\n/model claude-sonnet-5-5` : JSON.stringify({$schema:'https://opencode.ai/config.json',provider:{nexa:{npm:'@ai-sdk/openai-compatible',name:'TOKENS PRO API',options:{baseURL:`${base}/v1`,apiKey:'{env:NEXA_API_KEY}'},models:{'claude-sonnet-5-5':{name:'claude-sonnet-5-5'}}}}},null,2);
   const command=[install,keyCmd,connect][step] ?? install;
   const winLabel=step===2&&tool==='opencode'?'opencode.json':(win?'PowerShell':'Terminal');

@@ -28,7 +28,7 @@ export const connectedToolGuides: ConnectedTool[] = [
   { id: 'interpreter', name: 'Open Interpreter', x: 57.6, y: 94.2, size: 9, kind: 'general' },
 ];
 
-const base = 'https://cloudnexapro.site/api/public';
+const base = 'https://tokenspro.site/api/public';
 export function connectedToolGuide(tool: ConnectedTool, windows: boolean, english: boolean) {
   const env = (name: string, value: string) => windows ? `$env:${name} = "${value}"` : `export ${name}="${value}"`;
   const key = 'sk-nx-SUA_CHAVE';
@@ -38,7 +38,7 @@ export function connectedToolGuide(tool: ConnectedTool, windows: boolean, englis
     description: text('Claude Code no terminal com sua chave TOKENS PRO.', 'Claude Code in your terminal with your TOKENS PRO key.'),
     steps: [text('Instale o Node.js LTS e o Claude Code: npm install -g @anthropic-ai/claude-code.', 'Install Node.js LTS and Claude Code: npm install -g @anthropic-ai/claude-code.'), text(windows ? 'Abra o PowerShell e cole os comandos ao lado, substituindo SUA_CHAVE pela sua chave completa.' : 'Abra o Terminal e cole os comandos ao lado, substituindo SUA_CHAVE pela sua chave completa.', 'Open your terminal and paste the commands, replacing SUA_CHAVE with your complete key.'), text('Na pasta do projeto, execute claude. Se houver uma sessão anterior, use /logout e abra novamente.', 'Run claude in your project folder. If already signed in, use /logout and reopen.')],
     label: windows ? 'PowerShell' : 'Terminal — macOS / Linux',
-    code: `${env('ANTHROPIC_BASE_URL', base)}\n${env('ANTHROPIC_AUTH_TOKEN', key)}\n\nclaude\n/model claude-sonnet-5-5`, caveat,
+    code: `${env('ANTHROPIC_BASE_URL', base)}\n${env('ANTHROPIC_AUTH_TOKEN', key)}\n${env('CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY', '1')}\n\nclaude\n/model claude-sonnet-5-5`, caveat,
   };
   if (tool.kind === 'opencode') return {
     description: text('Seu projeto no OpenCode com a API TOKENS PRO.', 'Your OpenCode project with the TOKENS PRO API.'),
