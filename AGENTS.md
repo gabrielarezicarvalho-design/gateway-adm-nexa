@@ -59,3 +59,4 @@ use the editor.
 - Keys persist a validated plan_code; key-plans defines combo entitlements intersected with enabled owner combos after credential authorization for discovery and inference. Legacy Tokens keys keep balances; subscription allowances use real per-key rolling 24-hour cycles with non-accumulating carryover; unknown plans fail closed. Why: plan access and renewal cannot be bypassed.
 
 - Abuse throttle (5 RPM) is in authorize_gateway_request; rejected attempts count. Why: agents must stop first.
+- Embeddings use the existing keyed public gateway and authorized owner combos; validate bounded non-streaming vectors and meter native usage before hiding the member model. Why: embeddings must not bypass plans, expose providers or estimate charges.

@@ -1,4 +1,6 @@
 # Fidelidade das abas do cliente ao Remix
+- [x] Preparar embeddings com validação de entrada/vetores, combos autorizados, consumo nativo e nome público; 66 testes passaram e a prévia recusou chamadas sem chave e sem entrada com 401/400.
+- [ ] Confirmar uma chamada real de embeddings e liberar para clientes: o fornecedor atual só tem combos de chat cadastrados; falta um modelo de embeddings disponível e um combo autorizado. Não anunciar nos planos nem alterar chaves antigas; publicação também pendente.
 - [x] Completar Modelos, Chaves de API, Configuração, Seu plano e Conta com os cartões do Remix, mantendo cores, dados reais e proteção das credenciais. Tarifas não disponíveis permanecem não informadas; compra e recarga vão ao WhatsApp, sem copiar PIX ou reset pago.
 - [x] Conferir as cinco abas autenticadas em 1580, 390 e 320 px sem transbordamento, selecionar modelos por chave, copiar URL e salvar/reler cadastro com conta temporária; 204 testes passaram e os registros de teste foram removidos.
 

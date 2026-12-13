@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { gatewayBodySchema, gatewayOperation, responsesBodySchema } from "./gateway-validation";
+import { gatewayBodySchema, gatewayOperation, responsesBodySchema, embeddingsBodySchema } from "./gateway-validation";
+import { parseEmbeddingsResponse, readEmbeddingsResponse } from "./embeddings";
 import { isGatewayKey } from "./gateway-key";
 import { keepOpenAIChunks, postChat } from "./chat-route";
 import { clientCombo, comboTargets, rotateTargets, shouldFallback, COMBO_MEMBER_TIMEOUT_MS, clientModelCatalog, prioritizeTimeoutReserve } from "./combos";
@@ -55,7 +56,7 @@ export async function handleGateway(request: Request, path: string) {
     try {
       const text = await request.text();
       if (new TextEncoder().encode(text).length > 4_000_000) return fail("Requisição muito grande.", 413);
-      body = (path === "v1/responses" ? responsesBodySchema : gatewayBodySchema).parse(JSON.parse(text));
+      body = (path === "v1/embeddings" ? embeddingsBodySchema : path === "v1/responses" ? responsesBodySchema : gatewayBodySchema).parse(JSON.parse(text));
       if (op.needsMessages && !body.messages?.length) return fail("Envie as mensagens.", 400);
     } catch { return fail("Requisição inválida.", 400); }
   }
@@ -127,6 +128,7 @@ export async function handleGateway(request: Request, path: string) {
     else targets = rotateTargets(targets, Number(cursor ?? 0));
   }
   const isAnthropicMessage = path === "v1/messages";
+  const isEmbeddings = path === "v1/embeddings";
   const hourlyCacheRetries = new Set<string>();
   let lastFail = fail("Não foi possível conectar ao provedor.", 502);
   let afterTimeout = false;
@@ -214,11 +216,36 @@ export async function handleGateway(request: Request, path: string) {
       if (combo) console.warn("combo fallback", { combo: combo.name, model, status: upstream.status });
       continue;
     }
-    if (!((isAnthropicMessage || deploy) && !upstreamBody["stream"])) clearTimeout(timer);
+    if (!isEmbeddings && !((isAnthropicMessage || deploy) && !upstreamBody["stream"])) clearTimeout(timer);
     const responseHeaders = new Headers(gatewayHeaders);
     for (const name of ["content-type", "request-id", "retry-after"]) {
       const value = upstream.headers.get(name);
       if (value) responseHeaders.set(name, value);
+    }
+    if (isEmbeddings) {
+      let text: string | null = null;
+      let result: ReturnType<typeof parseEmbeddingsResponse>;
+      try {
+        text = await readEmbeddingsResponse(upstream);
+        result = parseEmbeddingsResponse(text, body["input"]);
+      } catch (error) {
+        clearTimeout(timer);
+        const status = request.signal.aborted ? 499 : slow.signal.aborted ? 504 : 502;
+        await finish(status, undefined, { cause: status === 502
+          ? `A resposta de embeddings não passou pela validação: ${error instanceof Error ? error.message : "vetores inválidos"}`
+          : failureCause(status, upstreamStatus), raw_response: text, truncated: false });
+        if (request.signal.aborted) { await releaseSlot(); return fail("Requisição interrompida.", 499); }
+        if (slow.signal.aborted) selectReserve();
+        lastFail = fail(status === 504 ? "O modelo demorou mais de 90 segundos para responder." : "O provedor retornou uma resposta de embeddings inválida.", status);
+        continue;
+      }
+      clearTimeout(timer);
+      // Observe native usage once, before replacing the private member's model name.
+      try {
+        await finish(upstream.status, requestMetrics(result));
+        await recordTokenUsage(ownerId, extractTokenUsage(result), auth.id, combo.name);
+      } finally { await releaseSlot(); }
+      return Response.json({ ...result, model: combo.name }, { status: upstream.status, headers: { ...gatewayHeaders, "Content-Type": "application/json" } });
     }
     if ((isAnthropicMessage || deploy) && !upstreamBody["stream"]) {
       let rawText: string | null = null;

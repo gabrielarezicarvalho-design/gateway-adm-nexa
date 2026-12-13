@@ -6,6 +6,17 @@ export const gatewayBodySchema = z.object({
   messages: z.array(z.object({ role: z.enum(["user", "assistant", "system", "tool", "developer"]), content: z.unknown().optional() }).passthrough()).min(1).max(1000).optional(),
 }).passthrough();
 
+/** Embeddings are non-streaming; validate text batches and tokenized inputs. */
+const embeddingText = z.string().min(1).max(1_000_000);
+const embeddingTokens = z.array(z.number().int().nonnegative().max(2_147_483_647)).min(1).max(100_000);
+export const embeddingsBodySchema = gatewayBodySchema.extend({
+  input: z.union([embeddingText, z.array(embeddingText).min(1).max(2048), embeddingTokens, z.array(embeddingTokens).min(1).max(2048)]),
+  stream: z.literal(false).optional(),
+  encoding_format: z.enum(["float", "base64"]).optional(),
+  dimensions: z.number().int().min(1).max(65_536).optional(),
+  user: z.string().max(200).optional(),
+}).strict();
+
 /** Native Responses input includes messages, function calls and tool results. */
 export const responsesBodySchema = gatewayBodySchema.extend({
   input: z.union([z.string().max(4_000_000), z.array(z.record(z.unknown())).max(1000)]).optional(),
